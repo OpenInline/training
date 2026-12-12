@@ -98,6 +98,7 @@ def verify_manifests():
         "validation.tsv",
         "articles.json",
         "expected.json",
+        "go-exclusions.tsv",
         "go-dev.tsv",
         "go-final.tsv",
         "go-train.tsv",

@@ -35,8 +35,36 @@ from tokenizers import Tokenizer
 RECIPES = {"go": "go-20k", "markdown": "markdown-10k"}
 
 
+def go_exclusions():
+    """Fingerprints from the 100 training gaps retired after the G04 review."""
+    rows = table(MANIFESTS / "go-exclusions.tsv")
+    return {
+        field: {row[field] for row in rows}
+        for field in (
+            "pair_id",
+            "file_hash",
+            "cluster_hash",
+            "function_hash",
+            "prompt_hash",
+        )
+    }
+
+
+def check_go_gap(excluded, gap, source, prompt_hash):
+    fingerprints = {
+        "pair_id": gap["pair_id"],
+        "file_hash": source["fixed_content_sha256"],
+        "cluster_hash": sha(str(source["near_cluster_id"]).encode()),
+        "function_hash": gap["function_hash"],
+        "prompt_hash": prompt_hash,
+    }
+    for field, value in fingerprints.items():
+        check(value not in excluded[field], f"Excluded Go training gap ({field})")
+
+
 def build_go(folder):
     verify_sources()
+    excluded = go_exclusions()
     protected = defaultdict(set)
     for row in table(MANIFESTS / "holdouts.tsv"):
         protected[row["field"]].add(row["sha256"])
@@ -70,6 +98,8 @@ def build_go(folder):
                 prompt, target = render(r["output_content"], offset, length)
                 ph = sha(prompt.encode())
                 check(ph not in protected["prompt"], "Reserved editor prompt")
+                if name == "train":
+                    check_go_gap(excluded, gap, r, ph)
                 pairs.append((prompt, target))
                 provenance = {
                     k: r[k]

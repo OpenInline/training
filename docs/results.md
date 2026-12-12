@@ -1,8 +1,10 @@
 # Go and Markdown FIM experiments
 
+For the released adapter and fused checkpoints, see [Go FIM 1.5B v0.1.0 (G06)](go-1.5b.md). The Go experiments below predate the 100 replacements. To reproduce their original 20,000-example selection, use [the G04 snapshot](https://github.com/OpenInline/training/tree/3669bb2fb2bde3f649c61d3a9c322238a3e95353).
+
 These are experimental results from one Mac Studio with 256 GB of unified memory. Compare routes on the same server and hardware. Real-world acceptance rates, other hardware, concurrent routing and prompt caching remain open questions.
 
-We trained FP32 LoRA factors on frozen BF16 Qwen2.5-Coder Base weights. The evaluation used separate Q8 bases with unmerged adapters on a local development build of oMLX supporting per-request LoRA selection. Requests were serial, temperature zero, caching disabled. We used [OpenInline at 806af52](https://github.com/OpenInline/OpenInline/tree/806af5213821e10961d5159f54972cfdbfa97b2f), responsive context and no cross-file snippets. Within each fit, the lowest validation loss won, including the initial base. The selected [Go](../configs/go-20k.toml) and [Markdown](../configs/markdown-10k.toml) recipes are included for both sizes. Earlier variants below are historical comparisons.
+We trained FP32 LoRA factors on frozen BF16 Qwen2.5-Coder Base weights. The evaluation used separate Q8 bases with unmerged adapters on a local development build of oMLX supporting per-request LoRA selection. Requests were serial, temperature zero, caching disabled. We used [OpenInline at 806af52](https://github.com/OpenInline/OpenInline/tree/806af5213821e10961d5159f54972cfdbfa97b2f), responsive context and no cross-file snippets. Within each fit, the lowest validation loss won, including the initial base. The [Go](../configs/go-20k.toml) and [Markdown](../configs/markdown-10k.toml) optimizer configurations apply to both sizes. Earlier variants below are historical comparisons.
 
 ## Go
 
