@@ -1,0 +1,38 @@
+{
+  "fix/README.md": {
+    "url": "https://huggingface.co/datasets/sumpterc/go-fix-sft/resolve/2437eac046ed6318d9b42d332b54ca516bdb5959/README.md",
+    "sha256": "66f03d64f2471702bda0a28ae49769c17cd330bfd5708c12143c4a5dd56e2174"
+  },
+  "fix/manifest.json": {
+    "url": "https://huggingface.co/datasets/sumpterc/go-fix-sft/resolve/2437eac046ed6318d9b42d332b54ca516bdb5959/manifest.json",
+    "sha256": "91a569b3ca6aa56426a6c975492df5302655d0d70d154e3235ace6a9b9915f35"
+  },
+  "fix/third_party/audit-report.json": {
+    "url": "https://huggingface.co/datasets/sumpterc/go-fix-sft/resolve/2437eac046ed6318d9b42d332b54ca516bdb5959/third_party/audit-report.json",
+    "sha256": "b878e04e032868e031ee544c8d55800562004cdfe74fa4fb9d1b41745505e2ab"
+  },
+  "fix/third_party/repositories.parquet": {
+    "url": "https://huggingface.co/datasets/sumpterc/go-fix-sft/resolve/2437eac046ed6318d9b42d332b54ca516bdb5959/third_party/repositories.parquet",
+    "sha256": "7ae5691996657271be733f96d5b296f4591219b7c6223e9c9b57eb601da61009"
+  },
+  "fix/third_party/legal_files.parquet": {
+    "url": "https://huggingface.co/datasets/sumpterc/go-fix-sft/resolve/2437eac046ed6318d9b42d332b54ca516bdb5959/third_party/legal_files.parquet",
+    "sha256": "827861a9fa49802faabb3e34b31e63ce0735cee4e32a6b7bdbf55b397d0fbfff"
+  },
+  "fix/third_party/THIRD_PARTY_LICENSES.txt": {
+    "url": "https://huggingface.co/datasets/sumpterc/go-fix-sft/resolve/2437eac046ed6318d9b42d332b54ca516bdb5959/third_party/THIRD_PARTY_LICENSES.txt",
+    "sha256": "f7f5060ac168f227f16adf8c04e3588e0c468d2078acba0e9b0005a8ba08f280"
+  },
+  "fix/examples/split=train/data_0.parquet": {
+    "url": "https://huggingface.co/datasets/sumpterc/go-fix-sft/resolve/2437eac046ed6318d9b42d332b54ca516bdb5959/examples/split=train/data_0.parquet",
+    "sha256": "a2d2fe788961146b01c6c3135314dbeb1fa22d19169d141af1b292d4bda3a25b"
+  },
+  "qwen/LICENSE": {
+    "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/resolve/df3ce67c0e24480f20468b6ef2894622d69eb73b/LICENSE",
+    "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+  },
+  "qwen/tokenizer.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/resolve/df3ce67c0e24480f20468b6ef2894622d69eb73b/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  }
+}
