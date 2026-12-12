@@ -7,7 +7,9 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 | [Go](configs/go-20k.toml) | 20,000 | 453 | 257 development gaps and 582 final gaps from separate repositories |
 | [Markdown](configs/markdown-10k.toml) | 10,200 | 450 | Developer documentation, notes and reports, including paired prompts |
 
-On the final Go split, 1.5B improved from 221 to 276 exact matches out of 582. On 120 Markdown editor cases, 7B improved from 61 to 72 exact matches. A longer-context test erased the Markdown advantage on a separate diagnostic. See [results and limitations](docs/results.md) before drawing conclusions about interactive use.
+**[Go FIM 1.5B v0.1.0](docs/go-1.5b.md)** uses the G06 training selection in this repository. The adapter improved exact matches from 221 to 280 on the 582-gap regression suite and from 100 to 118 on 200 additional gaps. [Download the adapter or fused checkpoints on Hugging Face](https://huggingface.co/collections/OpenInline/openinline-go-fim-15b-6b1d998a0118c08cae07283f).
+
+On 120 Markdown editor cases, 7B improved from 61 to 72 exact matches. A longer-context test erased the Markdown advantage on a separate diagnostic. See [results and limitations](docs/results.md) before drawing conclusions about interactive use.
 
 ## Quick start
 
@@ -21,7 +23,7 @@ python3.12 -m venv .venv
 make test
 ```
 
-For Go, download the pinned public data and validation files with the Hugging Face CLI, then build and independently verify the selected rows.
+For Go, download the pinned public data and validation files with the Hugging Face CLI, then build and independently verify the selected rows. If you previously prepared G04, rerun `make prepare-go` to replace the old files under `go-20k/`. Set `OPENINLINE_DATA` to a separate directory first if you want to keep both versions.
 
 ```sh
 make download-data download-validation
@@ -46,4 +48,4 @@ Use `OPENINLINE_DATA` to put the cache and generated datasets on another volume.
 - [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
 - [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.
 
-The [MIT license](LICENSE) applies to repository software. Downloaded inputs retain their own terms. The repository does not distribute trained adapters or grant rights to third-party source material.
+The [MIT license](LICENSE) applies to repository software. The Go release on Hugging Face uses Apache 2.0 for OpenInline contributions. Third-party sources retain their own terms.

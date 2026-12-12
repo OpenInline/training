@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from benchmark import copies, inputs, score
 from check_adapter import check_config
 from common import MANIFESTS, ROOT, model_dir, model_spec, sha, table, verify_manifests
-from corpus import check_splits
+from corpus import check_go_gap, check_splits, go_exclusions
 from download import download_model, fetch_public
 from md import dataset
 from md.policy import measures
@@ -37,6 +37,39 @@ class ManifestTests(unittest.TestCase):
                 self.assertGreater(int(r["length"]), 0)
                 self.assertGreaterEqual(int(r["offset"]), 0)
                 self.assertEqual(len(r["pair_id"]), 64)
+
+    def test_go_selection_excludes_retired_gaps(self):
+        excluded = go_exclusions()
+        self.assertEqual(len(table(MANIFESTS / "go-exclusions.tsv")), 100)
+        self.assertEqual(
+            {field: len(values) for field, values in excluded.items()},
+            {
+                "pair_id": 73,
+                "file_hash": 73,
+                "cluster_hash": 73,
+                "function_hash": 100,
+                "prompt_hash": 100,
+            },
+        )
+        rows = table(MANIFESTS / "go-train.tsv")
+        for field in ("pair_id", "function_hash"):
+            self.assertTrue(excluded[field].isdisjoint(r[field] for r in rows))
+
+    def test_go_gap_rejects_each_excluded_fingerprint(self):
+        gap = {"pair_id": "pair", "function_hash": "function"}
+        source = {"fixed_content_sha256": "file", "near_cluster_id": 42}
+        fingerprints = {
+            "pair_id": "pair",
+            "file_hash": "file",
+            "cluster_hash": sha(b"42"),
+            "function_hash": "function",
+            "prompt_hash": "prompt",
+        }
+        allowed = {field: set() for field in fingerprints}
+        check_go_gap(allowed, gap, source, "prompt")
+        for field, value in fingerprints.items():
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                check_go_gap(allowed | {field: {value}}, gap, source, "prompt")
 
     def test_markdown_recipes(self):
         for s, n in [("train", 10200), ("validation", 450)]:

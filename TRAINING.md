@@ -1,6 +1,6 @@
 # Training and checking a LoRA
 
-Start with a verified Go or Markdown dataset from the [quick start](README.md). The recipes use a frozen BF16 Qwen2.5-Coder Base checkpoint and FP32 low-rank factors. The reference runs used Apple silicon with PyTorch MPS. The published measurements used Q8 inference on a separate base with unmerged PEFT adapters.
+Start with a verified Go or Markdown dataset from the [quick start](README.md). The recipes use a frozen BF16 Qwen2.5-Coder Base checkpoint and FP32 low-rank factors. The reference runs used Apple silicon with PyTorch MPS. The [Go 1.5B release](docs/go-1.5b.md) uses the G06 dataset. Both Go sizes now use that selection. The [earlier 7B Go results](docs/results.md) used G04.
 
 ## 1. Install and check the trainer
 
@@ -56,7 +56,7 @@ Run one command at a time, with the matching base selected. Choose a fresh outpu
 | Updates | 320 | 120 |
 | Warmup updates | 27 | 10 |
 | Validation interval | 64 | 30 |
-| Supervised tokens, including EOS | 305,882 | 73,487 |
+| Supervised tokens, including EOS | 305,884 | 73,487 |
 
 Both recipes use seed 702, microbatches of two, Adam, a peak learning rate of 0.0001, cosine decay to 15% of peak and gradient clipping at 1.0. LoRA covers the Q, K, V and output projections in decoder layers 16–27 at rank 16, alpha 32 and zero dropout. This gives 1,867,776 trainable parameters for 1.5B and 4,325,376 for 7B. Length grouping reduces padding and each update is balanced by supervised tokens. Only completion tokens and one EOS contribute to the loss.
 

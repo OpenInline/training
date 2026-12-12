@@ -4,9 +4,13 @@ The selected training recipes use [pinned manifests](manifests/) and never need 
 
 ## Go, 20,000 examples
 
+The [Go 1.5B release](docs/go-1.5b.md) uses G06. Review of the [earlier G04 selection](https://github.com/OpenInline/training/blob/3669bb2fb2bde3f649c61d3a9c322238a3e95353/manifests/go-train.tsv) identified 73 files across 53 projects with provenance, generated-code or license signals. We removed all 100 affected gaps and excluded their near-duplicate clusters. The replacements use different functions on 100 retained files across 91 projects outside those 53. Each preserves the original gap kind and repository license label.
+
+The [exclusion manifest](manifests/go-exclusions.tsv) records one set of fingerprints per retired gap. Both preparation and offline verification reject matches on any source pair ID, file digest, hashed near-cluster ID, normalized function hash or rendered prompt hash in this list. The historical 6,000-example pilot is unchanged and predates that review.
+
 The [selection](manifests/go-train.tsv) uses the same pinned Go Fix SFT revision and file and repository checks described below. Each row names a source pair, Unicode offset and length, gap kind and a precomputed normalized function hash. The function hashes record the original duplicate screen. Reconstruction checks separation of these stored hashes, upstream near-clone clusters, repositories, files and rendered prompts. The scripts reconstruct selected gaps and do not rerun the earlier function mining process.
 
-Training covers 1,214 repositories with a cap of 40 rows per repository. There are 6,668 blocks and 3,333 of each other kind. Of the selected rows, 5,908 also appeared in the earlier 6,000-example pilot. Recorded licenses cover 11,541 Apache-2.0, 8,186 MIT, 133 BSD-3-Clause, 116 ISC and 24 BSD-2-Clause rows.
+Training covers 16,024 files from 1,213 repositories with a cap of 40 rows per repository. There are 6,668 blocks and 3,333 of each other kind. Of the selected rows, 5,876 also appeared in the earlier 6,000-example pilot. Recorded licenses cover 11,541 Apache-2.0, 8,186 MIT, 133 BSD-3-Clause, 116 ISC and 24 BSD-2-Clause rows.
 
 Use [validation](manifests/validation.tsv) for checkpoint choice. It has 453 rows, including some from the upstream train split that are on the protected list. The [development](manifests/go-dev.tsv) and [final](manifests/go-final.tsv) panels contain 257 and 582 further examples. They are disjoint from each other and the 20,000 training rows. Do not concatenate upstream splits. Generated indices under `go-20k/` join each row to its file, commit, license and digests. The generated notice bundle covers the selected training and evaluation sources.
 

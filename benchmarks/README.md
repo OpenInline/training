@@ -1,6 +1,6 @@
 # Measuring FIM insertions
 
-Measure the text the editor would insert. Do the same replay for the plain base and each compatible adapter. Use one model route per run, serial requests, temperature zero, a fixed server configuration and an empty output directory. Keep prompt caching disabled for comparisons with the [reported runs](../docs/results.md).
+Measure the text the editor would insert. Do the same replay for the plain base and each compatible adapter. Use one model route per run, serial requests, temperature zero, a fixed server configuration and an empty output directory. Keep prompt caching disabled for comparisons with the [Go 1.5B release](../docs/go-1.5b.md) and [earlier experiments](../docs/results.md).
 
 ## Setup
 
@@ -28,7 +28,7 @@ done
 
 ## Capture and score
 
-Run a local OpenAI-compatible streaming completions server with the corresponding unmerged adapter or base already loaded. Use the exact route ID advertised by the server. Set `OPENINLINE_BENCH_KEY` in the environment if required. The runner accepts loopback endpoints only. The URL defaults to `http://127.0.0.1:8000/v1`. It does not manage the server.
+Run a local OpenAI-compatible streaming completions server with the base, base plus adapter, or standalone fused checkpoint already loaded. Never apply an adapter again to a fused checkpoint. Use the exact route ID advertised by the server. Set `OPENINLINE_BENCH_KEY` in the environment if required. The runner accepts loopback endpoints only. The URL defaults to `http://127.0.0.1:8000/v1`. It does not manage the server.
 
 ```sh
 export MODEL_ID="your-local-model-route"
