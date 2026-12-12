@@ -1,0 +1,699 @@
+[
+  {
+    "repo": "clickhouse/ch-go",
+    "zip": "github.com/!click!house/ch-go/@v/v0.71.0.zip",
+    "commit": "d45e9a6c25db72dc8dba17ba5670db566e5b2fdd",
+    "version": "v0.71.0",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "22e7fd421de32ec18e6f9e4f62655696386d9d5dc661722df0b6324351e8cb08"
+    },
+    "sha256": "b5717ea4f9f360dfac19637bde681072a2c70c5a279f0f9f848406cdd6c5949b",
+    "h1": "h1:bUdZ/EZj/LcVHsMqaRUP2holqygrPWQKeMjc6nZoyRM=",
+    "docs": {
+      "README.md": "5210e3be308fb6a27d2362d62d09cd60e39e9df21d53a5665045231ad57af14e"
+    }
+  },
+  {
+    "repo": "ibm/sarama",
+    "zip": "github.com/!i!b!m/sarama/@v/v1.46.3.zip",
+    "commit": "0447c9abdd8b66f6ee099320bbc21e88fb44e68c",
+    "version": "v1.46.3",
+    "license": "mit",
+    "legal": {
+      "LICENSE.md": "1f1f8d575f61c095eb4d5f0cae1d4e046f06d2fa17d857d5d003122d43d396a8"
+    },
+    "sha256": "9ece850a88eeaca4932100b93709b902936c5baa7f3904e148db24fbbe191970",
+    "h1": "h1:njRsX6jNlnR+ClJ8XmkO+CM4unbrNr/2vB5KK6UA+IE=",
+    "docs": {
+      "README.md": "abb49ac6a8b70ad5e702f8a9d6c085cc419bc9df86a48c17f28e2d79fa9229d2",
+      "tools/README.md": "d0b59778b22f23659d48a1e87061d8966b002e158a737827f45b44eb135f2639",
+      "tools/kafka-console-consumer/README.md": "d7efdb33066500039220fd20f55a37d3f70c2de78b674d4760bf6896a5b12916",
+      "tools/kafka-console-partitionconsumer/README.md": "58bbea8ced9b0d793c982e67d27aceb45757d4c8f368d77ac37e44ecf85316ca",
+      "tools/kafka-console-producer/README.md": "9e28e38932ffd284062c84c1e769853066d5382603e8ef1774bd0a0788302d0a"
+    }
+  },
+  {
+    "repo": "threedotslabs/watermill",
+    "zip": "github.com/!three!dots!labs/watermill/@v/v1.5.1.zip",
+    "commit": "8978679eaeedf3a0205fa82c896e688518051dce",
+    "version": "v1.5.1",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "7e52ec514b6fcb58da52ff7d878b71078aed8c52809f1ee2f2280c1ae5f029fb"
+    },
+    "sha256": "7cbbf59a273f95ab2642a323ce6e27a9f3ca8b5563d666c2aaa9ae1096ae1fe9",
+    "h1": "h1:t5xMivyf9tpmU3iozPqyrCZXHvoV1XQDfihas4sV0fY=",
+    "docs": {
+      "README.md": "49e78b806535c5f98f7d73fe7c60ecbe8d265f773f1c117b253b8aa6cbe35e2c",
+      "UPGRADE-0.3.md": "1ccdf8fe81d2d96b50dae2427c2d2aa34e70b9007a301655e4f6c6aa1fbab259",
+      "UPGRADE-0.4.md": "f1f616526ac02e510063b1a86cbf092fbdf9032b4bf1f849778b3e2051342b03",
+      "UPGRADE-1.0.md": "5afc1eb204199164625640f1f2d188c1131faf9e1ea02bd0aed4c7841ce69766",
+      "docs/content/advanced/delayed-messages.md": "9c472f394031c4b9964ac694d2eb73736bf5d2d716b0ea9fd778dd61d24a518a",
+      "docs/content/advanced/fanin.md": "f96daba491193d6e66058347f4713f0b7da6428dfc8c47d608952437591b0fb7",
+      "docs/content/advanced/fanout.md": "8d4f7f725e5ab8dc140cae943ae4c079a8ba2325cbbef1c12cd755acd2ccb5cf",
+      "docs/content/advanced/forwarder.md": "21f6e3fb4ba708de0c3331a273841dcec941dfe41d3521f281f0b805692cdd51",
+      "docs/content/advanced/metrics.md": "a3fe88381d2864b2564ef45ae35a8588b9e410a03c3b4703d9a828ac6f1ef64b",
+      "docs/content/advanced/requeuing-after-error.md": "0d7f26a32375bee8deb3b527255c5c01f9743f3401e5bc4accd2925059a64f45",
+      "docs/content/development/pub-sub-implementing.md": "18319636a385dffb30dc238702fcc2fef9a65deaa271c66c38c3766ff1f26708",
+      "docs/content/docs/awesome.md": "44f7587f1bacdd86b8528a0a9c8ae156a926b2f266ded0680de532e0c092a89b",
+      "docs/content/docs/cqrs.md": "4bc9b0db8b1be03424e3cb27e5c19871a4d7b78cc311ab03703c481dbebc4b5e",
+      "docs/content/docs/getting-started.md": "c1ad1e2e1c63d07994d425cdfe82dd087c2b47e29ff5cf7c43cdd6538aeb341f",
+      "docs/content/docs/message.md": "f7d3fbcb2431b3d5ab83c6c29c84ec79b43b602f36f8c1f6e00096490e5f2244",
+      "docs/content/docs/messages-router.md": "3a59c1e104194b959caa2549ff62d2ae661860dae122486a6470d1656b9b1bf0",
+      "docs/content/docs/middlewares.md": "b3af594a71633f3b00882684eaac1ac89d0973e3532a5787b6b574d93d297cb2",
+      "docs/content/docs/pub-sub.md": "9abe9e86c41d1cbd5b64235e832eb936ba6d0df92959b79fd5ff2e6b194a2c83",
+      "docs/content/docs/troubleshooting.md": "68de1572f50020701857b7487b5330b47f14b1ad5efc80e08d6b1c4e79a53171",
+      "docs/content/pubsubs/amqp.md": "eef321c22d05a17a0891ec1fd8634517daac77d120d2e7f033d62d5cf01cd2b7",
+      "docs/content/pubsubs/aws.md": "5f4af20ee9dee92ebd96762c983a697d6224a91c8ed4ad9f3bf3639d8720dea2",
+      "docs/content/pubsubs/gochannel.md": "d4d28e77e41810e2f8cd383e49a79b340ffc8e9ca4a4e12aaff94fee7973f941",
+      "docs/content/pubsubs/http.md": "e7cb087599c86c8fc63eacd67950b016e28cb09006ec498503009f154a62ce6f",
+      "docs/content/pubsubs/io.md": "72561baacf1c8c0ad95fc37eb6f4cdde8dae6efaf621dfbfe59ac48b0cc26230",
+      "docs/content/pubsubs/kafka.md": "219c826d508b7e36db9d5985f21134f56a4de56bfb70f758c4e006efed1ab365",
+      "docs/content/pubsubs/nats.md": "6dd0142c21728f54c3b440d06cc76db3969db7a8521f6f839bd0e654c5880a36",
+      "docs/content/pubsubs/redisstream.md": "7ada746681e56d689d580ebaae8f8cd79c4d7690f3356d4aa8ad8453695879c0",
+      "docs/content/pubsubs/sql.md": "3b7572d61d2a3f571f39300cc1e62f226a1ec7e044cf089dd1953326b3e73262"
+    }
+  },
+  {
+    "repo": "charmbracelet/colorprofile",
+    "zip": "github.com/charmbracelet/colorprofile/@v/v0.4.3.zip",
+    "commit": "d085584efb48f2ad470e96cd0f3dcb8cc68a034b",
+    "version": "v0.4.3",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "57d6eeeb336030b89c0e0d12cf869f84b97a481cd00b350ef21fca995da5a39a"
+    },
+    "sha256": "656472ff48f01a098418a31667f3253cf34e04d4e1cb6c1a0a80f76ad370b689",
+    "h1": "h1:QPa1IWkYI+AOB+fE+mg/5/4HRMZcaXex9t5KX76i20Q=",
+    "docs": {
+      "README.md": "a401856954446f6663a1238811f1d587b1a432c9bd5528c03ec3c35c95eada35"
+    }
+  },
+  {
+    "repo": "charmbracelet/log",
+    "zip": "github.com/charmbracelet/log/@v/v1.0.0.zip",
+    "commit": "7ebb79be56e86db19d63254954c0694677a74207",
+    "version": "v1.0.0",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "2963ff8f76a7cb32c80021856e4626c6fee8a8e48c1c32cb8c21ed2705dc3b44"
+    },
+    "sha256": "564622bb814b4c9fc5e18b677d0f3af6b0f532ef0ae862d4c3f0500564c6160a",
+    "h1": "h1:HVVVMmfOorfj3BA9i8X8UL69Hoz9lI0PYwXfJvOdRc4=",
+    "docs": {
+      "README.md": "39d865f1dc40bd3eec2110bacc4ac455278ff0cce70e52fcd63687cb1340dc6e"
+    }
+  },
+  {
+    "repo": "charmbracelet/ultraviolet",
+    "zip": "github.com/charmbracelet/ultraviolet/@v/v0.0.0-20260615092913-2399af76d5b1.zip",
+    "commit": "2399af76d5b1a16554389b7e876144820e425392",
+    "version": "v0.0.0-20260615092913-2399af76d5b1",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "8a77c755a1d1fbdc932e86f0449549121820b6f4cc1234b12fcfc8d38013c1de"
+    },
+    "sha256": "62c77ec821007223dfd0d709d1f59ac9180bb6002197fd255b58c96dc18033fc",
+    "h1": "h1:4+r3uOJ69ueRBt4okgEfWZeXs3BD36HcDBmOIAUlETk=",
+    "docs": {
+      "README.md": "e62ab71aa3613a6383d15b53b72c20b78d18dd7064b47e6ada715f50c20f344a",
+      "TUTORIAL.md": "16f437070fd4fa7f6325778adcff50e4ebbe2d9098d334190d75827518aff4f0"
+    }
+  },
+  {
+    "repo": "chromedp/chromedp",
+    "zip": "github.com/chromedp/chromedp/@v/v0.15.1.zip",
+    "commit": "216cd353cbfc465ae6769aee88f52b4ee90d1ddc",
+    "version": "v0.15.1",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "a0420372ef7d3cf6d111994ee3ed30e606d5043ee9be12b270f6441b60e19bab"
+    },
+    "sha256": "097979a963559bbdf9c5d80dbec1e1d83d8e56d6f30c97c8eb5be578a7f01202",
+    "h1": "h1:EJWiPm7BNqDqjYy6U0lTSL5wNH+iNt9GjC3a4gfjNyQ=",
+    "docs": {
+      "README.md": "dba31dc207513bfeb9fa8735b1e2d377f4c4cc7887dd4084819d8e0f2125a9ff"
+    }
+  },
+  {
+    "repo": "cockroachdb/errors",
+    "zip": "github.com/cockroachdb/errors/@v/v1.9.1.zip",
+    "commit": "3fdcae9f5040e35557f917e29c20e8de800483a9",
+    "version": "v1.9.1",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "sha256": "eeec411c969fb66b63af83527677cb84cceb50ed5003c51209e6bd76f1103a0b",
+    "h1": "h1:yFVvsI0VxmRShfawbt/laCIDy/mtTqqnvoNgiy5bEV8=",
+    "docs": {
+      "README.md": "4ec629a7d2d350f1f22ec99268808c931c80bf750a8b95a88800ba73e380478d"
+    }
+  },
+  {
+    "repo": "containerd/ttrpc",
+    "zip": "github.com/containerd/ttrpc/@v/v1.2.8.zip",
+    "commit": "22392c2ec72135af70155428db18d458ecf3ce03",
+    "version": "v1.2.8",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "sha256": "feb4d5d9e4b7718cb2c4ced19e727848a1b8d6785745d14bc18a8d322266aa0e",
+    "h1": "h1:xbVu6D4qF2jihdh9rDVOKqUMiFBQk6YctTdo1zk087Y=",
+    "docs": {
+      "PROTOCOL.md": "5eac35e6852825142a8f58327215f9ef7355d60c603f760345ecc6b0b80d7999"
+    }
+  },
+  {
+    "repo": "fatih/color",
+    "zip": "github.com/fatih/color/@v/v1.19.0.zip",
+    "commit": "ca25f6e17f118a5a259f3c2c0d395949d1103a5a",
+    "version": "v1.19.0",
+    "license": "mit",
+    "legal": {
+      "LICENSE.md": "de95ed802d2f90e3c72cb3c9a927cca5f2aec234a3ef1250232db0f8178b2d93"
+    },
+    "sha256": "694b4265dc678e2a65b196371d5a6ec4eed3739f12a16021dcd2f0c1355d0ec6",
+    "h1": "h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=",
+    "docs": {
+      "README.md": "be73f2f11aab1e4fa9fadaed80c5dd5180b96e18b7e6d36a005dec0c84d7f1be"
+    }
+  },
+  {
+    "repo": "formancehq/numscript",
+    "zip": "github.com/formancehq/numscript/@v/v0.0.24.zip",
+    "commit": "1b42b98f5420c7b9d05cc664abdb6aee955bdb6a",
+    "version": "v0.0.24",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "5298fde98e10f7e9b3350c14812f928a161e7155c8d5c498cb7e1c2cf4b40b5f"
+    },
+    "sha256": "db7e4c83dc6cb6bd87297f976860a6bf16c83072857eb0ddab7504b01bccc977",
+    "h1": "h1:YBiDZ9zLVxTZVhtQ+taRcb6q2jArAvznWMfoWRVYGT0=",
+    "docs": {
+      "README.md": "8c85c48b8b92f5762db1193e166eb10bfb82a330ba1f8d5f925f98000f3bd5df",
+      "differences-with-machine.md": "a603d08cf756a82a050c54d5b4d8739cf458850b55a8c68994a1f3e60b2422e9"
+    }
+  },
+  {
+    "repo": "google/go-containerregistry",
+    "zip": "github.com/google/go-containerregistry/@v/v0.21.7.zip",
+    "commit": "c68d899782693b63b7549166812aa996f17a660c",
+    "version": "v0.21.7",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "sha256": "70c92eaefc68579adcd49cd95cdfab663b6fd82bf83ea40eb0e2c8ce09c0b8e6",
+    "h1": "h1:/vPFuVXDjtFREsVArW+0h1CIl5urnOhzei4X2DMW9IU=",
+    "docs": {
+      "README.md": "2e867ce27735e837308e777cfd70180236977dfba68f9199d6fb604db593bfeb",
+      "cmd/crane/README.md": "a136f4a2b6299a1776c233654c2b2d6b47a6e368b3a79b344fc984349bb2d9c5",
+      "cmd/crane/doc/crane.md": "aeafcce23695569cd8792ede77263066d1b40afa97e9629fa6a4a90b8ce8f8be",
+      "cmd/crane/doc/crane_append.md": "bd7f55b31f8170f58d6fff5cf0a19d626e7a61ec77354eba3a64df9ad542a9ac",
+      "cmd/crane/doc/crane_auth.md": "2afc0f4d051470ccf01c44daed83186d6290f56b3ced50aec0483cbd5b092a0a",
+      "cmd/crane/doc/crane_auth_get.md": "bf8a6b6ec843de997bd4980dd33e8364fe2ab16505d5bc2023fe4a3da971e0f7",
+      "cmd/crane/doc/crane_auth_login.md": "d3b9f94a87e199b5a9d2e08d8e62188160efc270ca25e17a0cd1d5eb80c4078e",
+      "cmd/crane/doc/crane_auth_token.md": "a33b6d4ca7349009e4e01d9e21630d9e028e9cfcb6e0b5c8102910dddc8fb418",
+      "cmd/crane/doc/crane_copy.md": "0e4509dfe611f32c1dc7ea3e4c2b530f28eb35eb03a4ebec0995eb51c5a87e48",
+      "cmd/crane/doc/crane_index.md": "7dc201ed9162f93b0308eb95e3e6939bd30facfcbe03b0ebdc9675f0ca2e41d2",
+      "cmd/crane/doc/crane_index_append.md": "a23a24fa865c8a401839658cb115cf270cd27340934e9669a0434e7b4552c8e9",
+      "cmd/crane/doc/crane_index_filter.md": "0864354aab49a78ba030f165402d64b67711dd4a3dc47f2e64374fc194af1425",
+      "cmd/crane/doc/crane_mutate.md": "84525ceb11e5807741927ff34d680230d5fbeb4b9504b698d5c1a3ef03cb7b3f",
+      "cmd/crane/doc/crane_pull.md": "eab97eee8fe30ef157a5e98536c56e31edba76db569276e603dd2d1153a22dcf",
+      "cmd/crane/doc/crane_push.md": "bd6276c9128259b0cff3215bd80e305b9b382fd9f082fb8399187e28cca3c180",
+      "cmd/crane/doc/crane_rebase.md": "cd441047fd1ef13c09a25d06b799013614514fae57e96176bd1a549783691366",
+      "cmd/crane/doc/crane_registry_serve.md": "a37ccb700566ff94460e54998ae716fe8945f707130ed020964c008a9a5c58e6",
+      "cmd/crane/doc/crane_tag.md": "4b704ae5c233f4492bbd0ca97eb5565faa0fe1a1e182bbe8513dad917070ed12",
+      "cmd/crane/doc/crane_version.md": "79c01f05dfa4e169660b6b4e87687a354635122d4484e0be3c3a1c6b9bfd5cab",
+      "cmd/crane/rebase.md": "eab899d4cd9e3e204ab7fde6121e35acc7a8328e2fd8fc148b24f38451c20105",
+      "cmd/crane/recipes.md": "af5e57f3c10d79caf908534f0e0ee465ef1e6f69b3795be3b839fb6198e5fb34",
+      "cmd/gcrane/README.md": "133bc40900779bc59b0d377b94a78a3d13e259671918a97625cd96752c5e762c",
+      "pkg/authn/README.md": "3f6d64798c88ced3fe1913da0ae5b29e074e5b0c247d821794250ba1ad01000d",
+      "pkg/v1/mutate/README.md": "a0cec08f7a57a9b48db4935c8656d5ff994f60fa91f88f31b9f8a85febd12937",
+      "pkg/v1/partial/README.md": "683129c767ec94bdeda9fe19d4b856ac54c9cf710994dc9c9208e6e3dd5b8cb5",
+      "pkg/v1/remote/README.md": "b72845cf74f34d784f7b89ca808281e4f70b8abbd85c0013da82ad07d12c2073",
+      "pkg/v1/stream/README.md": "0c75edf65fde33c540af90615b8e92c19b22e15c2e49b16510a0456a02f99795",
+      "pkg/v1/tarball/README.md": "404a2c698d055a58676fea25402913d2383ce0e6ac1634de681f874a8e806f88"
+    }
+  },
+  {
+    "repo": "google/trillian",
+    "zip": "github.com/google/trillian/@v/v1.7.3.zip",
+    "commit": "16c60b37edba51aca4d29f2f82463dae0a90f014",
+    "version": "v1.7.3",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "sha256": "e51b7846c0015b0a88d60313378409e7bf1c7da2b1a0314cecff9d7fddfca6eb",
+    "h1": "h1:hziW+vo4czis48tzx2GK5xRBl/ZxBA9B0/UR5avXOro=",
+    "docs": {
+      "README.md": "7187a64f790a3dad34f12fe64502b24addebae53d0419026b39909a0fb307fb8",
+      "deployment/README.md": "fc72f76af7c90d05ce3b9d410df5f21b2eee86e9c34ee9b069e4eefe2761777a",
+      "docs/CloudSpanner.md": "450acd01f578ae573ad86181f85d75944e7d284cec8c5d506ef7c93707302a72",
+      "docs/Feature_Implementation_Matrix.md": "6eba65468766863b0778e230aefe98615fd23b9007b74047234f319624d7cf23",
+      "docs/TransparentLogging.md": "8428ae0c195d58e9486ba86d8120b156d7d4e7f020aa0f24a12c1571d29fc1ca",
+      "docs/VerifiableDataStructures-Latest.md": "730b9a6521fc4cca81b06b6cc853a9be09c26962f0f508a39ac45a9577808e79",
+      "docs/api.md": "48b3a8ac0f9d58ae01fdcd1c48b0bfe6b09d5401d763c5857f94ceecf3f3705f",
+      "docs/claimantmodel/Book.md": "624148f6b88c6c3316b9f15ef41290f43bbe8682a5a9a0df15ac354bca3ca9af",
+      "docs/claimantmodel/CoreModel.md": "f07240f8828f538fb48ae0bee8a107cb61bbe72b18dabf8ad9606e82f5c3f68d",
+      "docs/claimantmodel/Logs.md": "9a4efe17a6fcf56226f566d42fddb2863336fe79fbf8008100fc582c2e23a7d3",
+      "docs/claimantmodel/experimental/cmd/render/internal/models/armorydrive/full.md": "79e5d3c27c0b42a63016d836088f84fc4d21f6b8d7b674d384979c660dbf2d6b",
+      "docs/claimantmodel/experimental/cmd/render/internal/models/armorydrive/logsequence.md": "38eba0924335269c7750a463f3d94cc58aaf991a8bc3be6b5e4d0d62fd9e6712",
+      "docs/claimantmodel/experimental/cmd/render/internal/models/armorydrive/model.md": "7f0df48be0b738c7f78ef70d55ee66387008c5b41f53f288b2ac63e5681645b2",
+      "docs/claimantmodel/experimental/cmd/render/internal/models/ct/full.md": "77eb697d6601473fadbe95312473cf920054daed01eb22555532010d1d5738ed",
+      "docs/claimantmodel/experimental/cmd/render/internal/tmpl_sequence.md": "e1bf3187da567d46486f4b2c31edf1599e815fa59e6d550c0a7ac97669c828bf",
+      "docs/howto/freeze_a_ct_log.md": "613ca318d3a9299f6543dcfef07d7378024ee09a93eb8ecb4da8a00e3e0663b0",
+      "docs/merkletree/treetex/README.md": "6f8cb9a08fdde09e7aa3334ad5ab183a25e93afbeb18034bf7d84552a1faa928",
+      "docs/storage/storage.md": "da390b3f639a7938daf571afdabd975b905db1f074f5ab879892ed10fc8a53a1",
+      "experimental/batchmap/README.md": "d25cb036c47f4c6c0bd68a573dd2fa3c59142d280877edff330190ea750eb7ce",
+      "quota/etcd/README.md": "d9ca1367226c498c34748ee863d87dd643713ac1b2909e8d52547b332e922ae4",
+      "storage/README.md": "786a0dff87fb938caf34e906cb809861fc7ad3e6e46ca309ac5921018496801c",
+      "storage/postgresql/README.md": "564779891f2163da512581621ffec2bc91380a3f14bbeb5656b0813d765dec5a"
+    }
+  },
+  {
+    "repo": "grafana/dskit",
+    "zip": "github.com/grafana/dskit/@v/v0.0.0-20260703122047-de1ec7541c44.zip",
+    "commit": "de1ec7541c44b599f92d97590ed508f301446269",
+    "version": "v0.0.0-20260703122047-de1ec7541c44",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "0c79360b9a854a6d498a630c57f16270914917c0fa844e18429011527c0236fd"
+    },
+    "sha256": "23e2d726b4dc377c3608813e844c2a1b556b12654da546ee91d1e15c81211023",
+    "h1": "h1:UvN85f1puVLpC6g9QWH+rcLiT7dGaBqNQrf+HPvwXgc=",
+    "docs": {
+      "README.md": "8e472b55d1f376e9f71049ad7727a2b663412f782cfb376b9a21bf0a6b5e1d41",
+      "kv/memberlist/DESIGN.md": "17237bbd808e9088975dfd0a08fa2d91b2d92e3631ba2f0c0efd5eda41ed1edf",
+      "server/PROXYPROTOCOL.md": "76f66d8a020b60e100d43daef1480e39a671131a3618993fd1a325cc3a9647f9",
+      "spanprofiler/README.md": "6092b2ccfedde2b00dcbdeb70113297dcc08e31f242f8504551b415a3a889351"
+    }
+  },
+  {
+    "repo": "grafana/grafana-plugin-sdk-go",
+    "zip": "github.com/grafana/grafana-plugin-sdk-go/@v/v0.290.1.zip",
+    "commit": "9223a0789a72ea0c2ba64258251e5dba8d9389fe",
+    "version": "v0.290.1",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "ddb5affc0c18ed3f3c5b856156bcfe4b336dff4b3a11f9920e96f10771d018fb"
+    },
+    "sha256": "95638b8ae3a9b05889cc751cff0146de041c3ceef3f3772adf08e300163d87ca",
+    "h1": "h1:wNX4R8sHxEAmtmFhmV05IsLGznzdMKvN94v+2Pz8Wkw=",
+    "docs": {
+      "README.md": "75c9ab2800058c018341c4f77a0faa82aec33b99d0bfaea91fae40c7998417a2",
+      "experimental/e2e/README.md": "fc95a548ed6c09dc289d271d49189e068d7c4d918cefa6febdde485a9af77509"
+    }
+  },
+  {
+    "repo": "ipld/go-ipld-prime",
+    "zip": "github.com/ipld/go-ipld-prime/@v/v0.23.0.zip",
+    "commit": "bfde41887909ba55bce085800d7b7cbdf16caa62",
+    "version": "v0.23.0",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "1220ff775687e47e4bfc122dbfe3cfc68ae73d134a37984b140881fae2797867"
+    },
+    "sha256": "d07e060a49af90348ce6ca9ef939f5b3a2ebc3c927b8c552302d38bf90d734e0",
+    "h1": "h1:csqdPZH60BsTC+AZrv7fpa27v+09I/oTqyHYYYE27eE=",
+    "docs": {
+      "HACKME.md": "f74175ad906170eabc3a489a6b1c357d407749ca5113753f210da0ad7d212278",
+      "HACKME_builderBehaviors.md": "c43ee72b82c75bf9bca9db0aa756e59be05d91b189a62ce24b770171d262fa19",
+      "HACKME_mergeStrategy.md": "da5b1c370a632d99058524daf4d66cbd20f6bba408b92c2cecb4dd98a55a4978",
+      "HACKME_releases.md": "9e1192355d4791fd6831c8715d2524864c661d5e7abd8739878173b78b01825e",
+      "README.md": "e4f919c19b42b4003f3372bca0abefd6d7150dbfed6e75d9468bc0e1b96aedf0",
+      "README_migrationGuide.md": "b408d5ebe35d451be485e835e58821cea4ba0180acfca41cc2fe1c71855c0666",
+      "codec/README.md": "77ae97c74ebe7ecb7e39d52316b2e974d59d4fb517fcb66de3997b2ded35c804",
+      "linking/cid/HACKME.md": "89659d0f072b85a208608b53e5e957c8fb3d46868e5020ee44224822c2873bc2",
+      "node/basicnode/HACKME.md": "a63ba6a92bf8aca1620fae529f45285c2799c3d647d41997f07f5388a6009277",
+      "node/mixins/HACKME.md": "6b4629ff8c581bcbfbb09e3a88590c26b38474dee5fee2e816f212addcbd5e0e",
+      "schema/gen/go/HACKME.md": "83ece92bcb83930fc1ca3d510758da0588e895b4b98f2af5153bb0f03b914684",
+      "schema/gen/go/HACKME_abbrevs.md": "c490b0da1da7bfa8b3a49b59a25577eb85643942cc9b146077a12c943a621784",
+      "schema/gen/go/HACKME_dry.md": "0b6643d130ca57443465c00a20a4b5ad6d9558572dd090e91760d42578cd1c85",
+      "schema/gen/go/HACKME_maybe.md": "b371fc0d600971ed27b7fd86d3eab02f11d2e4bfb5d8a9f625c3525993f20d12",
+      "schema/gen/go/HACKME_memorylayout.md": "3ce72e84d5dc9ea6a62ede9f684f9c96e1e9b4faf25578dc416084a44ae42233",
+      "schema/gen/go/HACKME_scalars.md": "70d4cb9dd8b13f98782fc9fc3ad8296858c0097b6601dde88f68e60cf6009766",
+      "schema/gen/go/HACKME_templates.md": "344f814a5ff0426862dc404c7a92380cf571208876ac22399762659526e8ed8c",
+      "schema/gen/go/HACKME_testing.md": "0460e7772f6e746bd8e5178dba4b1344fe14dbfef01a23f44a73a78345d9a09e",
+      "schema/gen/go/HACKME_tradeoffs.md": "25b6b31908306c3c818d5ac5afdb969da7400a9a321b2e40ef05910174a07d28",
+      "schema/gen/go/HACKME_wip.md": "23880d24892673de646114963db368aefeb1afcc8e64e58108e8cac237a6e21d",
+      "schema/gen/go/README.md": "337a1c41acf2bccf00666435adf2affae967e1758d8ba5d55d1d35033f484546",
+      "schema/gen/go/README_wishes.md": "d6159fb281ef38acfee2b1ac6796d9d18e6eb666b68f0b858d857523d9c74ed9",
+      "storage/README_adapters.md": "642f93c52b59516addf84bf02df06bac49bd96579a91a37b25dfe61b20a93ae3"
+    }
+  },
+  {
+    "repo": "ktrysmt/go-bitbucket",
+    "zip": "github.com/ktrysmt/go-bitbucket/@v/v0.10.0.zip",
+    "commit": "76154f9be8dad2371263918615a66c07ca6bf0ba",
+    "version": "v0.10.0",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "fe8fefddca792849eab2499c26649ac6b4898fc4533520789ccb85eb552fc4a9"
+    },
+    "sha256": "de4e76e6f5c3d31a5ef2cd35cb3ab4695e9a81479dee6472f7f82a06dd176baa",
+    "h1": "h1:miXSfqFb+j0pPBB9h8kw9f/oeq045WOPI4hplr996+k=",
+    "docs": {
+      "README.md": "1564180b7c31ecb118c1b0b204513ca283c8f1a1922b67641de37198f4ccc1c4"
+    }
+  },
+  {
+    "repo": "linode/linodego",
+    "zip": "github.com/linode/linodego/@v/v1.62.0.zip",
+    "commit": "c9e8dba25e3a66ac274c61fad116f9a8323c8f15",
+    "version": "v1.62.0",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "71384d6fbe949c656fc9b7879c2f061439dab20ceb2720c5cb8a8bb6aa68fcde"
+    },
+    "sha256": "42b6a4ec1b05fee4c76d8625fc6f380b6857f7d2fbf0f12185c1f5171d7e6420",
+    "h1": "h1:eCo1sepsIPGkI66Cz9IaCylWxKDD2aSc5UYq20iBMfw=",
+    "docs": {
+      "README.md": "e728c81e78639be4a2e1fe250708c40d58e53b580e8f5cf28efbc7ebf39e74d0"
+    }
+  },
+  {
+    "repo": "mdlayher/vsock",
+    "zip": "github.com/mdlayher/vsock/@v/v1.3.0.zip",
+    "commit": "ffafd72337a099bdd3828f03a78e19994afb50fd",
+    "version": "v1.3.0",
+    "license": "mit",
+    "legal": {
+      "LICENSE.md": "5d24a7ca6850e288a5b7c596a0d5f03d71c862393c7b808286f57b27b79cac23"
+    },
+    "sha256": "ba913d18b9506ccc9f1f391a499ca31a74c12fb01c9cf3bdbd218e56e27ad97e",
+    "h1": "h1:bqQfZ1OznI03y6YiXp2sze05RVdzLn/zsfjnjd4+ivI=",
+    "docs": {
+      "README.md": "b73f2672e2ca2a632df8bcf4bb6bb9b2b9f79ed2b0ff3e9b647bbbfa8d6c417e",
+      "cmd/vscp/README.md": "a481d29935e7db90d2da38adbc24dd03f595d103d4511ba04dc468018cc34721"
+    }
+  },
+  {
+    "repo": "mholt/archives",
+    "zip": "github.com/mholt/archives/@v/v0.1.5.zip",
+    "commit": "e30ac601072652c24878b23f9af87ede968dca24",
+    "version": "v0.1.5",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "bca179578a47d06783913f6663766f184d8b128621a94a9899449cded377142c"
+    },
+    "sha256": "634be5320d8da86e249cf0dcf01f00f6842651fb515f4519f0fb8a4c3e779254",
+    "h1": "h1:Fh2hl1j7VEhc6DZs2DLMgiBNChUux154a1G+2esNvzQ=",
+    "docs": {
+      "README.md": "25795d1c785fa78973dbebb6f9e408d46e44ef2e0ea1cde5915bc90407a980e6"
+    }
+  },
+  {
+    "repo": "percona/percona-backup-mongodb",
+    "zip": "github.com/percona/percona-backup-mongodb/@v/v1.8.1-0.20251124214042-d06cab743541.zip",
+    "commit": "d06cab74354117264d690ebdc241ac70fd56a609",
+    "version": "v1.8.1-0.20251124214042-d06cab743541",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "f5858f02c6e98026d7c0bf68d8ad92a4e35249cde7d695a49099e85dc5f43820"
+    },
+    "sha256": "be95df0d20fa85c174b2de01a0ff433e5fa70767a92c3a88e4b1f4ae6f0c8695",
+    "h1": "h1:17Tm4kcakt/dV+S6AehlfsB07imqNjaWbAjbUtjxqM4=",
+    "docs": {
+      "README.md": "e6918b8e5cf88b8603703ab486a40aa4f13332d16e7a792ff09f26762d22a299",
+      "e2e-tests/README.md": "f6be586a181a4d8d00b6f2a727594eadf0c236a9456df0cd8ab7da0d9a509b2e"
+    }
+  },
+  {
+    "repo": "prometheus/common",
+    "zip": "github.com/prometheus/common/@v/v0.70.0.zip",
+    "commit": "5eff7a827920b6f175ea02b222f7c827a0fe80ad",
+    "version": "v0.70.0",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE": "600244c8052c8c1d307043fafacbc83b429c171dd8e08f5a537c0a54014585ee"
+    },
+    "sha256": "e2d490e176cf115b087c97b5adcbf40af9e413c1e017bd4fe0c6fd8b25cae4e3",
+    "h1": "h1:bcpru3tWPVnxGnETLgOV5jbp/JRXgYEyv65CuBLAMMI=",
+    "docs": {
+      "README.md": "6cde76c7d7cdb42ab4ce483b0f873f4a9e38487084ca66c87a45ab43ad34e3c1",
+      "RELEASE.md": "d74062c792c2042342585aad9a8be17548c853e0c68f5e7c5431c44a881be7da"
+    }
+  },
+  {
+    "repo": "rhysd/actionlint",
+    "zip": "github.com/rhysd/actionlint/@v/v1.7.12.zip",
+    "commit": "914e7df21a07ef503a81201c76d2b11c789d3fca",
+    "version": "v1.7.12",
+    "license": "mit",
+    "legal": {
+      "LICENSE.txt": "03a26b06d224380a02bf100e05fff3b2dfc71b14d4e2fa685ec9963a87563c22"
+    },
+    "sha256": "d954c3f877cc5b98a10852bbb642c49758948d9527f1b588a544b6309d336ec2",
+    "h1": "h1:vQ4GeJN86C0QH+gTUQcs8McmK62OLT3kmakPMtEWYnY=",
+    "docs": {
+      "README.md": "d78bc61d23ab010aef426ac6c2985d137a0c1309d87c54d1c80ee9587cadc9e3",
+      "docs/api.md": "d9606d798f3385ebe1043ff29d344027a0998a1d33b07e68346a796cb22a9bed",
+      "docs/config.md": "5dc305e6e5fba5d38356f1f6c0ab05941a40551f1d748ed93c541a3f07146bad",
+      "docs/install.md": "5ca3d27feead184d50bab2040ce3ad82deee07d081234042d7f78e84e8a7b5b2",
+      "docs/reference.md": "39cf8e88e8b3e9ed5d29749933d96118703bd4a6793cd9440b77dfcd350ade22",
+      "playground/README.md": "006ef22fbc2aee5d25f18a6927e6ebfb4d0f18818979375017f5262f48f26a9d",
+      "scripts/check-checks/README.md": "56dfe6564fda2e462bee5788130404db416a29b234c9f7eb03def0e3f9666f5e",
+      "scripts/generate-availability/README.md": "0c40ad5db09f6a9f0602b8fa3fb06fb875ef0c3269928a9e12f569945f5a64ba",
+      "scripts/generate-popular-actions/README.md": "9a2f501e05c3afe57514904ce90d74a1a82fe0d10111b3c6f087c6c8a8f39080",
+      "scripts/generate-webhook-events/README.md": "4c373fd8b535158318f2049454c4de04648fc6f4f1be0074f23fdbaa1e339813"
+    }
+  },
+  {
+    "repo": "scaleway/scaleway-sdk-go",
+    "zip": "github.com/scaleway/scaleway-sdk-go/@v/v1.0.0-beta.35.zip",
+    "commit": "1fc11916a52027cd170adfc0689a1690009bd0b5",
+    "version": "v1.0.0-beta.35",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "4224548dc1265370ae7bcb9b2b5554a69a2ef7ad53bc2295c68cbca30ea78026"
+    },
+    "sha256": "9259fb6624ef0fa5b2cb9bbbdb16184a47dc5935eb6beb12d9bb208abc749216",
+    "h1": "h1:8xfn1RzeI9yoCUuEwDy08F+No6PcKZGEDOQ6hrRyLts=",
+    "docs": {
+      "README.md": "4a79a9b41d139fa1a1fa37e714b880ba7ed294256e0a11422d06f10d68f27160",
+      "scw/README.md": "0bdca8d3dcf65ae6c47c136312b182940542de50ad516a7cab3545216e3c5af8"
+    }
+  },
+  {
+    "repo": "smallstep/certificates",
+    "zip": "github.com/smallstep/certificates/@v/v0.30.2.zip",
+    "commit": "6e8ec61405239cf3f37b2bbf260a587b7d2e4e31",
+    "version": "v0.30.2",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "6fac0a40e0507e3ba32cd3471c808fa5ba4b088700bd22d81250f40f6cc74db5"
+    },
+    "sha256": "7f8d8b9bc0ff69bed8334750b41a486f1d942c5993be8ab3b399a6b8a3d790e4",
+    "h1": "h1:1G3xBi8sJ740iA1mMPW2Svv7EIZKJ4Zf/iQtA5QlN0Y=",
+    "docs": {
+      "README.md": "02c6439cbcc6f0c2260bfb2b014d28cffc8d86263a9fda4a2496caad95ecb897"
+    }
+  },
+  {
+    "repo": "spf13/afero",
+    "zip": "github.com/spf13/afero/@v/v1.15.0.zip",
+    "commit": "399bb34ad9fd8a252ad1d8bfaef96279b66dc774",
+    "version": "v1.15.0",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE.txt": "5e3400b93bbb099e83e52bab885e7441750673c21f97988ca3f1240639b63283"
+    },
+    "sha256": "d03a0bbce87eeaa1c23f0c0276707bb2d59f46efee875d7d7f1d570201be6e1f",
+    "h1": "h1:b/YBCLWAJdFWJTN9cLhiXXcD7mzKn9Dm86dNnfyQw1I=",
+    "docs": {
+      "README.md": "63a8b494782344be56c4125b332378c5a7a80396d2e6189e75b9e3a91941e35e"
+    }
+  },
+  {
+    "repo": "twpayne/go-geom",
+    "zip": "github.com/twpayne/go-geom/@v/v1.6.1.zip",
+    "commit": "35c4f489de5a7c7ff43af07e02c07a121fbd6a70",
+    "version": "v1.6.1",
+    "license": "bsd-2-clause",
+    "legal": {
+      "LICENSE": "da768bc957ae59e3436b922f8e5a29c050c192d88161f5d2f90ce5e58f9fd08d"
+    },
+    "sha256": "7208de13e67645c7d4d3a1cacc954a6abbe4aac517fa69de3d844aabd395cebb",
+    "h1": "h1:iLE+Opv0Ihm/ABIcvQFGIiFBXd76oBIar9drAwHFhR4=",
+    "docs": {
+      "INTERNALS.md": "b42d424b8362b46f61881ce6e17bf9213e62b0715613dafaa47c6db0c6c524b3",
+      "README.md": "329b03d90c1bc6b725dd1565e9c474f984aba094cf5eedf720e7829f6699aa6a"
+    }
+  },
+  {
+    "repo": "zclconf/go-cty",
+    "zip": "github.com/zclconf/go-cty/@v/v1.18.1.zip",
+    "commit": "dcb5db6917182028fab2819852b7cdc72e2b7ec9",
+    "version": "v1.18.1",
+    "license": "mit",
+    "legal": {
+      "LICENSE": "ddbb0c0aacf1a262c6724fa82cc24af9d5f5d9a99bf3d0d9a5efe36b5a638e07"
+    },
+    "sha256": "3430914fa953ddef8772204ab748fa4acc00b9bddc230a369009dd3936dab31a",
+    "h1": "h1:yEGE8M4iIZlyKQURZNb2SnEyZlZHUcBCnx6KF81KuwM=",
+    "docs": {
+      "docs/capsule-type-operations.md": "3a4fb3a984d0b960224024acccac770240e194017d7f09b0f8f523717b0218cf",
+      "docs/concepts.md": "ea66ff37f14f38b3fab15f91431c3386a9134fab2474e332cf696baad16d5c6d",
+      "docs/functions.md": "059b418558f23cc733924fba1068f7ba11eda2db69eb415302281bf27a07131e",
+      "docs/json.md": "78eeb35d53ce9852c7fa19c2f0a665c763502605c4f263b73d2b0fe7c63f8615",
+      "docs/refinements.md": "097b77a31d6e64c1bae67ed3f87978351420cbdf1b1e18f2a95da473728b8575",
+      "docs/types.md": "1fc055b44b27eab7a26b86415336bae77eb5d9530ada29a588eabc6864f1ce7f"
+    }
+  },
+  {
+    "repo": "m-mizutani/gt",
+    "zip": "github.com/m-mizutani/gt/@v/v0.2.1.zip",
+    "commit": "2988e0d7b3f99e96ed022b3242305548fc841ca3",
+    "version": "v0.2.1",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "sha256": "019442ba837e02de8121884c035ac5e2a35fcaef81939e89b9f39409f449d954",
+    "h1": "h1:mOl1PPIgEHoW2rQgqkfE31OGID06dO2uly8X8kvOEVY=",
+    "docs": {
+      "docs/README.md": "3a094fb0f43ce8c6914d501765cd8922fe08c046a67b8213ecd1ab20168fad6a",
+      "docs/getting-started.md": "76cc41d7b81832aad19ed883e3165a35d7347692b8a33bb988c462b3ed792d3f",
+      "docs/patterns/describe.md": "d145558543a8d356f1d5d37692028c3e0fde908751517d72eecd7562ece8ab4e",
+      "docs/patterns/method-chaining.md": "866f51ba1af1cfcdf652aefc7e3309885efc635415af3320b5559c80bbd27adf",
+      "docs/patterns/required.md": "60d318e7377b35278ed085e97e826ce88c0db193a531398b3cf318e7d9d65c66",
+      "docs/skills/SKILL.md": "89601d365fd05a8a40caaf2307caa0f09f91332475161b0345530e054658ebdb",
+      "docs/types/cast.md": "3c861692df9089817543bfb4a493cea4876d520e577f454d9975f6128c694438",
+      "docs/types/error.md": "d5f8d8c04011cc5ddd958d04c06284fd880a2b993e12a8f004a13ca8b077cc53",
+      "docs/types/value.md": "23496cef4f90acf93289e835bdc8f8b39f7205552102b69c76e378041d78810b"
+    }
+  },
+  {
+    "repo": "nats-io/nats.go",
+    "zip": "github.com/nats-io/nats.go/@v/v1.52.0.zip",
+    "commit": "e9f2a36e31b1065f69b252ea090c01e8869eab0b",
+    "version": "v1.52.0",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "sha256": "e9174aa7a3a96a432dcb76a0f542fe1d30f6604cda1d60cae460e0b6ebe68224",
+    "h1": "h1:n3avV4VBsCgsdwh71TppsTwtv+QdPs7ntSKM8qJLGsc=",
+    "docs": {
+      "README.md": "227ac201b68f2a3e3870ba907fd70ef9488e045840363bf3bda5d041d8b34617",
+      "jetstream/MIGRATION.md": "41ffc5dd848e3ae01c857c2ec6d225c7e5587601c7f997dd0acfa895e508edc4",
+      "jetstream/README.md": "273201bbbf0fa32b009048314f94d27ded99fdf6d207002fbf54780574c18502",
+      "micro/README.md": "64cb3ca3e26a856356a6de8d8bfd0b1c3555c677e98eddab22bb7c547f1ad280"
+    }
+  },
+  {
+    "repo": "bazelbuild/rules_go",
+    "zip": "github.com/bazelbuild/rules_go/@v/v0.61.1.zip",
+    "commit": "4b05ddfe19b4d2afa8d7d5f4ba9e4e4c0037e9e5",
+    "version": "v0.61.1",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "sha256": "8336eaaa47a3a225de73332593dd0663082ac3bd4172be1da2d6b5d45a67e363",
+    "h1": "h1:F7jqdw0Zp/RtWFDbLFuVa2DaPjUQkqZOLCns8vCxSWg=",
+    "docs": {
+      "docs/editors.md": "64218d6b36614c60390c2d47649f27745151d854aef69fe55f20ee36111e5d03",
+      "docs/go/core/bzlmod.md": "d171eae67dd0e126e78cfc9b3a7f639cc125d8b149af5935c518e000bd7e2346",
+      "docs/go/core/cross_compilation.md": "365638a8e189721b4b03f8126347882d41c3eb42ddf4312de2c1e687c2e136a3",
+      "docs/go/core/defines_and_stamping.md": "3a79282645b5d3397ebede6aa8a02c908cef563b3cc43cc888ec241b7e328038",
+      "docs/go/core/embedding.md": "0c2086c68f5e3a692776cbdf13400dab2e67a1ead2425cacfb9e41904e609ae8",
+      "docs/go/core/examples.md": "8c8df8d51fa6b5a9e75a2a14517d32136f02cfd76ecb666dcbd935144daeeb5b",
+      "docs/go/core/platform-specific_dependencies.md": "03419154818c6c6e5052a0dda620a9d2f4d1c6d5ae67e564b2607a45a7b3b1bf",
+      "docs/go/core/workspace.md": "6b4ef68360391bc20b6ba3ae33052501ca274f8652f204d8d4fa90d20c4d67a2"
+    }
+  },
+  {
+    "repo": "moby/buildkit",
+    "zip": "github.com/moby/buildkit/@v/v0.31.0.zip",
+    "commit": "c411f0ac55a2c56d3d68b7d92d257538d5d6f464",
+    "version": "v0.31.0",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "sha256": "0f2488576d69cf5c166e965e202bfd1108de93d4179ab1eb6d0ecd846a6b3f27",
+    "h1": "h1:hMUAbQGgjtzJDDOZ6o7MQk5XBZkBTyzLWEvnjguHHQI=",
+    "docs": {
+      "README.md": "77b25e12429d20afc0c5a9f0d1bf2b35717f94508303dd70ff5ed956dd3d3fd2",
+      "docs/annotations.md": "66edd656ca87ebc3d27e56ee81428c0307fa1c013e463eefb60bcd9d26c18d6c",
+      "docs/attestations/attestation-storage.md": "1163a5dd5a111b859ef97c07228f413faa83864be5cb68aadcba4106b852046a",
+      "docs/attestations/sbom-protocol.md": "436d9e1b4fb9579aa86c7958589d9655efeface2d0c5388699ddf955c764bc89",
+      "docs/build-repro.md": "3206586211dc988d3087900440576857081ff0e1154ebb5f0f9e98e5bc669928",
+      "docs/buildkitd.toml.md": "f97f5680b6474cc68daa3a93284240d2a299792418191139cdd2ae3e33532c07",
+      "docs/cdi.md": "c5e1fbb31ad9eb6699f89f1e1b7179bb78d24e9c18b990f1a363c0de14de135b",
+      "docs/deprecated.md": "6a27afa8e241df073c6ce09a4d384f7957cd7fe0e1cdc5beef5c03e6fc75efa3",
+      "docs/dev/README.md": "712080403d923f879c66fd96a4be5f6ecf58691366fce7f489ee84ff69fb782d",
+      "docs/dev/dockerfile-llb.md": "92e12438b3e3cc97e90db2e73bced14bceeb27a12db6b9cd2016657e6da44d19",
+      "docs/dev/merge-diff.md": "a4c9f311bb8440b1111f0f5ae97c6a32e12f87ddbe83eac0190b5663ddb6676e",
+      "docs/dev/remote-debugging.md": "57e3f9dd15e5fbd0c8b23c967f3693cb7d49054678360858676b83bf9647a14a",
+      "docs/dev/request-lifecycle.md": "f37b9d1474536a3078b6f2e2c459b2db03d802a0caf18b5a793aa39cd08859d4",
+      "docs/dev/solver.md": "09e50242cd7d8a310ab4f9cceac4e824e65ea1778aab003cb42ef302d06d7c4f",
+      "docs/multi-platform.md": "7bd37029519b5a195f44fc21ee3c3d94339b3b99486a71fd3ae84ae7990c5706",
+      "docs/nydus.md": "99be4f70188fb33297b469c2710f3b3f4520f7ff1fc876d5d67c12290f8d545d",
+      "docs/proxy.md": "2e7fd16f5ecfd55cab354c601ff87080e1dea330db2c80bfe89a7d071b05afd6",
+      "docs/reference/buildctl.md": "a97f52f3132f68a3421d492f0d0db9c438137e0c74927d7419f1dd3d74fe72c2",
+      "docs/rootless.md": "156c9ba88d14be15a641b3b6ef982a50c7d3ae60a64c3a606747078472801a67",
+      "docs/stargz-estargz.md": "e92bb7c10143cea5ec27992e9d52ec7561d34a682f7d423191456512b23efef4",
+      "docs/windows.md": "2bf51a57cb3e5c76d1fbd781b8c7acd3a742ac4ef7c9f642a96bd998d7d1d226",
+      "frontend/dockerfile/docs/rules/consistent-instruction-casing.md": "d2370f2a2e4ac9e3fc515f0dda293a18ebf8a3c14af3a41d28b84a2cae2cc4bb",
+      "frontend/dockerfile/docs/rules/copy-ignored-file.md": "e842ae247f60d2454df49a0cff3f4df3b6d9ffec6a9011a101be84d42d98ce2e",
+      "frontend/dockerfile/docs/rules/expose-invalid-format.md": "f3d0d36f0f1697478b07638655058513ce0b0a794b1d18d229ec808ce63d48ef",
+      "frontend/dockerfile/docs/rules/from-platform-flag-const-disallowed.md": "70247148369f5dbd65f1488c4ce98e24ef35c1875f14e439579bfea52b8165a2",
+      "frontend/dockerfile/docs/rules/invalid-default-arg-in-from.md": "ba1abfdc8c895ee3b780c818b838d95d238f2dd6b48e1baa24b49c2170ce5b0e",
+      "frontend/dockerfile/docs/rules/invalid-definition-description.md": "676a0b851239e2d4001d4c010160dfd232459d04e75383cc9592fba0b9997938",
+      "frontend/dockerfile/docs/rules/json-args-recommended.md": "e4ea90091d4f19989f1410316e76ef48310f4d6316891cf9ea942782808e459f",
+      "frontend/dockerfile/docs/rules/legacy-key-value-format.md": "af5a653b8cb069d9f1276cea0839fde97661e274eba244c5d262d45344c6fca3",
+      "frontend/dockerfile/docs/rules/multiple-instructions-disallowed.md": "108689c5f3f5a6b86565481be991fc4d430779b65f0dcc2101e582e728b5a27e",
+      "frontend/dockerfile/docs/rules/no-empty-continuation.md": "55d1c6d02263bbfc9163cdf8026dbbf60214b5a280cf5561067b7fc4a87ccea7",
+      "frontend/dockerfile/docs/rules/secrets-used-in-arg-or-env.md": "4c1dd9b3762833476cfb206f3c936e7496c4a65a8b05f644ddace10a894d9aaf",
+      "frontend/dockerfile/docs/rules/undefined-arg-in-from.md": "1965db05b38324344bb56628424f8087927da5ba76e9d48aaa4d5b93f13749b3",
+      "frontend/dockerfile/docs/rules/undefined-var.md": "3d4536fb34c7bb644f446938f3efc0a542aaf17e8ca0000760c3b04650f5b620",
+      "frontend/dockerfile/docs/rules/workdir-relative-path.md": "8c9b0212e1ac2777d17f4abaf68516600246777ad903598af783268c4f42a5fc",
+      "frontend/dockerfile/linter/docs/ExposeInvalidFormat.md": "57acf315b8b82248882ee6d6892cf209200e529048bb7c3d9af116b2d58fb1de",
+      "frontend/dockerfile/linter/docs/FromPlatformFlagConstDisallowed.md": "25d4e4ae102df23038cce1b264c35fc9580d185a531f4b6f6cc6588198c2e013",
+      "frontend/dockerfile/linter/docs/InvalidDefinitionDescription.md": "3b16801d9ed08190f0ddc3ba88e3efe3c5252686c0516264ff400fc3cb94946a",
+      "frontend/dockerfile/linter/docs/JSONArgsRecommended.md": "6c58f25454de0a9aad5eb6f7d69d9121ae669395df690061e798fba9817bb4fd",
+      "frontend/dockerfile/linter/docs/LegacyKeyValueFormat.md": "f7723bf4829c3f64cb22ca5d40e1daec497e71fbb0cb8834d36871d3dbb682ad",
+      "frontend/dockerfile/linter/docs/MultipleInstructionsDisallowed.md": "ff0bde47afd146dfabef37a6fdd21734d9eb2ad10d1685a0b3dd6b5be3b59622",
+      "frontend/dockerfile/linter/docs/SecretsUsedInArgOrEnv.md": "3800fe684dde3e370016b5fa7d4ab55d3667614a553d0f705ca86242ce70419d",
+      "frontend/dockerfile/linter/docs/UndefinedArgInFrom.md": "f207462d888fb66fd39c7a438a645244cdc020688d129d3d94b14821e0d496e5",
+      "frontend/dockerfile/linter/docs/UndefinedVar.md": "18cfaca737fb03f0dc8d82b1e2e63e0e0ecb6fd6e43374ee48f527f972b199d2",
+      "frontend/dockerfile/linter/docs/WorkdirRelativePath.md": "b909ee89e949a6f30e0e6c434094020cc50895f11c22380c74639fcbc09cbb98",
+      "hack/composefiles/README.md": "39b3fdd5a33feef59e4db57712dda2bca39cccc9ffb77bc457935eb4629f8418"
+    }
+  },
+  {
+    "repo": "prometheus/alertmanager",
+    "zip": "github.com/prometheus/alertmanager/@v/v0.33.1.zip",
+    "commit": "2c8da51e03f3dbbed24f9711ca2d76aab4eef9c5",
+    "version": "v0.33.1",
+    "license": "apache-2.0",
+    "legal": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE": "24f7d73529defd2e28b4bb5e0f0396cebb6d3e74b7f66a26b62d0d3251431582"
+    },
+    "sha256": "4b1e2d7a43b638775486672100578499681754aa1cac3831e79490de0f15d8ea",
+    "h1": "h1:PJHGvTdb8Q0ZEpJnWff120WxB2kxIScLa707AaIudTo=",
+    "docs": {
+      "README.md": "f80d39a49f8883b801e493b39f95c320f8344c028a71df8b4eae1b6a6fc004f8",
+      "RELEASE.md": "d039977a9b5185dd192838102ea8f5afdf4c4cddc649fd11004ed73b2e52dc9f",
+      "doc/alertmanager-mixin/README.md": "d2678ae4f5be7b7eaace0b4d58bd0a83f0d842ea735e643d0d78ee9a7debcd9a",
+      "doc/design/secure-cluster-traffic.md": "df53b3c7150ea879efee98a019bee0e20f3e12fe7b36028e74a071576648061e",
+      "docs/alertmanager.md": "6fda2c11cd14b17737b9e77e68ad7758dd7f97dc20a17502cfaca84deab62aca",
+      "docs/alerts_api.md": "e12d7ea73f270aca945f8c5dd8093abc754f5d41541d2131c1f778e379fe7e54",
+      "docs/configuration.md": "0748fb257ce6d1a763b55d367967a57209bf2c73f8bc948d65335ff41fff1fc7",
+      "docs/high_availability.md": "55f3cbf5a6912e36a925d005dc404a84a410068cfc8629c8e280bb7314bc9c61",
+      "docs/https.md": "35267c1267c5e1e068440accf45f86ef3e8ce3f2d4daceb187c82c8e12ddfe7c",
+      "docs/notification_examples.md": "fe1d7d47dfe0ce0c362bb32071be6571c1aef71c18a5b9d1b953516de65d8f19",
+      "docs/notifications.md": "6715b56378f6282c5e510b92a2683a93510a6d1640835ef3fbfe6d6a923a6210",
+      "ui/app/README.md": "cead6dc1217dcb5ff29aabb6ed20cfe3cd88a722030fedca4339481504c3c730"
+    }
+  }
+]

@@ -1,0 +1,374 @@
+{
+  "31aa79387f27e730e33d871925e152e35e428031": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "LICENSE-MIT",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+  },
+  "3223ab3223dce47f710678cc24a0aac1a7ecc722": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "LICENSE",
+    "sha256": "f496fc6f9e5480d5baee6acf7df13d8c0b440d1f5a118c582c064e3a9752beb4"
+  },
+  "8dada3edaf50dbc082c9a125058f25def75e625a": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "LICENSE",
+    "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  "0ddcb6c003b486916f0918bea3701e2b83b09f6b": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/43810-go-pmem.md",
+    "sha256": "e5c1e674713ed114da33ef908dfee05b11b85edf51b7e4028b58af69d861d487"
+  },
+  "8a3f502820e60467990326853e33abb5e38a43bf": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/19113-signed-shift-counts.md",
+    "sha256": "020ae76781d89a8fb13320e3ab6dcf9b3ca8a91df655eaf1d4b2dea8311019b5"
+  },
+  "f478c6b13cd45f3f72dbd2e8c2fbdf380f703cdc": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/24543/conservative-inner-frame.md",
+    "sha256": "e5eef1489bad9f69cde4a6843b961b51e80ef58f24f96234cbbda28e16edc22a"
+  },
+  "bf0622e183cc01d733da7fff26eb98b084023310": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/40276-go-install.md",
+    "sha256": "1668225b94402b4275232040c07cf6c01fcd6ca33427bdd20ddd075dcdac8529"
+  },
+  "e723fb764d17a75a1707aa1cd85120d355938ea7": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/56986-godebug.md",
+    "sha256": "0ece47e0c5521dc2fe13c8bb58cf0581303de1ba0791bc4ca4ef511acd63772c"
+  },
+  "cdb229f2dc13cd20cb4b7e4af313452fb4c949c9": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/12416-cgo-pointers.md",
+    "sha256": "c7160503a26526b7d06c6ffa7137879930b82d82bfea8160c08734d3bc093c68"
+  },
+  "52623ab91dd5139591640b836862aa609e6b7d9d": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/16410-heap-viewer.md",
+    "sha256": "527fc406e3a2563fac2173b2e3711b33c58201fbf2eb8741a43413247bc0d150"
+  },
+  "f270084d7fbe1a4f70cbe567e8703b6500eaa6dd": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/draft-embed.md",
+    "sha256": "b5d1556e1c143fc65adf6f692e28981392ead7ecd9025054e9a165cd006c1a5e"
+  },
+  "b56fe5ed142197385d26d0a226b4d035af9e19fd": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/16704-cidr-notation-no-proxy.md",
+    "sha256": "df4987ed3a317f506b54b665301312c7c8dda413900851495c5c58f22624a93f"
+  },
+  "3dd7c386b2226a2c167c068254681edc4849027c": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/19480-xml-stream.md",
+    "sha256": "ecfa8789daaeff6b15d54fc834d9e02ce8ab34b0a9b1a733f07dfe6bead7e5df"
+  },
+  "8d072e1f743015320f6db4fc491db9eb6b4d0674": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/25530-sumdb.md",
+    "sha256": "cb779c917ce9760a261402b43b3b287cafa5fef6c5ff7e4871d0cc43d5fec95a"
+  },
+  "b6bef1504f7f988e5e666a9845606af529e4e2e0": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/29934-error-values.md",
+    "sha256": "c585ec6bcb14a3b9821195426afca39c7e57ba2ece2142ff78365cc77435cbc1"
+  },
+  "da49275a1c993cab86b642ce8efe6c4b48ff01cc": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/2775-binary-only-packages.md",
+    "sha256": "600b30426780f768ebd6d395298c1e603ca4a07fab6e8b80412753d0c7904bfb"
+  },
+  "49e9443d6a76dffd9dacd22261fbfbb601153003": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/26756-rawxml-token.md",
+    "sha256": "7fa0c248b198eef44a8e0c6a0d3970c92c5e55eff41128a84f2c5f0a26c0b8df"
+  },
+  "55b761dd08903495c76fd1876b0bee4447a95327": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/48429-go-tool-modules.md",
+    "sha256": "823b31fd9b4411533b965357198bf5d2d8a22e4db949f5605b3d4d3dbf0e2dad"
+  },
+  "6502cb9b8b938a23786a7ceb5db01b71ae306855": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/42372-wasmexport.md",
+    "sha256": "2ef7c0bf5306dbf8ef6b9f5279e54a55d4408f028631b9a2ccddc3155e1698f9"
+  },
+  "9168fb18710a3435038156fb11cca1b08ad77d9d": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/57001-gotoolchain.md",
+    "sha256": "e9d58bc6993d8b1c9d073ad008e3b954560918d8fc7ad189b72a49587a32a367"
+  },
+  "9575e280abdfa6de1273aea59191cab2b7d143c6": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/draft-iofs.md",
+    "sha256": "b5af9225ff43ef940a076d0dfc35fbd0af26fe6744a243a06163c4b4aea3947a"
+  },
+  "ff336558da65f8120664022ef4afbdf4c4afb5c4": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/19308-number-literals.md",
+    "sha256": "8751c7ef78f8f722158aef4457078eb819e8c75bf21e2b462289f742d998a55c"
+  },
+  "21708059b38701389f8cd8e38d50c44aa88aed24": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/13504-natural-xml.md",
+    "sha256": "521d20adbc84fb618c924157d0537965ccbb82b4798888b9019146688652d819"
+  },
+  "aa70fe45e4b54d244882a6065d3813359e19c2ef": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/71953-go-dynamic-tls.md",
+    "sha256": "188daf986eeb3b053d062856b2725e562b395af567dc9e4ad8b969af7c815846"
+  },
+  "92056dcf9df2a52eb66fcfde4a032f0ce599f046": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/4899-testing-helper.md",
+    "sha256": "90518031a13f9aded5238f8e339ffdd5cf345906de3376bb1856687d9976703c"
+  },
+  "a19f66eb305a57f58f1a67c2fbe85608f42731c9": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/4238-go12nil.md",
+    "sha256": "5db80a406e39fe529b56d36bf58356998b25d83bf043ea6e2fe527548efb52ce"
+  },
+  "4d97568c62b84b641c30bba99764470a92a718d0": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/30411-env.md",
+    "sha256": "0815829c04d8d6b12f7a88d4da7dce00b6d55b1c37d4ba3b855fd2b3c547f0bd"
+  },
+  "3552cc95063fdff24d9ce38ed6bbc6eddf5f89ca": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/18130-type-alias.md",
+    "sha256": "8208879b7662a8d6af3adc7b27d67a9fbe26b77a1f8c86926f383e7eee11e3bb"
+  },
+  "df1fa73238d23f2a2a5245e60e1a4e8654cbb767": {
+    "repo": "golang/proposal",
+    "rev": "83ee2aaf9fdcc1a1cf4bb4d20216fc979635cf04",
+    "path": "design/26160-dns-based-vanity-imports.md",
+    "sha256": "aa057f41a22f7eabe36c4ae40dd360b227a811ee2240cf016d8d47814b727be9"
+  },
+  "98475b4d2c2891855effe97a38aa9680caacc972": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/steering-meeting/2019-01-04.md",
+    "sha256": "b7329c28f4ecb8b8019d7bfcdfab6a731aeb9874e03c97653d3a4f31a3a62511"
+  },
+  "915805af8c7521eba62d54a51a214eca9477dd67": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-node/archive/meeting-notes-2020.md",
+    "sha256": "c2d2a34073ec2db9cd468a613d31d5fbc1f34a5225ef971557f08cf355714537"
+  },
+  "7d2e1fd4512ceed30536e73c6a542b0a3e5a0592": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/design-meeting/2020-02-28-focused-and-efficient-triage.md",
+    "sha256": "2cd5d872ac4c808b6f001d8e10c181e07b818d406a1bfc6fbf4d42d906ce2715"
+  },
+  "2a05ad673807e2673768c04d4397b53f020db9d3": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/design-meeting/2019-11-01-streaming-dep-graph-proposal.md",
+    "sha256": "4240f69288ad9d26436d631abd343c5fb85b8fde5789adb1a46d338411a0ecca"
+  },
+  "cd79fd82ed61aff25d247ec0c0e48b11a1b077f2": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/pipelining/NOTES.md",
+    "sha256": "3f2b4873ce81c3aeb8eaf240823685d2d7ac82a0fe1d45728da4889dcdac99d8"
+  },
+  "9adccb1f1d08ed016fd6e9c85510286d3e8c6321": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/polonius/minutes/2019.06.04-meeting.md",
+    "sha256": "1a64f13fc30e83a4fbc584725c0616dd560f5b0e28811f114bee7e319858a3ab"
+  },
+  "5fcdf7b30b9f5d700ab57a74a33937aabb6de577": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-instrumentation/archive/meeting-notes-2016.md",
+    "sha256": "0c4a7f6fa8a47e89cea90f48dc3efa212b8adb928b659f19858c49da58b77da7"
+  },
+  "33f1b45fd162dc0b021f4943ff2d9f0cc7ecc30c": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/design-meeting/2019-09-13-rust-analyzer-and-libraryification.md",
+    "sha256": "4c9d018e9bb8bbf951993b68c697701d706167744659725417fe2625b37fafe1"
+  },
+  "590a9ce9dac7eac66923d30aa2d6842a3ee26e51": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/polonius/minutes/2019.06.11-meeting.md",
+    "sha256": "041defa58e28b43f86fad68fe3823397451a4ff6157d4a78c7efa5ca30d9aa2b"
+  },
+  "e23ba821ec708f4e07f98dd5a93c87ec84378f40": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/traits/minutes/triage-2019-03-11.md",
+    "sha256": "95f049635a901e75634682098e7102ef70c8bc712279570df22d318b940d8704"
+  },
+  "503f78d32e303c202a59c7171b884a37039dddcd": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/design-meeting/2019-12-20-major-change-process.md",
+    "sha256": "69d130dc25826ccba0f30bb9b8162a45aba45a0a2d716c951bac8dae4ce802f0"
+  },
+  "893a7e08b8099c4ef414da244fa931836d739429": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/design-meeting/2019-06-21-the-gcx-tcx-transition.md",
+    "sha256": "215a9181662632a2c3561897a6a2d4597cd3bfd29055657e58fed7f5d4d1fc2d"
+  },
+  "4261639cb2660a9e3b3dfa6af56d55b1b32a421f": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/polonius/minutes/2019.05.28-meeting.md",
+    "sha256": "e7788e8e5e203e542e6999a5bd16d7918493abe3ecbf73fe63cb62a7c7ff49b9"
+  },
+  "61d860b91b5d52782223cdb277f19fcf7676e635": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/design-meeting/2020-05-29-Roadmap-2020-2021.md",
+    "sha256": "950e291fd6bab198275a2393a5b7f1a469a3f89ee77e86bddc301b6ad6d1a392"
+  },
+  "bc4fae87cf51ffa6e15adc2a9f527788a0278397": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/design-meeting/2019-11-16-Working-Group-Retrospective.md",
+    "sha256": "d54a461996a78fb8c2b5fc37c9c5be275e61dc2f4d2e42e24d19583a40798c8f"
+  },
+  "f874903402c7f2583c7206570960a03ab321c018": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/polonius/minutes/2019.04.23-meeting.md",
+    "sha256": "1a065d0a46992e4518da2824a2f1f60fb978c572b4927e1046ca83d7f57cd4ba"
+  },
+  "78734c003db322ca5c8555ead15fba50191511a9": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/meta/NOTES.md",
+    "sha256": "7d64ae78f0d2e2b4048ab55aa4f5b5618b62a89c1da08da3c9d6e5067407475a"
+  },
+  "bbcdb27fdaea5feaeca53d086e190c7062203770": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/rls-2.0/NOTES.md",
+    "sha256": "07cbf3df4618f51b23c4895efd7dcc0947d71452a8e5b15f902f85de72672e32"
+  },
+  "8349c40d17e563cf9c4ca30bb4f1bb391546ea68": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "events/2017/05-leadership-summit/session-notes/1145_1245_ARCHITECTURAL_ROADMAP.md",
+    "sha256": "6a3f37f3cd36049572ad6675341c3beec20ea667f76e88dc56a257e31b8ee0a7"
+  },
+  "f166c2db92693b33906495ba4b2a678a969f32fe": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/self-profile/NOTES.md",
+    "sha256": "5e001b2b0155808ba2967e646817586ad779b8acccdfac84e3a5541faaae07de"
+  },
+  "982a566093a1cf7c1f59e4d0b53175b3e63175b9": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/working-groups/polonius/minutes/2019.04.30-meeting.md",
+    "sha256": "f2fc9f62feebbb80eca1777375cd3235b0dd14e3abacac4d6891d404b73ae9d1"
+  },
+  "100d70e0ea5c05637a6a0d8c3360da1f51153df0": {
+    "repo": "rust-lang/compiler-team",
+    "rev": "6cf981d16c1852074b397eee544adc3d1a7eb6b6",
+    "path": "content/minutes/design-meeting/2019-10-11-DepGraph-persistence-PR62038.md",
+    "sha256": "0f6cb7fb551a401b7e76e8c5c4f5a3b631836117067f00e6adec7ee03c08901b"
+  },
+  "8e6d5cdc15c60bc67566c33915e7672b49ec3a47": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "events/2019/11-contributor-summit/session-notes/LTS-notes.md",
+    "sha256": "d821871df537622d4d3eb539dd5c4aad6ca1d9884849fc7b7f0004cf3a011054"
+  },
+  "f4cc699649fd10f297b883c9c5c1ff114995d10e": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-release/annual-report-2021.md",
+    "sha256": "94e097dd45f2e6895819069dd6e9eda5e0d7c7fb55ce229ef4abb66d360dbc8c"
+  },
+  "092b20eef6f72e886f45d541340e21cbbbad2f09": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-scalability/annual-report-2020.md",
+    "sha256": "cd4b52c5b0a9915f9066f3f1c3b6f76864fc0a624f190487beaf09be05304ab2"
+  },
+  "a1b60c6f7c5f442f74daa691ea11f2dd44d37fff": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-k8s-infra/annual-report-2020.md",
+    "sha256": "2be3e54d04d8a4695900f9965b1a59000faa8cf89b3162975bc84e07c4986e11"
+  },
+  "dd6544f0dd9309681854898d14aec28766f05917": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-multicluster/annual-report-2020.md",
+    "sha256": "2fcb2e109433268043533fbef3712e1c1b6134f55ba5f76a6a18074d8bac573c"
+  },
+  "c2e9f6a303042e4ee3b4cc1eb31934921af089f8": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-ui/annual-report-2024.md",
+    "sha256": "cb3545319409c144366e638cb36a2939e8d78db7f85e4e800da2add9a7ef278c"
+  },
+  "8330397794035efd7177ac2c88d9b9c3859c0264": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "wg-batch/annual-report-2022.md",
+    "sha256": "467b83ea8044613480b0edbe06ea2d9e6b17a6f6b238e7308674d088ad049c42"
+  },
+  "87a99aff69b2f529be46a9303e07abfd24e8d989": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-scalability/annual-report-2021.md",
+    "sha256": "d9433d89edc5e3c0c0d42475ffef47a019d58dbeb991eec1d363ddf4dd72f9e3"
+  },
+  "996939599124a268a245075f73200d5b6913aa7a": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-node/annual-report-2020.md",
+    "sha256": "da44d9565319c63cc106254519998991e84e897b30f32e4308c75898ea23acb9"
+  },
+  "f8255c5d89ceca3330f2fad1270714ab0a08a62a": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-cli/annual-report-2025.md",
+    "sha256": "05a8ddae47404807dcfbde6ad4189b03554403fd325f1dca4f52dbe821e641a6"
+  },
+  "a4c29c238a83e7195d2c1e15d27978a9dcf53f50": {
+    "repo": "kubernetes/community",
+    "rev": "8859fd54499e5fcfc603b738a8dd97c4c003354a",
+    "path": "sig-docs/annual-report-2020.md",
+    "sha256": "db171e48c3de2c96c0b70025f590c5b002dac154fff0ad7bc8b8446d05c7047e"
+  }
+}

@@ -1,1 +1,3 @@
 * text=auto eol=lf
+manifests/go-*.tsv linguist-generated=true
+manifests/markdown-*.tsv linguist-generated=true

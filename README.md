@@ -1,12 +1,17 @@
 # OpenInline training
 
-Reproduce the 6,000-example Go fill-in-the-middle pilot for [OpenInline](https://github.com/OpenInline/OpenInline). The intended base is [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/tree/df3ce67c0e24480f20468b6ef2894622d69eb73b). The experiment asks whether more correct suggestions can arrive within 250 ms.
+Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInline](https://github.com/OpenInline/OpenInline). The model sees text on both sides of an editor cursor and predicts the missing insertion. The same training code supports the 1.5B and 7B **Base** editions of Qwen2.5-Coder.
 
-The data pilot runs without model weights. A separate command downloads or verifies the optional Base checkpoint. None of these commands starts training.
+| Recipe | Train | Validation | Evaluation |
+|---|---:|---:|---|
+| [Go](configs/go-20k.toml) | 20,000 | 453 | 257 development gaps and 582 final gaps from separate repositories |
+| [Markdown](configs/markdown-10k.toml) | 10,200 | 450 | Developer documentation, notes and reports, including paired prompts |
+
+On the final Go split, 1.5B improved from 221 to 276 exact matches out of 582. On 120 Markdown editor cases, 7B improved from 61 to 72 exact matches. A longer-context test erased the Markdown advantage on a separate diagnostic. See [results and limitations](docs/results.md) before drawing conclusions about interactive use.
 
 ## Quick start
 
-Use Python 3.12 and Make. The requirements install the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-download) in the virtual environment. The public inputs need no token. Allow about 1 GB for the data pilot and another 3.1 GB for optional model files, plus temporary download space.
+Use Python 3.12 and Make. Run commands from the repository root. Data preparation needs the tokenizer and public sources. Full base weights and PyTorch are optional until training.
 
 ```sh
 git clone https://github.com/OpenInline/training.git
@@ -14,48 +19,31 @@ cd training
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 make test
-make download-data
-make prepare
-make verify
 ```
 
-Run `make pilot` for the last three steps. The old `make download` target remains an alias for `make download-data`. To keep the data on another volume, set `OPENINLINE_DATA` to the same absolute directory for all three steps.
-
-- **Download** uses `hf download` with explicit filenames and commit revisions for Go Fix SFT and the Qwen tokenizer and license (about 358 MB total). It checks independent SHA-256 pins before installing files. Verified local files need no network access.
-- **Prepare** rebuilds the ordered gaps and checks licensing evidence, protected splits, Qwen tokenizer round trips and token limits. It verifies output hashes in a temporary directory before replacing local files.
-- **Verify** checks the saved files, rebuilds the pilot offline and compares both copies with the committed hashes. It fails on missing or modified data. Run `make download-data` to repair a damaged input or `make prepare` to regenerate outputs.
-
-## Optional base model
-
-For a managed copy in `models/Qwen2.5-Coder-1.5B/`, run these commands with `OPENINLINE_MODEL` unset. The first command fetches missing or damaged files and verifies the checkpoint. The second checks an existing copy offline.
+For Go, download the pinned public data and validation files with the Hugging Face CLI, then build and independently verify the selected rows.
 
 ```sh
-make download-model
-make verify-model
+make download-data download-validation
+make prepare-go
+make verify-go
 ```
 
-To reuse an existing model, point `OPENINLINE_MODEL` at the directory containing `model.safetensors`. A complete Hugging Face snapshot directory works.
+For Markdown, the downloader obtains the tokenizer with the Hugging Face CLI and checksum-pinned sources from the Go module proxy and GitHub.
 
 ```sh
-export OPENINLINE_MODEL="/path/to/Qwen2.5-Coder-1.5B"
-make verify-model
+make download-markdown
+make prepare-markdown
+make verify-markdown
 ```
 
-With this override, `make download-model` also performs verification only. A missing or mismatched file fails the command without changing the directory or downloading another copy. Run `unset OPENINLINE_MODEL` to return to the managed copy. Keep the model and data directories separate.
+Use `OPENINLINE_DATA` to put the cache and generated datasets on another volume. Keep its value consistent across commands. Downloads reuse valid files. Preparation and verification run offline. The manifests contain identifiers, offsets, generation parameters and checksums. Datasets, checkpoints, generated completions and model weights stay local.
 
-Both modes require the [pinned Base checkpoint](manifests/sources.json), including the weights, configuration, tokenizer files and license. Instruct and quantized conversions will fail the checks. The data and model steps can reuse matching local copies of the tokenizer and license in either order. Only `download-model` can fetch weights.
+## Next steps
 
-Without Make, use `.venv/bin/python scripts/download.py data`, `scripts/prepare.py` and `scripts/verify.py` with the same interpreter. For the checkpoint, use `.venv/bin/python scripts/download.py model` or `.venv/bin/python scripts/verify.py --model`.
+- [Training guide](TRAINING.md) covers existing model directories, preflight, explicit training and PEFT verification.
+- [Benchmarks](benchmarks/README.md) covers prompt validation, serial replay, scoring and human review.
+- [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
+- [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.
 
-## Local outputs
-
-| File under `data/go-001/` | Contents |
-| --- | --- |
-| `train.jsonl` | 6,000 UTF-8 records with separate `prompt` and `completion` strings |
-| `provenance.jsonl` | One record per training row, including repository, commit, path, license, source and gap hashes |
-| `licenses.txt` | Exact-commit license and NOTICE records for the selected repositories |
-| `summary.json` | Counts by gap type and license, token totals and maximum length |
-
-Keep both the data and model directories local. Read [dataset selection, commercial-use considerations and limits](DATASETS.md) before using the pilot. See the [OpenInline benchmarks](https://github.com/OpenInline/OpenInline/tree/main/benchmarks) for the evaluation harness.
-
-The [MIT license](LICENSE) covers the repository software, including the prompt logic adapted from OpenInline. Downloaded artifacts and generated examples retain their upstream terms.
+The [MIT license](LICENSE) applies to repository software. Downloaded inputs retain their own terms. The repository does not distribute trained adapters or grant rights to third-party source material.

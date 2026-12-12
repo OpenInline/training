@@ -1,0 +1,76 @@
+Calendar import	import an all-day event in two time zones	both calendars should show the same date
+Photo archive	open the gallery on either side of midnight	each picture should appear under a single day
+Mail queue	restart the worker after a successful delivery	the recipient should get just one message
+Label printer	print the longest code on the narrowest label	the final digit should still be legible
+Course signup	submit the same registration in two tabs	only one seat should be taken
+Library checkout	try to renew a book with a pending hold	the next reader should keep their place
+Audio guide	listen to the final sentence of each recording	the last word should be audible in full
+Bus arrivals	refresh the board just after a bus leaves	the next departure should move to the top
+Garden survey	trace a shared bed on both plot maps	the combined area should count that bed once
+Travel receipts	compare a bundle of small fares with the receipt	the totals should agree to the cent
+Language packs	open the menu with an incomplete translation	every control should still have a readable label
+Shoreline study	compare the two visits to the same stretch of beach	the high tide readings should form a separate group
+Ticket search	clear the owner filter on the search page	tickets without an assignee should return to the list
+Image resize	preview a tall portrait in a square frame	the subject should keep its original proportions
+Meeting rooms	book two short meetings in the same room	the schedule should leave time to reset the room
+Journal search	search for a name without its accents	the results should include the accented spelling
+Contact merge	import two people who share a family name	their phone numbers should stay on separate cards
+Workshop kits	pack a kit using only the printed instructions	there should be a cable left after setup
+Parcel tracking	scan a parcel twice at the same depot	the history should show a single arrival
+Recipe scaling	halve a recipe that calls for a teaspoon	the new quantity should be half a teaspoon
+Transit map	zoom in on the two stops beside the river	both stop symbols should remain visible
+Survey export	skip a question and answer the next one	the blank field should be distinct from a negative answer
+Account transfer	move a profile with a custom nickname	the new account should display the chosen name
+Museum catalog	sort a shelf with items numbered 2 and 10	the smaller number should appear first
+Build reports	cancel a build before the tests start	the failure rate should stay the same
+Reading list	close a book halfway through a chapter	the next session should open on the same page
+Export queue	refresh the progress page during a large export	the original job should continue on its own
+Trail signs	compare the route card with a sign at the trailhead	the distances should agree after unit conversion
+Pool schedule	search for a lane during a maintenance window	only lanes in service should appear
+Caption timing	watch the closing line at normal speed	the words should stay visible until the speaker stops
+Budget review	cancel an invoice after the first calculation	the revised total should fall by the invoice amount
+Feed refresh	correct a typo in an older story	the order of the feed should stay the same
+Concert seating	open the seat map from the back row	the restricted view should be clear before purchase
+File sync	restart the client without editing anything	the upload queue should stay empty
+Inventory counts	count an open carton next to a sealed one	the sheet should show two separate quantities
+Path completion	select a folder with spaces in its name	the shell should receive a single argument
+Code review	reload a review after closing a discussion	only active conversations should be expanded
+Nightly backup	run cleanup after a failed backup	the last usable copy should remain available
+Font preview	compare the same word with and without accents	the preview should identify any missing glyphs
+Support rota	compare the assignments for two consecutive weekends	the second shift should pass to another person
+Plant records	search for two varieties with the same local name	the results should show both botanical names
+Address labels	print an address with a leading zero	the postal code should retain its full length
+Venue access	scan a ticket from an earlier performance	the gate should stay closed
+Shared drafts	save changes from two windows in reverse order	the editor should warn about the newer revision
+Import errors	insert a broken record between two valid ones	both valid entries should reach the output
+Video chapters	jump back from the second chapter	the player should return to the opening scene
+Lab equipment	request an instrument before its return time	the system should offer a later slot
+Map tiles	zoom out after a brief loss of connectivity	the missing squares should fill in once the connection returns
+Form validation	submit the form with one missing field	the other answers should survive the error
+Release notes	tag a change with two related components	the summary should describe it once
+Community pantry	record a donation and a smaller withdrawal	the balance should increase by the difference
+Task reminders	travel across a time zone after receiving an alert	the same task should stay quiet until its next due date
+Markdown preview	follow each link to a repeated heading	the links should land on different sections
+Data retention	import a record created last year	its age should include the time before migration
+Survey routing	change an answer that controls the next question	the previous branch should disappear
+Printer queue	send a color job between two grayscale jobs	only the middle job should use color ink
+Campsite map	search for a site during a flood closure	the affected area should be unavailable for booking
+Volunteer intake	open the public list after a new application	the applicant should remain hidden until approval
+Route planning	inspect the directions at the ferry terminal	the itinerary should include a boarding step
+Sample playback	start a second clip after pausing the first	playback should begin at the start of the new clip
+Snowfall records	compare the valley stations with the ridge stations	the chart should show separate averages
+Link checking	check a page one folder below the site root	links to sibling pages should resolve locally
+Job retries	cancel a job while it waits for another attempt	the worker should leave it alone
+Notebook export	print a notebook containing two references	both notes should appear on the final page
+Parcel lockers	request a compartment while its door is under repair	the selection should exclude that unit
+Bike repairs	reserve a slot during a shift change	the mechanic should be on duty for the whole appointment
+Studio lights	recall a warm preset after using a cool one	the light should return to its original shade
+Seed exchange	search the catalog after the planting deadline	the results should omit expired packets
+Film festival	open the program for a film shown twice	both start times should be listed
+Tutoring slots	request help with two similarly named courses	the tutor should match the selected course code
+Sound archive	play an album with numbered tracks and unrelated filenames	the songs should follow the album sequence
+Water meters	unplug a meter for one reading interval	the chart should leave a gap in the series
+Cafeteria orders	add two sides to a single meal	the kitchen should receive both selections
+Archive shelving	move an empty folder to another collection	the index should show its current parent
+Gallery tours	book a tour with a guide and a full group	every visitor should have a place
+Time tracking	log two sessions that overlap by an hour	the shared hour should count only once
