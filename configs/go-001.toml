@@ -1,0 +1,17 @@
+# One pass over the frozen 6,000 examples. No weights from earlier runs.
+[adapter]
+rank = 8
+alpha = 16
+last_layers = 8
+projections = ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+[run]
+seed = 702
+microbatch = 2
+updates = 48
+warmup = 4
+peak_lr = 0.0001
+min_lr_ratio = 0.15
+max_grad_norm = 1.0
+validate_every = 12
+device = "mps"

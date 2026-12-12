@@ -1,8 +1,37 @@
-# Go FIM pilot 001
+# Datasets and review boundaries
+
+The selected training recipes use [pinned manifests](manifests/) and never need a previous experiment directory. Downloaded files and generated examples stay under `OPENINLINE_DATA`, which defaults to `data/`. The [expected digests](manifests/expected.json) cover the exact ordered prompt and completion values in canonical UTF-8 JSONL, including whitespace. Verification rebuilds the outputs offline and compares every file, including notices and evaluation inputs.
+
+## Go, 20,000 examples
+
+The [selection](manifests/go-train.tsv) uses the same pinned Go Fix SFT revision and file and repository checks described below. Each row names a source pair, Unicode offset and length, gap kind and a precomputed normalized function hash. The function hashes record the original duplicate screen. Reconstruction checks separation of these stored hashes, upstream near-clone clusters, repositories, files and rendered prompts. The scripts reconstruct selected gaps and do not rerun the earlier function mining process.
+
+Training covers 1,214 repositories with a cap of 40 rows per repository. There are 6,668 blocks and 3,333 of each other kind. Of the selected rows, 5,908 also appeared in the earlier 6,000-example pilot. Recorded licenses cover 11,541 Apache-2.0, 8,186 MIT, 133 BSD-3-Clause, 116 ISC and 24 BSD-2-Clause rows.
+
+Use [validation](manifests/validation.tsv) for checkpoint choice. It has 453 rows, including some from the upstream train split that are on the protected list. The [development](manifests/go-dev.tsv) and [final](manifests/go-final.tsv) panels contain 257 and 582 further examples. They are disjoint from each other and the 20,000 training rows. Do not concatenate upstream splits. Generated indices under `go-20k/` join each row to its file, commit, license and digests. The generated notice bundle covers the selected training and evaluation sources.
+
+## Markdown, 10,200 examples
+
+Each of developer documentation, notes and reports contributes 3,400 examples. Within each domain, 70% of gaps have a suffix and 30% are at the end of the document. An independent validation set has 150 rows per domain. Training contains 1,040 examples from Go module documentation, 288 new public prose excerpts and 8,872 authored examples. The mix is mostly synthetic. It should not be treated as representative of natural writing.
+
+- [Go modules](manifests/modules.json) are fetched from the public Go proxy by version. The pipeline checks archive SHA-256, Go h1, document and legal-file digests, and normalized license text. It reads the archives without executing code. Module organizations used for validation are excluded from the training module set.
+- [Additional articles](manifests/articles.json) include Go proposals, Rust compiler team notes and Kubernetes community records. The downloader retrieves only the selected sources and licenses at their recorded Git revisions. SHA-256 covers the original bytes. Offsets refer to text after CRLF conversion. Source records use BSD-3-Clause, MIT and Apache-2.0 respectively.
+- [Recipe indices](manifests/markdown-train.tsv) map each generated row to the corresponding source. The final field holds JSON arguments. Module rows specify repository, path, line and span choice. Article rows specify blob ID, offset and three span lengths. Other rows select a deterministic generator, scenario or paired variant in [scripts/md](scripts/md). Preserve row order because some seeds include the row number.
+- Explicit earlier matches are limited to 279 selected training cases where retrieval can be useful. The build checks that count and rejects copying the last inline code span. A separate pair of diagnostic panels is kept out of training.
+
+The generated `markdown-10k/licenses.txt` retains module and article notices. The output contains third-party text. Keep it outside the repository.
+
+## Distribution review
+
+These checks support provenance review. They cannot determine authorship of every passage, detect every nested license, or resolve rights in model outputs. Review source exceptions, notice obligations and substantial verbatim reproduction before distributing weights or generated data. The short-term repetition tests measure copying from the current input. They do not test whether an adapter recalls training passages. Retain source and base-model terms separately from the repository software license.
+
+---
+
+## Original Go FIM pilot 001
 
 The pilot contains 6,000 gaps from 5,393 Go Fix source pairs in 1,214 repositories. No repository contributes more than ten gaps. The only training source is the fixed Go code in the [pinned Go Fix SFT revision](https://huggingface.co/datasets/sumpterc/go-fix-sft/tree/2437eac046ed6318d9b42d332b54ca516bdb5959). The input code, instruction fields, chat templates, earlier model outputs, CodeSearchNet, Exercism and benchmark answers are excluded.
 
-## What the license checks establish
+### What the original pilot checks establish
 
 The [1.5B Base license](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/blob/df3ce67c0e24480f20468b6ef2894622d69eb73b/LICENSE) is Apache-2.0. The five accepted source license families permit commercial use, subject to their terms. The [dataset card](https://huggingface.co/datasets/sumpterc/go-fix-sft) leaves each source under its own license. These counts describe the revised pilot only.
 
@@ -33,7 +62,7 @@ The initial repository labels missed individual files carrying LGPL and MPL term
 
 Before a commercial release, review the retained evidence and any file-specific exceptions, preserve notices and change information for covered material, and test the trained model for substantial verbatim reproduction. Inspect both the model distribution and how completions will be used. Include the Qwen license with redistributed covered weights and document the changes. Seek qualified review for unresolved rights or release obligations.
 
-## Reproduction and holdouts
+### Original pilot reproduction and holdouts
 
 [The ordered manifest](manifests/pilot-6000.tsv) is the selection authority. Each record contains a source pair ID, a zero-based Unicode code point offset and length in `output_content`, a category, and SHA-256 digests of the final prompt and completion. It contains no Go fragments. Rebuild by joining on the pair ID in the pinned train Parquet file. Do not train on the whole upstream split. It includes repositories reserved for OpenInline evaluation.
 
@@ -41,7 +70,7 @@ The [holdout index](manifests/holdouts.tsv) protects 695 lowercase repository na
 
 The initial pool was screened for overlapping and repeated identifier-normalized functions and a maximum sequence length of 2,048 tokens. The selection contains 2,000 block gaps and 1,000 each of whole lines, indented lines, partial lines and identifier fragments. The public scripts reproduce this frozen selection from upstream, independent of the earlier experiment workspace. They do not mine new gaps.
 
-## Prompt and token contract
+### Prompt and token contract
 
 The renderer follows [OpenInline's responsive Qwen prompt](https://github.com/OpenInline/OpenInline/blob/fd02070c2eb146a0a7c4d23885564447aa356dea/src/fim.ts) without cross-file context. It windows the source in UTF-16 code units, moves blank-line indentation into the answer and handles short and empty suffixes. Every prepared prompt and completion was compared against the extension's JavaScript implementation.
 

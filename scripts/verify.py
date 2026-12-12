@@ -21,9 +21,11 @@ def verify():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", action="store_true", help="Verify only the base checkpoint")
+    parser.add_argument("--size", choices=("1.5b","7b"), default="1.5b")
+    args = parser.parse_args()
     try:
-        if parser.parse_args().model:
-            verify_model()
+        if args.model:
+            verify_model(args.size)
         else:
             verify()
     except (ValueError, OSError) as exc:

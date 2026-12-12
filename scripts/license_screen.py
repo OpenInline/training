@@ -74,8 +74,8 @@ def legal_index():
     return metadata, evidence
 
 
-def repository_risk(meta, records, license_id):
-    if not meta or meta["status"] != "success" or meta["split"] != "train":
+def repository_risk(meta, records, license_id, *, split="train"):
+    if not meta or meta["status"] != "success" or meta["split"] != split:
         return "missing provenance"
     if license_id not in TERMS or meta["declared_license"] != license_id:
         return "unknown or conflicting repository label"

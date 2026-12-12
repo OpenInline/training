@@ -1,0 +1,60 @@
+# Measuring FIM insertions
+
+Measure the text the editor would insert. Do the same replay for the plain base and each compatible adapter. Use one model route per run, serial requests, temperature zero, a fixed server configuration and an empty output directory. Keep prompt caching disabled for comparisons with the [reported runs](../docs/results.md).
+
+## Setup
+
+Start in the training repository with the [Python dependencies](../README.md) installed. Install Node.js 22, npm and Go with `gofmt`. Use a separate checkout of the extension. The replay loads the JavaScript completion processor from the pinned build. It checks module and benchmark hashes in [extension.json](extension.json) before running.
+
+```sh
+git clone https://github.com/OpenInline/OpenInline.git ../openinline-bench
+export OPENINLINE_EXTENSION="$(cd ../openinline-bench && pwd)"
+(
+  cd "$OPENINLINE_EXTENSION"
+  git checkout --detach 806af5213821e10961d5159f54972cfdbfa97b2f
+  npm ci
+  npm run build
+)
+make download-data
+```
+
+Use the following checks before starting a server. The Go checks use the downloaded, verified source files. The Markdown editor suite comes from the extension. Two further Markdown panels are generated from deterministic recipes.
+
+```sh
+for suite in go-dev go-final markdown challenge paired; do
+  .venv/bin/python scripts/benchmark.py check "$suite" || break
+done
+```
+
+## Capture and score
+
+Run a local OpenAI-compatible streaming completions server with the corresponding unmerged adapter or base already loaded. Use the exact route ID advertised by the server. Set `OPENINLINE_BENCH_KEY` in the environment if required. The runner accepts loopback endpoints only. The URL defaults to `http://127.0.0.1:8000/v1`. It does not manage the server.
+
+```sh
+export MODEL_ID="your-local-model-route"
+.venv/bin/python scripts/benchmark.py capture go-dev --model "$MODEL_ID" --folder outputs/bench/dev
+.venv/bin/python scripts/benchmark.py capture markdown --model "$MODEL_ID" --folder outputs/bench/editor
+.venv/bin/python scripts/benchmark.py capture paired --model "$MODEL_ID" --folder outputs/bench/pairs
+```
+
+Use `go-final` only after freezing the candidate. Use the same model order and repeat the measurements if latency affects the decision. A failed request aborts the run. Use a fresh directory when retrying. The scorer rejects missing, duplicate or mismatched cases.
+
+| Suite | Contents | Reading the scores |
+|---|---|---|
+| go-dev | 257 gaps from 88 projects | Development comparison |
+| go-final | 582 gaps from 184 other projects | Exact text, equality after gofmt, and successful parsing of the completed file |
+| markdown | 120 quality cases and 42 stopping cases | Three timed passes and one separate raw sweep. Review the first timed insertion |
+| challenge | 72 earlier Markdown pairs | Includes quantities, owners, stale values, paths, subtraction and numbering |
+| paired | 72 additional Markdown pairs | Includes competing values and changes in the suffix. Check both members |
+
+The Go replay uses responsive FIM and at most 128 generated tokens. Markdown uses a 24-token limit. All suites use the pinned editor processing. Parsing and exact matches measure reconstruction. To assess behavior with the separate 107-case Go correctness suite and the 146 eligible HumanEval-X Go cases, follow the pinned extension's [behavior instructions](https://github.com/OpenInline/OpenInline/blob/806af5213821e10961d5159f54972cfdbfa97b2f/benchmarks/heldout/behavior/README.md) and [functional instructions](https://github.com/OpenInline/OpenInline/blob/806af5213821e10961d5159f54972cfdbfa97b2f/benchmarks/go-functional/README.md). Use the bounded Wasmtime runner for generated code. A gofmt pass does not imply a behavioral pass.
+
+## Review alternatives
+
+The capture directory contains the model ID, responses, summary and pending cases. Keep it local. For Markdown, inspect each pending insertion in its full sentence. In `review.json`, map its case ID to an object containing the exact `sha256` from `pending.json`, a `grade` of `alternate` or `reject`, and a short `note`. Do not label exact matches or empty answers. Reject inventions, repetitions that give the wrong fact and completions that collide with the suffix. Give credit for a grammatical and grounded alternative that could be accepted as written.
+
+```sh
+.venv/bin/python scripts/benchmark.py score markdown --folder outputs/bench/editor
+```
+
+Re-scoring is offline. The score binds each review to the inserted text by hash. Until pending reaches zero, usable and wrong earlier matches are partial counts. An earlier match is an insertion found at word boundaries in the preceding text, allowing outer backticks and a final period to differ. Useful retrieval and harmful copying should be reported separately. Pair scores require two exact matches. Neither metric estimates developer acceptance or rules out memorization of training material.

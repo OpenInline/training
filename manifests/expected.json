@@ -1,0 +1,12 @@
+{
+  "go": {
+    "train": "0ae3776907ac5092d00879b3067cc31cf54c4620a7fafc4bf5f4532247b14de6",
+    "dev": "1738819d44f6f88224da1ec26f9105be330503a06cecdf1cd66a941cf8f26141",
+    "final": "5f97d70fbc002ac721e63c40b01350056205cab0484327a288649dd7377f11d5",
+    "validation": "48691310bd4fbd10ed5d321a14c73c4848f3256dc524115221ad6a5eac92359c"
+  },
+  "markdown": {
+    "train": "158b874d6db90fdcd1633d68feae449a3d7408de5a0ef224eff83934f3d8b9e9",
+    "validation": "0afaa2cffabd5322b72b11009b676ac75bddfded92ca0fb16c088237e415294e"
+  }
+}

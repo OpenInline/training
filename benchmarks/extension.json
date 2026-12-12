@@ -1,0 +1,16 @@
+{
+  "revision": "806af5213821e10961d5159f54972cfdbfa97b2f",
+  "files": {
+    "out/generation.js": "0e636ff75ebd6e392c889f8d1bcedabd9230a986c231072c43f149c817ee6ae5",
+    "out/completion.js": "c0aafe8bdef562e6f129f268f2bf532d5f33c05ee94eeb4b66128c178edb6c4a",
+    "out/fim.js": "faec0dfc0ab08b42efb00f18882ebfdbb1c430919b2125b49c51dfb31b7df0ad",
+    "out/output.js": "5416565af296bc69d13e3f838c3493303fde5fe1a6bff2a9f39b0641b6a1f709",
+    "out/adjacent.js": "b286607e3e6bfccf95a6396f6ff5a10cbc9031abbeb7647a027bb9ca3dddb040",
+    "out/markdown.js": "dae9e91d265ffb10f2adb0475f736bdf2fb346b9bf9b7c52879dbde7c48467c2",
+    "out/transport.js": "8c0dd4af378d1d110f3aa636c98a200e63b1a1292f770bb5ecf2bc26cb4a1485",
+    "benchmarks/markdown/cases.json": "af8891f977bd57a23faf332f6ae8dfeb5d0406825c939a2c20c8523352ebb73c",
+    "benchmarks/markdown/holdout.json": "556a6cb6f56964e0570dabcd059246c8f5a55262d895d5582831b1d96925ad54",
+    "benchmarks/markdown/passages.json": "59ea99ea712a737b904872ad246525aa2bf8a941ab85fcf6d9241468f1e71ab7",
+    "benchmarks/markdown/stopping.json": "86790f687b3ace4a46be2d5d2301ac1eed64ebd79cf698ccdfd2ffd23cc61efb"
+  }
+}

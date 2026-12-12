@@ -1,4 +1,5 @@
 """Paths and integrity checks shared by the data and base model commands."""
+
 import csv
 import hashlib
 import json
@@ -46,33 +47,63 @@ def verify_sources():
             checked(SOURCES / folder / name, digest)
 
 
-def model_dir():
+SIZES = ("1.5b", "7b")
+
+
+def model_spec(size):
+    check(size in SIZES, "Unknown model size")
+    if size == "1.5b":
+        return sources()["qwen"]
+    return json.loads((MANIFESTS / "qwen7.json").read_text())
+
+
+def model_dir(size="1.5b"):
+    check(size in SIZES, "Unknown model size")
     path = os.environ.get("OPENINLINE_MODEL")
     if path is None:
-        return ROOT / "models" / "Qwen2.5-Coder-1.5B"
+        return ROOT / "models" / model_spec(size)["repo_id"].split("/")[-1]
     check(path.strip(), "OPENINLINE_MODEL is empty. Set a directory or unset it.")
     return Path(path).expanduser().resolve()
 
 
 def model_files(spec):
-    return spec["files"] | spec["model_files"]
+    return spec["files"] | spec.get("model_files", {})
 
 
-def verify_model():
+def verify_model(size="1.5b"):
     verify_manifests()
-    folder = model_dir()
+    folder = model_dir(size)
     check(folder.is_dir(), f"Missing model directory: {folder}")
-    for name, digest in model_files(sources()["qwen"]).items():
+    for name, digest in model_files(model_spec(size)).items():
         checked(folder / name, digest)
-    print("Verified Qwen2.5-Coder-1.5B Base:", folder)
+    print("Verified", model_spec(size)["repo_id"], "Base", folder)
 
 
 def pins():
-    return {name: digest for digest, name in
-            (line.split() for line in (MANIFESTS / "checksums.sha256").read_text().splitlines())}
+    return {
+        name: digest
+        for digest, name in (
+            line.split()
+            for line in (MANIFESTS / "checksums.sha256").read_text().splitlines()
+        )
+    }
 
 
 def verify_manifests():
     hashes = pins()
-    for name in ("sources.json", "holdouts.tsv", "pilot-6000.tsv"):
+    for name in (
+        "sources.json",
+        "holdouts.tsv",
+        "pilot-6000.tsv",
+        "validation.tsv",
+        "articles.json",
+        "expected.json",
+        "go-dev.tsv",
+        "go-final.tsv",
+        "go-train.tsv",
+        "markdown-train.tsv",
+        "markdown-validation.tsv",
+        "modules.json",
+        "qwen7.json",
+    ):
         checked(MANIFESTS / name, hashes[name])

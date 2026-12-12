@@ -1,0 +1,78 @@
+topic	items	problem	action	artifact
+Calendar import	events	The importer shifted all-day events by a day	keep calendar dates in local time	date conversion
+Photo archive	photos	The gallery showed the same photo under both dates	group the originals by capture date	album index
+Mail queue	messages	The worker retried messages after delivery	record the receipt before retrying	delivery log
+Label printer	labels	The printer clipped the last digit of each code	leave a wider margin on the right	print preview
+Course signup	enrollments	The form accepted two places for the same student	check the roster before reserving a seat	waiting list
+Library checkout	loans	The kiosk renewed loans that another reader had reserved	check for holds before renewal	loan history
+Audio guide	recordings	The player cut off the last word of each recording	keep a short pause at the end	playback timeline
+Bus arrivals	arrivals	The sign still showed buses that had left	drop departures older than a minute	station display
+Garden survey	plots	The map counted shared beds twice	assign each bed to a single plot	plot map
+Travel receipts	receipts	The export rounded each fare before adding the tax	round only the final amount	expense summary
+Language packs	translations	The app displayed empty labels for missing phrases	fall back to the source language	translation catalog
+Shoreline study	samples	The field team mixed readings from two tides	group samples by tide and collection point	field notebook
+Ticket search	tickets	The filter dropped tickets without an owner	include unassigned work in the default view	filter menu
+Image resize	thumbnails	The tool stretched narrow portraits	preserve the original aspect ratio	thumbnail grid
+Meeting rooms	bookings	The scheduler left no time between bookings	reserve a short cleanup window	room calendar
+Journal search	entries	The search ignored words with accents	normalize both the query and the index	search index
+Contact merge	contacts	The importer joined people who shared a surname	match on a second field before merging	merge preview
+Workshop kits	kits	The packing list omitted spare cables	include one spare cable in each kit	packing checklist
+Parcel tracking	parcels	The scanner recorded two arrivals for a single parcel	ignore a second scan at the same stop	tracking history
+Recipe scaling	recipes	The recipe card rounded half measures to zero	display fractions for small amounts	ingredient list
+Transit map	stops	The route line hid two stops near the river	draw station markers above the route	map legend
+Survey export	responses	The export treated skipped questions as negative answers	keep unanswered fields empty	response table
+Account transfer	profiles	The migration discarded custom display names	copy the display name before applying defaults	profile preview
+Museum catalog	objects	The list sorted accession numbers as plain text	sort the numeric part separately	catalog view
+Build reports	builds	The report included canceled builds in the failure rate	exclude cancellations from the denominator	build summary
+Reading list	books	The reader forgot the last page after a restart	save the page when the book closes	reading history
+Export queue	exports	The queue started a second export on every refresh	reuse the current job identifier	job tracker
+Trail signs	signs	The map used miles for a route measured in kilometers	show the unit beside each distance	trail guide
+Pool schedule	sessions	The schedule listed closed lanes as available	hide lanes marked for maintenance	lane roster
+Caption timing	captions	The final caption disappeared before the speaker finished	extend the cue to the last spoken word	caption track
+Budget review	invoices	The sheet added canceled invoices to the total	sum only approved invoices	invoice register
+Feed refresh	articles	The feed put edited stories above new ones	order stories by publication time	feed snapshot
+Concert seating	seats	The seat picker offered places behind a pillar	mark obstructed seats on the floor plan	seating chart
+File sync	files	The client uploaded unchanged files after every restart	compare content hashes before uploading	sync log
+Inventory counts	boxes	The tally mixed sealed boxes with loose items	report sealed and open stock separately	stock sheet
+Path completion	paths	The picker expanded spaces into separate arguments	quote the full path before insertion	command preview
+Code review	comments	The review view reopened resolved comments	keep resolved threads collapsed	thread list
+Nightly backup	snapshots	The cleanup job removed the most recent good copy	keep one verified snapshot before pruning	backup manifest
+Font preview	fonts	The preview used a fallback for accented letters	check glyph coverage before rendering	font sample
+Support rota	shifts	The rota assigned both weekend shifts to one person	rotate the weekend assignment each week	shift calendar
+Plant records	plants	The list merged varieties with the same common name	group varieties by botanical name	plant register
+Address labels	addresses	The export removed leading zeros from postal codes	treat postal codes as text	address preview
+Venue access	passes	The door scanner accepted passes from the previous day	compare the event date before admitting a guest	entry log
+Shared drafts	drafts	The editor saved an older revision over a newer one	check the revision before writing	version history
+Import errors	rows	The reader skipped the line after a malformed row	resume at the next complete record	error log
+Video chapters	chapters	The first chapter began after the opening scene	add a chapter at the start of the video	chapter menu
+Lab equipment	instruments	The booking page offered instruments still in use	check the return time before assigning equipment	equipment roster
+Map tiles	tiles	The viewer left blank squares after a zoom change	request the missing tiles again	tile cache
+Form validation	forms	The page cleared correct answers after one field failed	preserve the other fields on submission	form state
+Release notes	changes	The draft listed one change under two headings	group changes by their primary component	release draft
+Community pantry	deliveries	The form treated donations as outgoing deliveries	separate incoming and outgoing stock	delivery ledger
+Task reminders	reminders	The app repeated alerts after a time zone change	store the last alert in universal time	reminder schedule
+Markdown preview	headings	The preview reused anchors for repeated headings	add a suffix to duplicate anchors	document outline
+Data retention	records	The job aged records from the import date	use the original creation date	retention schedule
+Survey routing	questions	The mobile form showed follow-up questions too early	wait for the previous answer before branching	question flow
+Printer queue	pages	The queue mixed color pages into monochrome jobs	separate jobs by print mode	print log
+Campsite map	campsites	The map listed flooded sites as open	check the latest closure notice before listing a site	availability map
+Volunteer intake	applications	The directory published profiles before approval	hold new profiles for review	intake queue
+Route planning	trips	The itinerary treated a ferry crossing as a road	show the crossing as a separate leg	route summary
+Sample playback	clips	The audio preview started halfway through each clip	reset the playhead before playback	waveform view
+Snowfall records	stations	The chart blended readings from different elevations	group stations by elevation band	station chart
+Link checking	links	The crawler reported relative links as missing	resolve links against the current page	link report
+Job retries	jobs	The scheduler retried jobs that users had canceled	check the cancellation flag before retrying	retry queue
+Notebook export	notebooks	The converter removed footnotes from printed copies	include footnotes after the main text	print layout
+## validation
+Parcel lockers	lockers	The panel offered lockers with damaged doors	hide lockers awaiting repair	locker inventory
+Bike repairs	repairs	The shop assigned work to an absent mechanic	check the duty roster before assigning work	work order
+Studio lights	presets	The controller restored brightness without the saved color	load color and brightness together	lighting panel
+Seed exchange	packets	The table listed expired packets as available	filter packets by their planting date	seed catalog
+Film festival	screenings	The schedule left out the second screening of each film	list each screening by venue and time	festival program
+Tutoring slots	appointments	The booking page paired students with the wrong course	match the course code before confirming	tutor schedule
+Sound archive	tracks	The display sorted the tracks by file name	read track numbers from the album metadata	track listing
+Water meters	meters	The summary treated a disconnected meter as a zero reading	distinguish missing readings from zero	meter dashboard
+Cafeteria orders	orders	The ticket omitted a requested side dish	print each side on a separate line	kitchen ticket
+Archive shelving	folders	The index put empty folders in the wrong collection	keep the parent collection on empty folders	shelf index
+Gallery tours	tours	The signup sheet counted guides against visitor capacity	reserve places for visitors separately	tour roster
+Time tracking	timesheets	The report added overlapping intervals twice	combine overlapping intervals before totaling	time ledger

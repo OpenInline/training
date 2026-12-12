@@ -66,8 +66,9 @@ def guard_tokens(tok, pairs):
                 longest_sequence=peak)
 
 
-def read_files(ids):
-    path = SOURCES / "fix/examples/split=train/data_0.parquet"
+def read_files(ids, *, split="train"):
+    check(split in ("train", "validation"), "Unexpected upstream split")
+    path = SOURCES / f"fix/examples/split={split}/data_0.parquet"
     records = (pl.scan_parquet(path, hive_partitioning=False)
                .filter(pl.col("pair_id").is_in(sorted(ids)))
                .select("pair_id", "repository", "commit", "path", "output_content",

@@ -22,3 +22,28 @@ pilot:
 	$(MAKE) download-data
 	$(MAKE) prepare
 	$(MAKE) verify
+
+.PHONY: download-validation preflight
+
+download-validation:
+	$(PYTHON) scripts/download.py validation
+
+preflight:
+	$(PYTHON) scripts/train.py
+
+.PHONY: download-7b verify-7b download-markdown prepare-go verify-go prepare-markdown verify-markdown
+
+download-7b:
+	$(PYTHON) scripts/download.py model-7b
+
+verify-7b:
+	$(PYTHON) scripts/verify.py --model --size 7b
+
+download-markdown:
+	$(PYTHON) scripts/download.py markdown
+
+prepare-go prepare-markdown:
+	$(PYTHON) scripts/corpus.py $(patsubst prepare-%,%,$@)
+
+verify-go verify-markdown:
+	$(PYTHON) scripts/corpus.py $(patsubst verify-%,%,$@) --verify
