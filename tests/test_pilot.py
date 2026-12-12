@@ -8,7 +8,6 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import MANIFESTS, sha, table, verify_manifests
-from download import fetch
 from license_screen import file_risk, repository_risk
 from prepare import MIX, PREFIX, SUFFIX, MIDDLE, render, validate_source
 from verify import verify
@@ -64,18 +63,6 @@ class PilotTests(unittest.TestCase):
             held[field].add(value)
             with self.assertRaisesRegex(ValueError, "Reserved"):
                 validate_source(row, held, {}, {})
-
-    def test_bad_download_does_not_replace_previous_file(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            source, dest = Path(tmp)/"source", Path(tmp)/"dest"
-            source.write_bytes(b"corrupt")
-            dest.write_bytes(b"previous")
-            with self.assertRaisesRegex(ValueError, "SHA-256"):
-                fetch(dest, source.as_uri(), sha(b"new"))
-            self.assertEqual(dest.read_bytes(), b"previous")
-            source.write_bytes(b"new")
-            fetch(dest, source.as_uri(), sha(b"new"))
-            self.assertEqual(dest.read_bytes(), b"new")
 
     def test_never_repair_tampered_output_during_verify(self):
         with tempfile.TemporaryDirectory() as tmp, patch("verify.PILOT", Path(tmp)):

@@ -1,4 +1,4 @@
-"""Paths and integrity checks shared by the data-only pilot commands."""
+"""Paths and integrity checks shared by the data and base model commands."""
 import csv
 import hashlib
 import json
@@ -41,8 +41,30 @@ def sources():
 
 
 def verify_sources():
-    for name, item in sources().items():
-        checked(SOURCES / name, item["sha256"])
+    for folder, spec in sources().items():
+        for name, digest in spec["files"].items():
+            checked(SOURCES / folder / name, digest)
+
+
+def model_dir():
+    path = os.environ.get("OPENINLINE_MODEL")
+    if path is None:
+        return ROOT / "models" / "Qwen2.5-Coder-1.5B"
+    check(path.strip(), "OPENINLINE_MODEL is empty. Set a directory or unset it.")
+    return Path(path).expanduser().resolve()
+
+
+def model_files(spec):
+    return spec["files"] | spec["model_files"]
+
+
+def verify_model():
+    verify_manifests()
+    folder = model_dir()
+    check(folder.is_dir(), f"Missing model directory: {folder}")
+    for name, digest in model_files(sources()["qwen"]).items():
+        checked(folder / name, digest)
+    print("Verified Qwen2.5-Coder-1.5B Base:", folder)
 
 
 def pins():

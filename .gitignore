@@ -9,3 +9,4 @@ __pycache__/
 /checkpoints/
 /outputs/
 .DS_Store
+/models/
