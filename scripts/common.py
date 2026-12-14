@@ -32,6 +32,12 @@ def checked(path, expected):
     check(file_hash(path) == expected, f"SHA-256 mismatch for {path}")
 
 
+def unique_fields(items):
+    obj = dict(items)
+    check(len(obj) == len(items), "Duplicate JSON keys")
+    return obj
+
+
 def table(path):
     with path.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))

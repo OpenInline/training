@@ -42,7 +42,7 @@ def render(source, offset, length):
     return prompt, indent + source[offset:end]
 
 
-def guard_tokens(tok, pairs):
+def guard_tokens(tok, pairs, *, allow_stops=False):
     total_input = total_target = peak = 0
     markers = [tok.token_to_id(x) for x in (PREFIX, SUFFIX, MIDDLE)]
     check(markers == [151659, 151661, 151660] and tok.token_to_id("<|endoftext|>") == 151643,
@@ -58,7 +58,8 @@ def guard_tokens(tok, pairs):
             check(tok.decode(ids, skip_special_tokens=False) == prompt and tok.decode(labels) == target,
                   "Tokenizer round-trip failed")
             size = len(ids) + len(labels) + 1
-            check(0 < len(labels) <= 128 and size <= 2048, "Example exceeds pilot token budget")
+            check(labels or (allow_stops and target == ""), "Unexpected empty target")
+            check(len(labels) <= 128 and size <= 2048, "Example exceeds pilot token budget")
             total_input += len(ids)
             total_target += len(labels) + 1
             peak = max(peak, size)

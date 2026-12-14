@@ -47,3 +47,8 @@ prepare-go prepare-markdown:
 
 verify-go verify-markdown:
 	$(PYTHON) scripts/corpus.py $(patsubst verify-%,%,$@) --verify
+
+.PHONY: test-decisions
+
+test-decisions:
+	$(PYTHON) -S -m unittest discover -s tests -p 'test_decisions.py' -v
