@@ -1,0 +1,17 @@
+# R4 schedule for a local 8,232-row Markdown study. The seed controls batch order.
+[adapter]
+rank = 16
+alpha = 32
+last_layers = 28
+projections = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+[run]
+seed = 702
+microbatch = 2
+updates = 104
+warmup = 9
+peak_lr = 0.0001
+min_lr_ratio = 0.15
+max_grad_norm = 1.0
+validate_every = 26
+device = "mps"

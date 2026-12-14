@@ -108,3 +108,7 @@ The [HTTP replay tool](../benchmarks/README.md) alone does not provide token-lev
 | R4, 60 briefs | 0, 26, 52, 78, 104 | 408/480 | Prioritize exact answers plus triples, all four supported answers correct, intact pairs, intact stops and fewer silences. Return no choice if none qualify. |
 
 Earlier steps win remaining ties. The R4 simple diagnostic is outside the coverage denominator. Use a 104-update schedule with a 26-step validation interval for that protocol. Both rules report the unrestricted winner, endpoint and any coverage failure. Only `select` enforces the five steps and fixed panel size. Use `score` for smaller complete panels. Keep the held test out of this workflow.
+
+## Paused studies
+
+The [R4 research tools](research-tooling.md) add separate initialization and ordering controls, opt-in objectives, planned pause and resume, paired intervals, midpoint review and a secondary selection rule. The commands above retain their original behavior.

@@ -96,3 +96,7 @@ See the [benchmark guide](benchmarks/README.md) and [distribution review](DATASE
 ## Optional Markdown research tools
 
 The [local experiment guide](docs/markdown-methods.md) covers custom pinned splits, explicit immediate stops, full-depth attention and MLP adapters, optional input staging and offline checkpoint comparisons.
+
+## Research runs
+
+The [R4 tooling guide](docs/research-tooling.md) covers opt-in Markdown objectives, optimizer state, update telemetry and paired screening on local development panels. The existing recipe commands keep ordinary cross-entropy and require explicit execution.
