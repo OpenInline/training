@@ -1,9 +1,12 @@
 # Inline completion research
 
-A good inline model can fill a small gap, leave intact text alone and recognize when a document lacks the answer. Our best results on those tasks come from different runs.
+The Go studies compare correctness and response time. The Markdown studies ask when to fill a gap, leave intact text alone or stop because a fact is missing.
 
 | Question | Where to start |
 |---|---|
+| What have we trained and why? | [Registry of completed experiments](experiments.md) |
+| How long did each type of fit take? | [Training hardware and memory](../hardware.md) |
+| Which Go model fits a typing pause? | [Official oMLX benchmarks](../go-deployment.md) |
 | Which parts of the seven-language collection have been trained? | [Corpus v2 inventory and evidence](corpus-v2.md) |
 | Which comparisons changed our decisions? | [From MD9 to R3](markdown.md) |
 | How do we tell a correct stop from a hidden suggestion? | [Abstention](abstention.md) |

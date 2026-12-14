@@ -1,6 +1,6 @@
 # Go FIM 7B v0.1.0-rc1
 
-[Hugging Face collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-7b-6b1dde33d5c4f52b0228a924) · [1.5B release](go-1.5b.md) · [Earlier experiments](results.md)
+[Hugging Face collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-7b-6b1dde33d5c4f52b0228a924) · [1.5B release](go-1.5b.md) · [Official oMLX results](go-deployment.md) · [Earlier experiments](results.md)
 
 This release candidate uses **G06**. We replaced 100 training gaps from 73 excluded files, kept 19,900 gaps in place and trained fresh factors from [Qwen2.5-Coder-7B Base](https://huggingface.co/Qwen/Qwen2.5-Coder-7B/tree/0396a76181e127dfc13e5c5ec48a8cee09938b02). The earlier G04 run scored 339/582. The release candidate scored 345/582. The replacements addressed [provenance](../DATASETS.md). The small score difference alone tells us little about their effect on quality.
 

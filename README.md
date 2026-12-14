@@ -2,6 +2,8 @@
 
 Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInline](https://github.com/OpenInline/OpenInline). The model sees text on both sides of an editor cursor and predicts the missing insertion. The same training code supports the 1.5B and 7B **Base** editions of Qwen2.5-Coder.
 
+[Choose a Go checkpoint](docs/go-deployment.md) · [Plan training time and memory](docs/hardware.md) · [Browse the experiment registry](docs/research/experiments.md)
+
 | Recipe | Train | Validation | Evaluation |
 |---|---:|---:|---|
 | [Go](configs/go-20k.toml) | 20,000 | 453 | 257 development gaps and 582 final gaps from separate repositories |
@@ -11,7 +13,7 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 
 **[Go FIM 7B v0.1.0-rc1](docs/go-7b.md)** uses the same G06 selection. The adapter improved exact matches from 303 to 345 on the regression suite and from 115 to 130 on the additional sample. [Browse the 7B collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-7b-6b1dde33d5c4f52b0228a924).
 
-**[Markdown research](docs/research/README.md)** covers short insertions, useful reuse and when to stay silent. R3 B matched 62 of 144 supported facts, up from 39 for MD9, but offered text in 127 of 144 cases with missing or conflicting evidence. The table above lists the reproducible recipes. The [early benchmarks](docs/results.md) and later research use different data.
+**[Markdown research](docs/research/markdown.md)** covers short insertions, useful reuse and when to stay silent. R3 B matched 62 of 144 supported facts, up from 39 for MD9, but offered text in 127 of 144 cases with missing or conflicting evidence. The table above lists the reproducible recipes. The [early benchmarks](docs/results.md) and later research use different data.
 
 **[Corpus v2](docs/research/corpus-v2.md)** contains 321,112 natural training insertions across seven languages and 31,948 optional tasks. Only selected Markdown mixtures have completed training. The inventory lists the remaining experiments and separates the local collection from the public recipes above.
 

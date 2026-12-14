@@ -2,6 +2,8 @@
 
 For G06 results and downloads see [Go FIM 1.5B v0.1.0](go-1.5b.md) and [Go FIM 7B v0.1.0-rc1](go-7b.md). For subsequent Markdown studies see [MD9 through R3](research/markdown.md) and the [R4 design](research/dataset-design.md).
 
+The [experiment registry](research/experiments.md) lists all completed fits. See [Go deployment](go-deployment.md) for the separate official oMLX measurements.
+
 ## Historical setup
 
 This page preserves the original comparisons. The Go experiments below predate the 100 replacements. To reproduce their original 20,000-example selection, use [the G04 snapshot](https://github.com/OpenInline/training/tree/3669bb2fb2bde3f649c61d3a9c322238a3e95353).

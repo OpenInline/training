@@ -2,7 +2,9 @@
 
 Start with a verified Go or Markdown dataset from the [quick start](README.md). The recipes use a frozen BF16 Qwen2.5-Coder Base checkpoint and FP32 low-rank factors. The reference runs used Apple silicon with PyTorch MPS. The [Go 1.5B release](docs/go-1.5b.md) uses the G06 dataset. The [7B release candidate](docs/go-7b.md) uses the same selection with a different validation schedule. The [earlier 7B Go results](docs/results.md) used G04.
 
-### Which training plan?
+## Which training plan?
+
+Use the [Apple silicon hardware guide](docs/hardware.md) to estimate elapsed time and memory. The [experiment registry](docs/research/experiments.md) identifies the dataset and adapter settings behind each result.
 
 The numbered steps below describe the checked-in Go and Markdown recipes. The [later Markdown studies](docs/research/markdown.md) also tested all 28 layers with attention and MLP projections, explicit immediate stops and [behavioral checkpoint selection](docs/research/evaluation.md). Those data and checkpoint choices are separate from the public recipes.
 
