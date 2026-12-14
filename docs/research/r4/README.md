@@ -61,7 +61,7 @@ We kept the full schedule when screening at 52. The three ten interventions show
 
 ## Data availability and next test
 
-The [public training edition](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) contains 3,996 of the 4,872 natural rows in each R4 allocation by exact rendered pair ID. Only 2,918 are in its default configuration. The remaining 876 natural rows, 2,916 structured answers and 444 immediate stops are absent. Loading the published rows alone cannot reproduce R4.
+[Rebuild the R4-public studies](../../r4-public.md) with [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions) and [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc). The public studies retain the authored scenarios, optimizer order and selection panel. OpenInline FIM contains 3,996 of the original 4,872 natural insertions, including 2,918 in its default configuration. R4-public replaces the other 876 insertions, regenerates 31 dependent intact cases and uses a new natural validation split. The results here describe the original mixtures. Compare new runs separately.
 
 No identical training scenario had both missing and conflict variants. A third of conflict contrasts changed the record count. Agreeing duplicates appeared in 378 supported examples and zero unresolved examples. These are possible shortcuts. A useful next comparison would hold the stop budget fixed, use ordinary CE, vary authority independently of layout, and include missing, conflicting and agreeing records in the same scenario. Preserve independent evaluation material.
 

@@ -99,4 +99,6 @@ The [local experiment guide](docs/markdown-methods.md) covers custom pinned spli
 
 ## Research runs
 
+[Reproduce R4-public](docs/r4-public.md) to rebuild both 7B Markdown studies from Hugging Face, check the shared training schedule and compare checkpoints on the published development panel.
+
 The [R4 tooling guide](docs/research-tooling.md) covers opt-in Markdown objectives, optimizer state, update telemetry and paired screening on local development panels. The existing recipe commands keep ordinary cross-entropy and require explicit execution.
