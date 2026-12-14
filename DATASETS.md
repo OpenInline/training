@@ -31,7 +31,7 @@ The generated `markdown-10k/licenses.txt` retains module and article notices. Th
 
 ## Later Markdown experiments
 
-The [dataset design notes](docs/research/dataset-design.md) explain the separate natural writing, factual completion and stop examples used after the public recipe. They cover source families, paired variants, contamination checks and the planned R4 comparison. Keep the archived manifests above intact when experimenting. New source material needs its own provenance and redistribution review.
+The [dataset design notes](docs/research/dataset-design.md) explain the separate natural writing, factual completion and stop examples used after the public recipe. They cover source families, paired variants, contamination checks and the [R4 results](docs/research/r4/README.md). Keep the archived manifests above intact when experimenting. New source material needs its own provenance and redistribution review.
 
 ## Distribution review
 

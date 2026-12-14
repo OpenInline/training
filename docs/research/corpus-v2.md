@@ -1,10 +1,10 @@
 # Corpus v2 · Seven-language dataset inventory
 
-**Research snapshot · 13 December 2026** · [Public recipes](../../DATASETS.md) · [Markdown results](markdown.md) · [Evaluation methods](evaluation.md)
+**Research snapshot · 14 December 2026** · [Public recipes](../../DATASETS.md) · [Markdown results](markdown.md) · [Evaluation methods](evaluation.md)
 
-**Only Markdown has completed a training run using this collection.** We trained one 7B adapter on the original Markdown `decisions-6k` selection and seven more on later variants. All six programming languages still need their first Corpus v2 fit. The [1.5B](../go-1.5b.md) and [7B](../go-7b.md) Go models used G06, a separate 20,000-example selection.
+**Only Markdown has completed a training run using this collection.** We trained one 7B adapter on the original Markdown `decisions-6k` selection and 17 more on later variants. All six programming languages still need their first Corpus v2 fit. The [1.5B](../go-1.5b.md) and [7B](../go-7b.md) Go models used G06, a separate 20,000-example selection.
 
-The repository contains public recipes for Go and Markdown. This page describes a separate local research collection. The download commands in the [quick start](../../README.md#quick-start) do not fetch it.
+The [public dataset](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) is a filtered training edition with 283,282 default and 287,211 total examples. The larger inventory below describes the local parent collection. Its optional tasks and evaluation panels are excluded from the release. The [quick start](../../README.md#quick-start) uses separate historical Go and Markdown inputs.
 
 ## Inventory
 
@@ -44,7 +44,7 @@ The [study results](markdown.md) cover seven further fits on overlapping data. R
 |---|---|---|
 | R2 | `matched-long`, `matched-short`, `compose` and `retrieve` | `same-prompts`, `compose-missing`, `retrieve-missing` and `unmarked` |
 | R3 | `mixed` with full-depth and attention-only adapters, and `intact` with a full-depth adapter | `facts`, `absent` and `conflict` |
-| [R4](dataset-design.md#r4-paired) | None | `paired`, `positive`, `ten`, `twenty` and `third` |
+| [R4](dataset-design.md#r4-paired) | [Paired and ten](r4/README.md) plus three Paired objective variants, two starts each | `positive`, `twenty` and `third` |
 
 The full Markdown pool contains 17,814 documentation gaps, 1,901 notes and 4,011 reports. Research abstracts account for 3,034 of those reports. A gain on that mix could hide weak performance on everyday notes or project updates. The 5,700-row `balanced` subset includes abstracts. The 1,152-row `workplace` subset excludes them and samples one gap per document. A direct comparison also changes size and selection criteria.
 

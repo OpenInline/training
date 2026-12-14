@@ -1,12 +1,12 @@
 # Experiment registry
 
-**13 December 2026 · 29 completed OpenInline LoRA fits** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
+**14 December 2026 · 39 completed OpenInline LoRA fits** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
 
-The two Go releases use G06. For Markdown, keep R3 B as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. None reliably distinguishes missing facts from answerable ones.
+The two Go releases use G06. For Markdown, keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. None reliably distinguishes missing facts from answerable ones.
 
 ## Reading the tables
 
-Each row represents one completed fit from Qwen2.5-Coder Base. Rows count training examples, including explicit stops where present. Rank / layers gives the LoRA rank and number of final decoder blocks. Alpha was twice the rank. All fits targeted attention Q/K/V/O. Both 28-layer runs also targeted MLP gate, up and down projections. All used seed 702 and microbatches of two.
+Each row represents one completed fit from Qwen2.5-Coder Base. Rows count training examples, including explicit stops where present. Rank / layers gives the LoRA rank and number of final decoder blocks. Alpha was twice the rank. All fits targeted attention Q/K/V/O. The 28-layer runs also targeted MLP gate, up and down projections. All used microbatches of two. Through R3 all used seed 702. R4 varied initialization while fixing the update order.
 
 Steps are completed optimizer updates. The outcome names the panel or denominator because the studies used different tasks and checkpoint rules. Compare models within a panel. An exact match, a reviewed usable answer and a confirmed behavioral pass measure different things. Checkpoint sweeps, discarded trials, adapter blends, conversions and replays do not add fits.
 
@@ -64,4 +64,16 @@ The table uses fixed endpoints to compare interventions. The R2 behavioral selec
 | R3 A | 7B | Mixed data, attention only | 6,000 | 16 / 12 | 92 | 22/144 supported exact, 58 false silences. Coverage rule chose base. |
 | R3 B | 7B | Intact partners replaced 216 unresolved prompts | 6,000 | 16 / 28 | 92 | 62/144 supported exact, 17 false silences. Selected step 92, but it guessed on 127/144 unresolved prompts. |
 
-**Prepared next.** [R4 Paired](dataset-design.md#r4-paired) has 8,232 rows and a planned 104 updates. No training result is available. See the [inventory](corpus-v2.md#which-selections-have-been-trained) for other untried selections.
+## Markdown · 10 R4 fits
+
+[Results and aggregate evidence](r4/README.md) · [Inventory](corpus-v2.md#which-selections-have-been-trained)
+
+All five rows represent two completed fits each, initialized at 702 and 1702. All used 7B, 8,232 examples, rank 16 across 28 layers and 104 updates. The original 702 Paired and ten fits preceded eight new fits. The three paused ten objective variants are excluded from the total.
+
+| Fit | Supported exact /480 at 104 | Triples /240 | Secondary choice |
+|---|---:|---:|---|
+| Paired | 318 / 321 | 4 / 6 | 104 / 104 |
+| ten | 302 / 301 | 16 / 16 | Neither |
+| Paired Weight5 | 281 / 288 | 15 / 17 | Neither |
+| Paired Binary | 288 / 291 | 15 / 18 | Neither |
+| Paired Rank | 280 / 294 | 13 / 19 | Neither |
