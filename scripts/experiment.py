@@ -15,13 +15,12 @@ from common import (
     model_dir,
     model_spec,
     pins,
-    sha,
     verify_model,
 )
 from corpus import RECIPES, check_splits, expected
 from pilot import encode, plan, read_config, target_count
 from prepare import guard_tokens
-from study import load_study
+from study import groups_hash, load_study, matched_plan
 from tokenizers import Tokenizer
 from train import fit, model_plan, torch
 
@@ -48,7 +47,10 @@ def load_data(language, size):
     return result["train"], result["validation"]
 
 
-def prepare(language, size, config, *, study=None, study_sha256=None, stage=False):
+def prepare(
+    language, size, config, *, study=None, study_sha256=None, stage=False, match=None
+):
+    check(match is None or study is not None, "--match-plan requires --study")
     verify_model(size)
     cfg = read_config(config)
     if study is None:
@@ -63,7 +65,10 @@ def prepare(language, size, config, *, study=None, study_sha256=None, stage=Fals
         t, v, inputs = load_study(study, study_sha256, tokenizer)
         recipe = "local-markdown-study"
     run = cfg["run"]
-    groups = plan(t, run)
+    if match is None:
+        groups = plan(t, run)
+    else:
+        groups, inputs["control"] = matched_plan(match, tokenizer, t, inputs, run)
     totals = [target_count(t, g) for g in groups]
     available = {
         "mps": torch.backends.mps.is_available,
@@ -75,7 +80,7 @@ def prepare(language, size, config, *, study=None, study_sha256=None, stage=Fals
         config=cfg,
         recipe=recipe,
         stage_batches=stage,
-        groups_sha256=sha(json.dumps(groups, separators=(",", ":")).encode()),
+        groups_sha256=groups_hash(groups),
         size=size,
         base=spec["repo_id"],
         model_revision=spec["revision"],
@@ -119,7 +124,14 @@ def main(argv=None):
         action="store_true",
         help="Keep all collated inputs on the training device",
     )
+    parser.add_argument(
+        "--match-plan",
+        nargs=3,
+        metavar=("CONTROL_DIR", "STUDY_SHA256", "GROUPS_SHA256"),
+        help="Reuse a pinned Markdown control's optimizer groups by row position",
+    )
     a = parser.parse_args(argv)
+    check(a.match_plan is None or a.study, "--match-plan requires --study")
     if a.study is not None or a.study_sha256 is not None:
         check(
             a.language == "markdown" and a.config and a.study and a.study_sha256,
@@ -135,6 +147,7 @@ def main(argv=None):
         study=a.study,
         study_sha256=a.study_sha256,
         stage=a.stage_batches,
+        match=a.match_plan,
     )
     print(json.dumps(report, indent=2), flush=True)
     if a.execute:

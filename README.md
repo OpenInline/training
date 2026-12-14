@@ -47,9 +47,12 @@ make verify-markdown
 
 Use `OPENINLINE_DATA` to put the cache and generated datasets on another volume. Keep its value consistent across commands. Downloads reuse valid files. Preparation and verification run offline. The manifests contain identifiers, offsets, generation parameters and checksums. Datasets, checkpoints, generated completions and model weights stay local.
 
+Run `make test-docs` to check local Markdown links, headings and table widths offline using only Python.
+
 ## Next steps
 
 - [Training guide](TRAINING.md) covers existing model directories, preflight, explicit training and PEFT verification.
+- [The matched Markdown guide](docs/markdown-methods.md#keep-optimizer-groups-fixed) explains how to keep batch order fixed when comparing two local datasets.
 - [Benchmarks](benchmarks/README.md) covers prompt validation, serial replay, scoring and human review.
 - [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
 - [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.

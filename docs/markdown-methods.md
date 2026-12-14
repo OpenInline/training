@@ -49,6 +49,23 @@ By default the trainer builds one batch at a time. Optional `--stage-batches` ke
 
 Only adding `--execute --output outputs/my-new-run` starts a fit. Use a fresh directory. Follow the [adapter check](../TRAINING.md#5-check-the-selected-adapter) with the matching size and config. The trainer’s `best.json` still records the minimum validation loss. Behavioral selection is a separate offline analysis.
 
+## Keep optimizer groups fixed
+
+By default, changing a single prompt length can move many examples between optimizer updates. Use `--match-plan` for two local studies with aligned rows. Run ordinary preflight on the control first. Save its `inputs.study_sha256` and `groups_sha256` from the report. Freeze the variant separately with `scripts/study.py`.
+
+```sh
+# Set CONTROL_PIN and GROUPS_PIN from the control report.
+# Set VARIANT_PIN to the independently recorded variant digest.
+.venv/bin/python scripts/experiment.py markdown --size 7b \
+    --config configs/markdown-full.toml \
+    --study data/variant --study-sha256 "$VARIANT_PIN" \
+    --match-plan data/control "$CONTROL_PIN" "$GROUPS_PIN"
+```
+
+Preflight verifies both studies, rebuilds the control schedule and checks its digest before using the same row indices for the variant. The loss uses the variant’s actual target counts. Include the same flags during execution. The report records the control digests and whether the prompts and targets matched.
+
+Both arms must have identical validation files, row counts and stop positions. Either the entire ordered prompt sequence or the entire ordered target sequence must match. This allows changing the context or the answer in isolation. Check row alignment separately when several answers are identical, especially empty stops. Compare both configurations and token budgets as well. Matching the index order alone cannot ensure that the two studies differ in only one way.
+
 ## Score editor decisions
 
 `scripts/decisions.py` reads local JSON files with Python 3.12 and the standard library. It makes no model or server calls. Run `make test-decisions` to exercise both protocols on invented captures. See the [test fixture](../tests/test_decisions.py) for a complete example.
