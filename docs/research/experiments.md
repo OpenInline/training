@@ -1,8 +1,8 @@
 # Experiment registry
 
-**14 December 2026 · 39 completed OpenInline LoRA fits** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
+**14 December 2026 · 40 completed OpenInline LoRA fits** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
 
-The two Go releases use G06. For Markdown, keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. None reliably distinguishes missing facts from answerable ones.
+The two Go releases use G06. For Markdown, use [R5 step 78](../markdown-7b.md) for optional drafting. Keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. None reliably distinguishes missing facts from answerable ones.
 
 ## Reading the tables
 
@@ -77,3 +77,11 @@ All five rows represent two completed fits each, initialized at 702 and 1702. Al
 | Paired Weight5 | 281 / 288 | 15 / 17 | Neither |
 | Paired Binary | 288 / 291 | 15 / 18 | Neither |
 | Paired Rank | 280 / 294 | 13 / 19 | Neither |
+
+## Markdown · 1 R5 fit
+
+R5 used the [R4-public Paired](../r4-public.md) mixture with revised factual prompts and a different order for selected stops. The factual selector chose step 104 (335/480 supported answers exact). We chose step 78 from the same fit for the [writing release](../markdown-7b.md#why-step-78).
+
+| Fit | Base | Data or intervention | Rows | Rank / layers | Steps | Outcome and decision |
+|---|---|---|---:|---:|---:|---|
+| R5 | 7B | Matched source and subject changes, seed 702 | 8,232 | 16 / 28 | 104 | Step 78 gave 100 useful suggestions on 120 writing prompts but guessed on 68/72 unresolved field prompts. |
