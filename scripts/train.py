@@ -13,7 +13,15 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 import torch
 from common import ROOT, check, model_dir, model_spec, pins, sources, verify_model
 from peft import LoraConfig, TaskType, get_peft_model
-from pilot import batches, datasets, learning_rate, plan, read_config, target_count
+from pilot import (
+    PROJECTIONS,
+    batches,
+    datasets,
+    learning_rate,
+    plan,
+    read_config,
+    target_count,
+)
 from safetensors import safe_open
 from torch.nn import functional as F
 from transformers import Qwen2Config, Qwen2ForCausalLM
@@ -41,7 +49,7 @@ def attach(base, settings, size="1.5b"):
     )
     model.peft_config["default"].base_model_name_or_path = spec["repo_id"]
     expected = {
-        f"model.layers.{i}.self_attn.{name}.lora_{side}.default.weight"
+        f"model.layers.{i}.{PROJECTIONS[name]}.{name}.lora_{side}.default.weight"
         for i in layers
         for name in settings["projections"]
         for side in ("A", "B")
@@ -118,7 +126,11 @@ def collate(rows, device):
 
 
 def loss_sum(model, rows, device):
-    inputs, positions, labels = collate(rows, device)
+    return batch_loss(model, collate(rows, device))
+
+
+def batch_loss(model, batch):
+    inputs, positions, labels = batch
     base = model.get_base_model()
     hidden = base.model(input_ids=inputs, use_cache=False).last_hidden_state
     # Avoid allocating [batch, context, vocabulary] logits for the masked prompt.
@@ -126,12 +138,46 @@ def loss_sum(model, rows, device):
     return F.cross_entropy(base.lm_head(selected).float(), labels, reduction="sum")
 
 
+def stage_batches(rows, groups, device):
+    """Collate once, retaining the original ordering and right padding."""
+    staged = []
+    for group in groups:
+        ready = []
+        for batch in group:
+            tensors = collate([rows[i] for i in batch], "cpu")
+            ready.append(tuple(t.to(device, non_blocking=True) for t in tensors))
+        staged.append(ready)
+    if device == "mps":
+        torch.mps.synchronize()
+    elif device == "cuda":
+        torch.cuda.synchronize()
+    return staged
+
+
+def read_losses(total, losses):
+    # Synchronize once per block. Keep the original order of host additions.
+    for value in torch.stack(losses).cpu().tolist():
+        total += value
+    return total
+
+
 @torch.no_grad()
-def evaluate(model, rows, run):
+def evaluate(model, rows, run, staged=None):
     model.eval()
     total = 0.0
-    for batch in batches(rows, run["microbatch"]):
-        total += loss_sum(model, [rows[i] for i in batch], run["device"]).item()
+    pending = []
+    if staged is None:
+        staged = (
+            collate([rows[i] for i in batch], run["device"])
+            for batch in batches(rows, run["microbatch"])
+        )
+    for batch in staged:
+        pending.append(batch_loss(model, batch))
+        if len(pending) == 32:
+            total = read_losses(total, pending)
+            pending.clear()
+    if pending:
+        total = read_losses(total, pending)
     check(math.isfinite(total), "Non-finite validation loss")
     return total / sum(len(r.target) for r in rows)
 
@@ -165,6 +211,12 @@ def fit(config, train, valid, groups, report, output):
     (output / "run.json").write_text(json.dumps(report, indent=2) + "\n")
     model, params = load_adapter(config, report)
     optimizer = torch.optim.Adam(params, lr=run["peak_lr"], foreach=False)
+    training = validation = None
+    if report.get("stage_batches"):
+        training = stage_batches(train, groups, device)
+        (validation,) = stage_batches(
+            valid, [batches(valid, run["microbatch"])], device
+        )
     start = time.monotonic()
 
     def record(**values):
@@ -175,7 +227,7 @@ def fit(config, train, valid, groups, report, output):
         with (output / "metrics.jsonl").open("a", encoding="utf-8") as f:
             print(line, file=f)
 
-    baseline = evaluate(model, valid, run)
+    baseline = evaluate(model, valid, run, validation)
     best = {"step": 0, "validation_loss": baseline, "adapter": None}
     record(**best)
     for step, group in enumerate(groups, 1):
@@ -184,11 +236,17 @@ def fit(config, train, valid, groups, report, output):
         lr = learning_rate(run, step)
         optimizer.param_groups[0]["lr"] = lr
         n = target_count(train, group)
-        total = 0.0
-        for batch in group:
-            loss = loss_sum(model, [train[i] for i in batch], device) / n
+        losses = []
+        for index, batch in enumerate(group):
+            tensors = (
+                training[step - 1][index]
+                if training is not None
+                else collate([train[i] for i in batch], device)
+            )
+            loss = batch_loss(model, tensors) / n
             loss.backward()
-            total += loss.detach().item()
+            losses.append(loss.detach())
+        total = read_losses(0.0, losses)
         check(math.isfinite(total), "Non-finite training loss")
         norm = torch.nn.utils.clip_grad_norm_(
             params, run["max_grad_norm"], error_if_nonfinite=True, foreach=False
@@ -196,7 +254,7 @@ def fit(config, train, valid, groups, report, output):
         optimizer.step()
         record(step=step, train_loss=total, targets=n, lr=lr, grad_norm=norm.item())
         if step % run["validate_every"] == 0 or step == len(groups):
-            score = evaluate(model, valid, run)
+            score = evaluate(model, valid, run, validation)
             name = f"step-{step:04d}"
             model.save_pretrained(
                 output / name, safe_serialization=True, save_embedding_layers=False

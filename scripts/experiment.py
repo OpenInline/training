@@ -15,11 +15,13 @@ from common import (
     model_dir,
     model_spec,
     pins,
+    sha,
     verify_model,
 )
 from corpus import RECIPES, check_splits, expected
 from pilot import encode, plan, read_config, target_count
 from prepare import guard_tokens
+from study import load_study
 from tokenizers import Tokenizer
 from train import fit, model_plan, torch
 
@@ -46,10 +48,20 @@ def load_data(language, size):
     return result["train"], result["validation"]
 
 
-def prepare(language, size, config):
+def prepare(language, size, config, *, study=None, study_sha256=None, stage=False):
     verify_model(size)
     cfg = read_config(config)
-    t, v = load_data(language, size)
+    if study is None:
+        check(study_sha256 is None, "Missing --study")
+        t, v = load_data(language, size)
+        recipe, inputs = RECIPES[language], expected(language)
+    else:
+        check(
+            language == "markdown" and study_sha256, "Expected a pinned Markdown study"
+        )
+        tokenizer = Tokenizer.from_file(str(model_dir(size) / "tokenizer.json"))
+        t, v, inputs = load_study(study, study_sha256, tokenizer)
+        recipe = "local-markdown-study"
     run = cfg["run"]
     groups = plan(t, run)
     totals = [target_count(t, g) for g in groups]
@@ -61,13 +73,15 @@ def prepare(language, size, config):
     spec = model_spec(size)
     report = dict(
         config=cfg,
-        recipe=RECIPES[language],
+        recipe=recipe,
+        stage_batches=stage,
+        groups_sha256=sha(json.dumps(groups, separators=(",", ":")).encode()),
         size=size,
         base=spec["repo_id"],
         model_revision=spec["revision"],
         device_available=available[run["device"]](),
         hashes=pins(),
-        inputs=expected(language),
+        inputs=inputs,
         config_sha256=file_hash(config),
         train_rows=len(t),
         validation_rows=len(v),
@@ -96,11 +110,32 @@ def main(argv=None):
         "--output", type=Path, help="New run directory, required for --execute"
     )
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument(
+        "--study", type=Path, help="Local labeled Markdown study directory"
+    )
+    parser.add_argument("--study-sha256", help="Pinned SHA-256 of study.json")
+    parser.add_argument(
+        "--stage-batches",
+        action="store_true",
+        help="Keep all collated inputs on the training device",
+    )
     a = parser.parse_args(argv)
+    if a.study is not None or a.study_sha256 is not None:
+        check(
+            a.language == "markdown" and a.config and a.study and a.study_sha256,
+            "Provide markdown, --config, --study and --study-sha256 together",
+        )
     if a.execute:
         check(a.output and not a.output.exists(), "Choose a new --output directory")
     config = a.config or ROOT / "configs" / (RECIPES[a.language] + ".toml")
-    cfg, t, v, groups, report = prepare(a.language, a.size, config)
+    cfg, t, v, groups, report = prepare(
+        a.language,
+        a.size,
+        config,
+        study=a.study,
+        study_sha256=a.study_sha256,
+        stage=a.stage_batches,
+    )
     print(json.dumps(report, indent=2), flush=True)
     if a.execute:
         check(report["device_available"], "Requested device unavailable")

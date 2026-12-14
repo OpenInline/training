@@ -22,6 +22,11 @@ from license_screen import file_risk, legal_index, repository_risk
 from prepare import guard_tokens, read_files, render
 from tokenizers import Tokenizer
 
+PROJECTIONS = {
+    **dict.fromkeys(("q_proj", "k_proj", "v_proj", "o_proj"), "self_attn"),
+    **dict.fromkeys(("gate_proj", "up_proj", "down_proj"), "mlp"),
+}
+
 
 def read_config(path):
     with path.open("rb") as f:
@@ -59,12 +64,14 @@ def read_config(path):
     ):
         n = (adapter | run)[name]
         check(type(n) is int and n > 0, f"Expected a positive integer for {name}")
+    check(adapter["last_layers"] <= 28, "Requested adapter exceeds Qwen decoder depth")
     targets = adapter["projections"]
     check(
         isinstance(targets, list)
+        and all(isinstance(name, str) for name in targets)
         and len(set(targets)) == len(targets)
-        and set() < set(targets) <= {"q_proj", "k_proj", "v_proj", "o_proj"},
-        "Choose distinct attention projections",
+        and set() < set(targets) <= PROJECTIONS.keys(),
+        "Choose distinct Qwen attention or MLP projections",
     )
     check(run["warmup"] < run["updates"], "Warmup must end before the final update")
     check(0 < run["min_lr_ratio"] <= 1, "Invalid learning rate floor")
