@@ -52,3 +52,8 @@ verify-go verify-markdown:
 
 test-decisions:
 	$(PYTHON) -S -m unittest discover -s tests -p 'test_decisions.py' -v
+
+.PHONY: test-docs
+
+test-docs:
+	$(PYTHON) -S -m unittest discover -s tests -p 'test_docs.py' -v

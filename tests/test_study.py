@@ -15,9 +15,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import ROOT
-from pilot import Example, batches, read_config
+from pilot import Example, batches, plan, read_config
 from prepare import MIDDLE, PREFIX, SUFFIX, guard_tokens
-from study import freeze, load_study, read_split
+from study import freeze, groups_hash, load_study, matched_plan, read_split
 
 FULL = ROOT / "configs/markdown-full.toml"
 
@@ -98,6 +98,46 @@ class StudyTests(unittest.TestCase):
         self.train.write_bytes(lines(row(9)))
         with self.assertRaisesRegex(ValueError, "Changed"):
             load_study(self.folder, pin, Tokens())
+
+    def test_matched_schedule(self):
+        pin = freeze(self.folder)
+        control, _, inputs = load_study(self.folder, pin, Tokens())
+        run = {"updates": 2, "microbatch": 2, "seed": 702}
+        expected = plan(control, run)
+        match = (self.folder, pin, groups_hash(expected))
+
+        # A longer prompt moves the intact row under ordinary length sorting.
+        variant = control.copy()
+        variant[1] = Example(control[1].prompt + [33] * 30, control[1].target)
+        self.assertNotEqual(plan(variant, run), expected)
+        groups, audit = matched_plan(match, Tokens(), variant, inputs, run)
+        self.assertEqual(groups, expected)
+        self.assertTrue(audit["same_targets"])
+        self.assertFalse(audit["same_prompts"])
+
+        # A length-only target experiment keeps the prompts fixed.
+        changed = control.copy()
+        changed[0] = Example(control[0].prompt, [42, 151643])
+        groups, audit = matched_plan(match, Tokens(), changed, inputs, run)
+        self.assertEqual(groups, expected)
+        self.assertFalse(audit["same_targets"])
+        self.assertTrue(audit["same_prompts"])
+
+        with self.assertRaisesRegex(ValueError, "optimizer groups"):
+            matched_plan(match, Tokens(), variant, inputs, run | {"updates": 1})
+        with self.assertRaisesRegex(ValueError, "manifest"):
+            matched_plan(
+                (self.folder, "0" * 64, match[2]), Tokens(), control, inputs, run
+            )
+        with self.assertRaisesRegex(ValueError, "validation"):
+            matched_plan(match, Tokens(), variant, {"splits": {"validation": {}}}, run)
+        with self.assertRaisesRegex(ValueError, "row counts"):
+            matched_plan(match, Tokens(), variant[:-1], inputs, run)
+        with self.assertRaisesRegex(ValueError, "ordered"):
+            matched_plan(match, Tokens(), list(reversed(control)), inputs, run)
+        changed[0] = Example(control[0].prompt, [151643])
+        with self.assertRaisesRegex(ValueError, "Stop positions"):
+            matched_plan(match, Tokens(), changed, inputs, run)
 
     def test_structural_failures(self):
         for invalid in [
@@ -218,7 +258,12 @@ class ResearchTests(unittest.TestCase):
                 experiment.main(args)
             with self.assertRaises(ValueError):
                 experiment.main(["go", *args[1:], "--study-sha256", "a" * 64])
+            match = ["--match-plan", "control", "b" * 64, "c" * 64]
+            with self.assertRaisesRegex(ValueError, "requires --study"):
+                experiment.main(["markdown", "--size", "7b", *match])
             prep.assert_not_called()
             experiment.main(args + ["--study-sha256", "a" * 64, "--stage-batches"])
             self.assertTrue(prep.call_args.kwargs["stage"])
+            experiment.main(args + ["--study-sha256", "a" * 64, *match])
+            self.assertEqual(prep.call_args.kwargs["match"], match[1:])
             fit.assert_not_called()

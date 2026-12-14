@@ -7,7 +7,7 @@ from pathlib import Path
 
 from common import check, file_hash, sha, unique_fields
 from corpus import check_splits
-from pilot import encode
+from pilot import encode, plan
 from prepare import MIDDLE, PREFIX, SUFFIX, guard_tokens
 
 SPLITS = ("train", "validation")
@@ -91,6 +91,40 @@ def load_study(folder, pin, tokenizer):
         splits["validation"],
         {"study_sha256": pin, "splits": verified},
     )
+
+
+def groups_hash(groups):
+    return sha(json.dumps(groups, separators=(",", ":")).encode())
+
+
+def matched_plan(match, tokenizer, train, inputs, run):
+    """Rebuild a pinned control's index order without training on its rows."""
+    folder, study_pin, order_pin = match
+    control, _, source = load_study(Path(folder), study_pin, tokenizer)
+    check(
+        inputs["splits"]["validation"] == source["splits"]["validation"],
+        "Matched studies require identical validation data",
+    )
+    check(len(train) == len(control), "Matched studies require equal row counts")
+    pairs = list(zip(train, control, strict=True))
+    same_prompts = all(a.prompt == b.prompt for a, b in pairs)
+    same_targets = all(a.target == b.target for a, b in pairs)
+    check(same_prompts or same_targets, "Expected identical ordered prompts or targets")
+    check(
+        all((len(a.target) == 1) == (len(b.target) == 1) for a, b in pairs),
+        "Stop positions changed",
+    )
+    groups = plan(control, run)
+    check(
+        groups_hash(groups) == order_pin,
+        "Control optimizer groups do not match the pin",
+    )
+    return groups, {
+        "study_sha256": study_pin,
+        "groups_sha256": order_pin,
+        "same_prompts": same_prompts,
+        "same_targets": same_targets,
+    }
 
 
 if __name__ == "__main__":
