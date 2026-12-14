@@ -4,7 +4,7 @@
 
 1. Record the base revision, tokenizer, input hashes, training seed, optimizer groups, checkpoint steps and scoring rules. Keep a fixed endpoint so a better selector cannot masquerade as a better fit.
 2. Use natural validation loss to monitor language modeling. Use a separate **selection** panel to rank behavior. Include step zero. Freeze eligible steps and winners before confirmation. Keep confirmation and all previously consulted panels in development. Leave the held test sealed.
-3. For R3 we used isolated serial MLX 8-bit inference, a common unadapted base, greedy decoding capped at 24 tokens and replay of original chunks through OpenInline 0.7.0. Pin prompt bytes, context policy, editor version, adapter identity and decoding per comparison. Capture the [first token and visible insertion](abstention.md) separately.
+3. For R3 we used isolated serial MLX 8-bit inference, a common unadapted base, greedy decoding capped at 24 tokens and replay of original chunks through OpenInline 0.7.0. Pin prompt bytes, context policy, editor version, adapter identity and decoding per comparison. Capture the [first token and visible insertion](abstention.md) separately. The [instrumented workflow](../inference.md) provides an offline example.
 4. Keep every answer and stop from one brief together. Report denominators, both evidence directions, wrong offers and false silence. Verify one complete capture per request and checkpoint before scoring.
 
 ## Selection rules differ by study

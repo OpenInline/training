@@ -54,6 +54,7 @@ Run `make test-docs` to check local Markdown links, headings and table widths of
 - [Training guide](TRAINING.md) covers existing model directories, preflight, explicit training and PEFT verification.
 - [The matched Markdown guide](docs/markdown-methods.md#keep-optimizer-groups-fixed) explains how to keep batch order fixed when comparing two local datasets.
 - [Benchmarks](benchmarks/README.md) covers prompt validation, serial replay, scoring and human review.
+- [Instrumented inference](docs/inference.md) records first-token probabilities and replays editor decisions locally.
 - [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
 - [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.
 
