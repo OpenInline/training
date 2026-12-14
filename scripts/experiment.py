@@ -18,6 +18,7 @@ from common import (
     verify_model,
 )
 from corpus import RECIPES, check_splits, expected
+from fim import LANGUAGES, check_import
 from pilot import encode, plan, read_config, target_count
 from prepare import guard_tokens
 from study import groups_hash, load_study, matched_plan
@@ -48,12 +49,29 @@ def load_data(language, size):
 
 
 def prepare(
-    language, size, config, *, study=None, study_sha256=None, stage=False, match=None
+    language,
+    size,
+    config,
+    *,
+    study=None,
+    study_sha256=None,
+    stage=False,
+    match=None,
+    fim=None
 ):
     check(match is None or study is not None, "--match-plan requires --study")
     verify_model(size)
     cfg = read_config(config)
-    if study is None:
+    if fim is not None:
+        check(
+            study is None and study_sha256 and not match, "Expected a pinned FIM import"
+        )
+        pin = check_import(fim, study_sha256, language)
+        tokenizer = Tokenizer.from_file(str(model_dir(size) / "tokenizer.json"))
+        t, v, inputs = load_study(fim, pin, tokenizer, markdown=language == "markdown")
+        inputs["import_sha256"] = study_sha256
+        recipe = "openinline-fim-" + language
+    elif study is None:
         check(study_sha256 is None, "Missing --study")
         t, v = load_data(language, size)
         recipe, inputs = RECIPES[language], expected(language)
@@ -106,7 +124,7 @@ def prepare(
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("language", choices=RECIPES)
+    parser.add_argument("language", choices=LANGUAGES)
     parser.add_argument("--size", choices=SIZES, required=True)
     parser.add_argument(
         "--config", type=Path, help="Override adapter and optimizer settings"
@@ -118,7 +136,10 @@ def main(argv=None):
     parser.add_argument(
         "--study", type=Path, help="Local labeled Markdown study directory"
     )
-    parser.add_argument("--study-sha256", help="Pinned SHA-256 of study.json")
+    parser.add_argument("--fim", type=Path, help="Development import directory")
+    parser.add_argument(
+        "--study-sha256", help="SHA-256 of study.json or, for --fim, import.json"
+    )
     parser.add_argument(
         "--stage-batches",
         action="store_true",
@@ -132,7 +153,13 @@ def main(argv=None):
     )
     a = parser.parse_args(argv)
     check(a.match_plan is None or a.study, "--match-plan requires --study")
-    if a.study is not None or a.study_sha256 is not None:
+    check(a.language in RECIPES or a.fim, "This language requires --fim")
+    if a.fim is not None:
+        check(
+            a.config and a.study_sha256 and not a.study,
+            "Provide --fim, --config and --study-sha256 together",
+        )
+    elif a.study is not None or a.study_sha256 is not None:
         check(
             a.language == "markdown" and a.config and a.study and a.study_sha256,
             "Provide markdown, --config, --study and --study-sha256 together",
@@ -148,6 +175,7 @@ def main(argv=None):
         study_sha256=a.study_sha256,
         stage=a.stage_batches,
         match=a.match_plan,
+        fim=a.fim,
     )
     print(json.dumps(report, indent=2), flush=True)
     if a.execute:

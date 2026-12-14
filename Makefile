@@ -57,3 +57,9 @@ test-decisions:
 
 test-docs:
 	$(PYTHON) -S -m unittest discover -s tests -p 'test_docs.py' -v
+
+FIM_CONFIG ?= default
+.PHONY: download-fim prepare-fim verify-fim
+
+download-fim prepare-fim verify-fim:
+	$(PYTHON) scripts/fim.py $(patsubst %-fim,%,$@) --config "$(FIM_CONFIG)"
