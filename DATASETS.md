@@ -4,7 +4,7 @@ The selected training recipes use [pinned manifests](manifests/) and never need 
 
 ## Expanded research collection
 
-See the [Corpus v2 inventory](docs/research/corpus-v2.md) for the seven-language split counts, sources, optional tasks and [training evidence by selection](docs/research/corpus-v2.md#which-selections-have-been-trained). The collection is local. The public Go and Markdown recipes below use their own pinned inputs.
+See the [Corpus v2 inventory](docs/research/corpus-v2.md) for the seven-language split counts, sources, optional tasks and [training evidence by selection](docs/research/corpus-v2.md#which-selections-have-been-trained). The complete research collection stays local. A [public training subset](docs/openinline-fim.md) is available with per-row terms, credits and a pinned importer. The public Go and Markdown recipes below use their own pinned inputs.
 
 ## Go, 20,000 examples
 

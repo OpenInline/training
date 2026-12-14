@@ -68,7 +68,7 @@ def freeze(folder):
     return file_hash(path)
 
 
-def load_study(folder, pin, tokenizer):
+def load_study(folder, pin, tokenizer, *, markdown=True):
     payload = (folder / "study.json").read_bytes()
     check(sha(payload) == pin, "Study manifest SHA-256 mismatch")
     manifest = json.loads(payload, object_pairs_hook=unique_fields)
@@ -84,7 +84,8 @@ def load_study(folder, pin, tokenizer):
     for name, pairs in rows.items():
         guard_tokens(tokenizer, pairs, allow_stops=True)
         examples = encode(tokenizer, pairs)
-        check(all(len(x.target) <= 24 for x in examples), "Oversize Markdown target")
+        if markdown:
+            check(all(len(x.target) <= 24 for x in examples), "Oversize Markdown target")
         splits[name] = examples
     return (
         splits["train"],

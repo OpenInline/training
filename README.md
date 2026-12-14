@@ -17,6 +17,10 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 
 **[Corpus v2](docs/research/corpus-v2.md)** contains 321,112 natural training insertions across seven languages and 31,948 optional tasks. Only selected Markdown mixtures have completed training. The inventory lists the remaining experiments and separates the local collection from the public recipes above.
 
+## Published training data
+
+[OpenInline FIM on Hugging Face](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) provides 287,211 training examples across seven languages. The default configuration includes 283,282. [Download, verify and prepare a Rust experiment](docs/openinline-fim.md). This is a filtered selection from Corpus v2. The two pinned recipes above have their own inputs.
+
 ## Quick start
 
 Use Python 3.12 and Make. Run commands from the repository root. Data preparation needs the tokenizer and public sources. Full base weights and PyTorch are optional until training.
