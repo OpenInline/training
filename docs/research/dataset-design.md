@@ -1,5 +1,7 @@
 # Designing Markdown data around the cursor
 
+See the [seven-language inventory](corpus-v2.md) for natural writing sources, selection sizes and which Markdown mixtures have completed a fit.
+
 ## Separate the decisions
 
 Preserve natural English documentation, notes and reports for style and fluency. Add a separately counted factual set with concise answers, literal retrieval and values assembled from evidence. Count target lengths with the pinned tokenizer before appending EOS. A blanket novelty rule can remove the very answers an editor needs.

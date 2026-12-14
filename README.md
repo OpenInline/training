@@ -13,6 +13,8 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 
 **[Markdown research](docs/research/README.md)** covers short insertions, useful reuse and when to stay silent. R3 B matched 62 of 144 supported facts, up from 39 for MD9, but offered text in 127 of 144 cases with missing or conflicting evidence. The table above lists the reproducible recipes. The [early benchmarks](docs/results.md) and later research use different data.
 
+**[Corpus v2](docs/research/corpus-v2.md)** contains 321,112 natural training insertions across seven languages and 31,948 optional tasks. Only selected Markdown mixtures have completed training. The inventory lists the remaining experiments and separates the local collection from the public recipes above.
+
 ## Quick start
 
 Use Python 3.12 and Make. Run commands from the repository root. Data preparation needs the tokenizer and public sources. Full base weights and PyTorch are optional until training.

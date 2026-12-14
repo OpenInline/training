@@ -1,15 +1,16 @@
-# Markdown completion research
+# Inline completion research
 
 A good inline model can fill a small gap, leave intact text alone and recognize when a document lacks the answer. Our best results on those tasks come from different runs.
 
 | Question | Where to start |
 |---|---|
+| Which parts of the seven-language collection have been trained? | [Corpus v2 inventory and evidence](corpus-v2.md) |
 | Which comparisons changed our decisions? | [From MD9 to R3](markdown.md) |
 | How do we tell a correct stop from a hidden suggestion? | [Abstention](abstention.md) |
 | How do we vary the evidence while keeping the answer fixed? | [Dataset design and R4 plan](dataset-design.md) |
 | How do we choose checkpoints and compare models? | [Evaluation protocol](evaluation.md) |
 
-**Scope.** The [public Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../results.md#markdown) provide a runnable starting point. This notebook documents subsequent 7B experiments through R3 and the proposed R4 comparison. It reports aggregate development results. The later corpora, checkpoint files, prompts and captures are outside this repository. No Markdown model is recommended as a default. The held test remains sealed.
+**Scope.** The [public Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../results.md#markdown) provide a runnable starting point. This notebook covers the seven-language data expansion, subsequent 7B Markdown experiments through R3 and the proposed R4 comparison. It reports aggregate development results. The later corpora, checkpoint files, prompts and captures are outside this repository. No Markdown model is recommended as a default. The held test remains sealed.
 
 ## Related work
 
