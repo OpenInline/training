@@ -129,13 +129,17 @@ def loss_sum(model, rows, device):
     return batch_loss(model, collate(rows, device))
 
 
-def batch_loss(model, batch):
+def project(model, batch):
     inputs, positions, labels = batch
     base = model.get_base_model()
     hidden = base.model(input_ids=inputs, use_cache=False).last_hidden_state
     # Avoid allocating [batch, context, vocabulary] logits for the masked prompt.
     selected = hidden.flatten(0, 1).index_select(0, positions)
-    return F.cross_entropy(base.lm_head(selected).float(), labels, reduction="sum")
+    return base.lm_head(selected).float()
+
+
+def batch_loss(model, batch):
+    return F.cross_entropy(project(model, batch), batch[2], reduction="sum")
 
 
 def stage_batches(rows, groups, device):
@@ -187,7 +191,7 @@ def load_adapter(config, report):
     run = config["run"]
     device = run["device"]
     size = report.get("size", "1.5b")
-    torch.manual_seed(run["seed"])
+    torch.manual_seed(report.get("initialization_seed", run["seed"]))
     base = Qwen2ForCausalLM.from_pretrained(
         model_dir(size),
         dtype=torch.bfloat16,
@@ -204,11 +208,45 @@ def load_adapter(config, report):
     return model, params
 
 
-def fit(config, train, valid, groups, report, output):
+def fit(
+    config,
+    train,
+    valid,
+    groups,
+    report,
+    output,
+    *,
+    objective=None,
+    until=None,
+    resume=None,
+):
+    from pause import exclusive
+
+    last = len(groups) if until is None else until
+    first = resume[0] if resume else 0
+    check(
+        0 <= first < last <= len(groups) and len(groups) == config["run"]["updates"],
+        "Invalid update range",
+    )
+    check(
+        last == len(groups) or last % config["run"]["validate_every"] == 0,
+        "Pause only after validation",
+    )
+    if not resume:
+        output.mkdir(parents=True, exist_ok=False)
+        (output / "run.json").write_text(json.dumps(report, indent=2) + "\n")
+    with exclusive(output):
+        return run_fit(
+            config, train, valid, groups, report, output, objective, last, resume
+        )
+
+
+def run_fit(config, train, valid, groups, report, output, objective, last, resume):
+    import pause
+    import objectives
+
     run = config["run"]
     device = run["device"]
-    output.mkdir(parents=True, exist_ok=False)
-    (output / "run.json").write_text(json.dumps(report, indent=2) + "\n")
     model, params = load_adapter(config, report)
     optimizer = torch.optim.Adam(params, lr=run["peak_lr"], foreach=False)
     training = validation = None
@@ -217,7 +255,14 @@ def fit(config, train, valid, groups, report, output):
         (validation,) = stage_batches(
             valid, [batches(valid, run["microbatch"])], device
         )
-    start = time.monotonic()
+    first = 0
+    elapsed = 0.0
+    if resume:
+        first, pin = resume
+        best, elapsed = pause.restore(
+            output, report, first, pin, model, optimizer, device
+        )
+    start = time.monotonic() - elapsed
 
     def record(**values):
         line = json.dumps(
@@ -227,32 +272,44 @@ def fit(config, train, valid, groups, report, output):
         with (output / "metrics.jsonl").open("a", encoding="utf-8") as f:
             print(line, file=f)
 
-    baseline = evaluate(model, valid, run, validation)
-    best = {"step": 0, "validation_loss": baseline, "adapter": None}
-    record(**best)
-    for step, group in enumerate(groups, 1):
+    if not resume:
+        baseline = evaluate(model, valid, run, validation)
+        best = {"step": 0, "validation_loss": baseline, "adapter": None}
+        record(**best)
+    for step in range(first + 1, last + 1):
+        group = groups[step - 1]
         model.train()
         optimizer.zero_grad(set_to_none=True)
         lr = learning_rate(run, step)
         optimizer.param_groups[0]["lr"] = lr
         n = target_count(train, group)
-        losses = []
-        for index, batch in enumerate(group):
-            tensors = (
-                training[step - 1][index]
-                if training is not None
-                else collate([train[i] for i in batch], device)
+        tensors = (
+            training[step - 1]
+            if training is not None
+            else (collate([train[i] for i in batch], device) for batch in group)
+        )
+        if objective is not None:
+            stats = objectives.backward(
+                model, train, group, tensors, objective, n, project
             )
-            loss = batch_loss(model, tensors) / n
-            loss.backward()
-            losses.append(loss.detach())
-        total = read_losses(0.0, losses)
-        check(math.isfinite(total), "Non-finite training loss")
+            check(math.isfinite(stats["objective_loss"]), "Non-finite objective")
+        else:
+            losses = []
+            for batch in tensors:
+                loss = batch_loss(model, batch) / n
+                loss.backward()
+                losses.append(loss.detach())
+            stats = {"train_loss": read_losses(0.0, losses)}
+        check(math.isfinite(stats["train_loss"]), "Non-finite training loss")
         norm = torch.nn.utils.clip_grad_norm_(
             params, run["max_grad_norm"], error_if_nonfinite=True, foreach=False
         )
         optimizer.step()
-        record(step=step, train_loss=total, targets=n, lr=lr, grad_norm=norm.item())
+        if objective is not None:
+            stats.update(
+                clipped=norm.item() > run["max_grad_norm"], rows=sum(map(len, group))
+            )
+        record(step=step, targets=n, lr=lr, grad_norm=norm.item(), **stats)
         if step % run["validate_every"] == 0 or step == len(groups):
             score = evaluate(model, valid, run, validation)
             name = f"step-{step:04d}"
@@ -264,6 +321,10 @@ def fit(config, train, valid, groups, report, output):
             if score < best["validation_loss"]:
                 best = checkpoint
             (output / "best.json").write_text(json.dumps(best, indent=2) + "\n")
+    if last < len(groups):
+        pin = pause.snapshot(output, last, model, optimizer, device)
+        print("Paused after update", last, "manifest SHA-256", pin)
+        return pin
     print("Best validation result", best)
 
 
