@@ -2,6 +2,14 @@
 
 Measure the text the editor would insert. Do the same replay for the plain base and each compatible adapter. Use one model route per run, serial requests, temperature zero, a fixed server configuration and an empty output directory. Keep prompt caching disabled for comparisons with the [Go 1.5B release](../docs/go-1.5b.md) and [earlier experiments](../docs/results.md).
 
+For measured inference times, memory and correct suggestions by deadline, see the [Go deployment comparison](../docs/go-deployment.md). Its static adapters ran on official oMLX 0.8.5. The historical release comparisons used a separate development build.
+
+## When silence matters
+
+This guide covers the public replay workflow. Later [Markdown evaluations](../docs/research/evaluation.md) require additional observations. Record the actual first generated token, original stream and editor-visible insertion separately. An empty server response or a suppressed insertion cannot establish an immediate EOS. To study thresholds, also retain the first-step EOS log probability and the strongest non-EOS log probability. Mark unavailable observations as unknown.
+
+Report exact answers, wrong visible text and false silence over all supported prompts. Break out missing facts, contradictions and intact cursors. Compare related prompts as a group and show how often both changed answers and the required stop succeed together. See the [worked example](../docs/research/abstention.md).
+
 ## Setup
 
 Start in the training repository with the [Python dependencies](../README.md) installed. Install Node.js 22, npm and Go with `gofmt`. Use a separate checkout of the extension. The replay loads the JavaScript completion processor from the pinned build. It checks module and benchmark hashes in [extension.json](extension.json) before running.

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" role="img" aria-labelledby="title desc">
+  <title id="title">Correct Go suggestions ready by deadline</title>
+  <desc id="desc">Counts out of 107. The fastest fused checkpoint at 250 milliseconds is 1.5B 8-bit. At 300 and 400 milliseconds, 7B 4-bit leads. At 500 milliseconds, 7B 8-bit leads.</desc>
+  <rect width="940" height="320" fill="#f7fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#183047">
+    <text x="24" y="35" font-size="21" font-weight="700">Correct suggestions ready by deadline</text>
+    <text x="915" y="34" font-size="15" text-anchor="end">107 Go gaps · fused models</text>
+    <path d="M24 86H916" stroke="#c7d5e2"/>
+    <text x="244" y="72" font-size="16" text-anchor="middle" font-weight="600">250 ms</text>
+    <text x="431" y="72" font-size="16" text-anchor="middle" font-weight="600">300 ms</text>
+    <text x="618" y="72" font-size="16" text-anchor="middle" font-weight="600">400 ms</text>
+    <text x="805" y="72" font-size="16" text-anchor="middle" font-weight="600">500 ms</text>
+    <g transform="translate(0 104)" font-size="16" font-weight="600">
+      <text x="24" y="19">1.5B 8-bit</text>
+      <rect x="158" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="158" width="70.2" height="26" rx="3" fill="#00665b"/>
+      <text x="326" y="19" text-anchor="end">54</text>
+      <rect x="345" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="345" width="70.2" height="26" rx="3" fill="#00665b"/>
+      <text x="513" y="19" text-anchor="end">54</text>
+      <rect x="532" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="532" width="70.2" height="26" rx="3" fill="#00665b"/>
+      <text x="700" y="19" text-anchor="end">54</text>
+      <rect x="719" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="719" width="70.2" height="26" rx="3" fill="#00665b"/>
+      <text x="887" y="19" text-anchor="end">54</text>
+    </g>
+    <g transform="translate(0 158)" font-size="16" font-weight="600">
+      <text x="24" y="19">7B 4-bit</text>
+      <rect x="158" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="158" width="54.6" height="26" rx="3" fill="#2258a5"/>
+      <text x="326" y="19" text-anchor="end">42</text>
+      <rect x="345" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="345" width="74.1" height="26" rx="3" fill="#2258a5"/>
+      <text x="513" y="19" text-anchor="end">57</text>
+      <rect x="532" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="532" width="84.5" height="26" rx="3" fill="#2258a5"/>
+      <text x="700" y="19" text-anchor="end">65</text>
+      <rect x="719" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="719" width="84.5" height="26" rx="3" fill="#2258a5"/>
+      <text x="887" y="19" text-anchor="end">65</text>
+    </g>
+    <g transform="translate(0 212)" font-size="16" font-weight="600">
+      <text x="24" y="19">7B 8-bit</text>
+      <rect x="158" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="158" width="44.2" height="26" rx="3" fill="#754298"/>
+      <text x="326" y="19" text-anchor="end">34</text>
+      <rect x="345" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="345" width="53.3" height="26" rx="3" fill="#754298"/>
+      <text x="513" y="19" text-anchor="end">41</text>
+      <rect x="532" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="532" width="78.0" height="26" rx="3" fill="#754298"/>
+      <text x="700" y="19" text-anchor="end">60</text>
+      <rect x="719" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="719" width="88.4" height="26" rx="3" fill="#754298"/>
+      <text x="887" y="19" text-anchor="end">68</text>
+    </g>
+    <g transform="translate(0 266)" font-size="16" font-weight="600">
+      <text x="24" y="19">7B BF16</text>
+      <rect x="158" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="158" width="9.1" height="26" rx="3" fill="#566679"/>
+      <text x="326" y="19" text-anchor="end">7</text>
+      <rect x="345" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="345" width="23.4" height="26" rx="3" fill="#566679"/>
+      <text x="513" y="19" text-anchor="end">18</text>
+      <rect x="532" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="532" width="41.6" height="26" rx="3" fill="#566679"/>
+      <text x="700" y="19" text-anchor="end">32</text>
+      <rect x="719" width="139.1" height="26" rx="3" fill="#e1e9f1"/>
+      <rect x="719" width="53.3" height="26" rx="3" fill="#566679"/>
+      <text x="887" y="19" text-anchor="end">41</text>
+    </g>
+  </g>
+</svg>

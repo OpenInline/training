@@ -2,6 +2,10 @@
 
 The selected training recipes use [pinned manifests](manifests/) and never need a previous experiment directory. Downloaded files and generated examples stay under `OPENINLINE_DATA`, which defaults to `data/`. The [expected digests](manifests/expected.json) cover the exact ordered prompt and completion values in canonical UTF-8 JSONL, including whitespace. Verification rebuilds the outputs offline and compares every file, including notices and evaluation inputs.
 
+## Expanded research collection
+
+See the [Corpus v2 inventory](docs/research/corpus-v2.md) for the seven-language split counts, sources, optional tasks and [training evidence by selection](docs/research/corpus-v2.md#which-selections-have-been-trained). The collection is local. The public Go and Markdown recipes below use their own pinned inputs.
+
 ## Go, 20,000 examples
 
 The [Go 1.5B release](docs/go-1.5b.md) uses G06. Review of the [earlier G04 selection](https://github.com/OpenInline/training/blob/3669bb2fb2bde3f649c61d3a9c322238a3e95353/manifests/go-train.tsv) identified 73 files across 53 projects with provenance, generated-code or license signals. We removed all 100 affected gaps and excluded their near-duplicate clusters. The replacements use different functions on 100 retained files across 91 projects outside those 53. Each preserves the original gap kind and repository license label.
@@ -24,6 +28,10 @@ Each of developer documentation, notes and reports contributes 3,400 examples. W
 - Explicit earlier matches are limited to 279 selected training cases where retrieval can be useful. The build checks that count and rejects copying the last inline code span. A separate pair of diagnostic panels is kept out of training.
 
 The generated `markdown-10k/licenses.txt` retains module and article notices. The output contains third-party text. Keep it outside the repository.
+
+## Later Markdown experiments
+
+The [dataset design notes](docs/research/dataset-design.md) explain the separate natural writing, factual completion and stop examples used after the public recipe. They cover source families, paired variants, contamination checks and the planned R4 comparison. Keep the archived manifests above intact when experimenting. New source material needs its own provenance and redistribution review.
 
 ## Distribution review
 
