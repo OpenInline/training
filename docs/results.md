@@ -1,6 +1,6 @@
 # Go and Markdown FIM experiments
 
-For G06 results and downloads see [Go FIM 1.5B v0.1.0](go-1.5b.md) and [Go FIM 7B v0.1.0-rc1](go-7b.md). For subsequent Markdown studies see [MD9 through R3](research/markdown.md) and the [R4 comparisons](research/r4/README.md).
+For G06 results and downloads see [Go FIM 1.5B v0.1.0](go-1.5b.md) and [Go FIM 7B v0.1.0-rc1](go-7b.md). For subsequent Markdown studies see [MD9 through R3](research/markdown.md), the [R4 comparisons](research/r4/README.md) and the [R5 writing release](markdown-7b.md).
 
 The [experiment registry](research/experiments.md) lists all completed fits. See [Go deployment](go-deployment.md) for the separate official oMLX measurements.
 

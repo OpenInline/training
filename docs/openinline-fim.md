@@ -4,7 +4,7 @@
 
 The [pinned snapshot](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) supplies **natural insertions only**. It contains no evaluation splits, immediate stops or authored factual decisions. The released Go models used the separate G06 recipe. Keep those manifests and the public 10,200-row Markdown recipe intact.
 
-For Markdown experiments with explicit stops, follow the [R4-public guide](r4-public.md). It adds Markdown Decisions to the five natural Markdown shards and supplies a shared validation split.
+For Markdown experiments with explicit stops, follow the [R4-public guide](r4-public.md). It adds Markdown Decisions to the five natural Markdown shards and supplies a shared validation split. The [Markdown 7B release](markdown-7b.md#training-and-reproducibility) used these natural sources in a later R5 mixture.
 
 ## Download and reconstruct the published training rows
 

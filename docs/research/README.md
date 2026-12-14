@@ -6,6 +6,7 @@ The Go studies compare correctness and response time. The Markdown studies ask w
 |---|---|
 | What have we trained and why? | [Registry of completed experiments](experiments.md) |
 | How long did each type of fit take? | [Training hardware and memory](../hardware.md) |
+| Which Markdown checkpoint is available for drafting? | [R5 step 78 release and limitations](../markdown-7b.md) |
 | Which Go model fits a typing pause? | [Official oMLX benchmarks](../go-deployment.md) |
 | Which parts of the seven-language collection have been trained? | [Corpus v2 inventory and evidence](corpus-v2.md) |
 | Which comparisons changed our decisions? | [From MD9 to R3](markdown.md) |
@@ -15,7 +16,7 @@ The Go studies compare correctness and response time. The Markdown studies ask w
 | Does extra stop supervision preserve correct answers? | [R4 results and CSVs](r4/README.md) |
 | How do we choose checkpoints and compare models? | [Evaluation protocol](evaluation.md) |
 
-**Scope.** The [public Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../results.md#markdown) provide a runnable starting point. This notebook covers the seven-language data expansion, subsequent 7B Markdown experiments through R4 and the two-initialization objective study. It reports aggregate development results. The public studies combine [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) and [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions). The exact later mixtures, checkpoints and captures remain outside this repository. No Markdown model is recommended as a default. The held test remains sealed.
+**Scope.** The [public Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../results.md#markdown) provide a runnable starting point. This notebook covers the seven-language data expansion, subsequent 7B Markdown experiments through R5, including the two-initialization R4 objective study. It reports aggregate development results. The public studies combine [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) and [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions). The R5 weights are available on Hugging Face. The revised R5 examples, training order and raw captures remain local. No Markdown model is recommended as a default. The held test remains sealed.
 
 ## Related work
 

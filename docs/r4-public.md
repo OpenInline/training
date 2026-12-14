@@ -2,6 +2,8 @@
 
 [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions/tree/294804040390f78853808f6e389fa7e356254cfe) · [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) · [Historical results](research/r4/README.md)
 
+Looking for the released model? [Markdown FIM 7B v0.1.0-rc1](markdown-7b.md) uses R5 step 78. R5 changed 942 authored examples and the order of selected stops, so these commands reproduce the earlier studies only.
+
 **Start with Paired and ten.** Each study has 444 immediate end-of-sequence (EOS) targets. In 216 of those positions, Paired shows intact text while ten asks for a fact with missing or conflicting evidence. The comparison asks whether the model learns to withhold unsupported suggestions without going silent on answerable gaps.
 
 | Per training study | Paired | ten |
