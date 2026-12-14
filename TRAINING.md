@@ -84,3 +84,7 @@ The checker validates the base identity and revision, layer selection, factor sh
 For testing, pair `adapter_config.json` and `adapter_model.safetensors` with the corresponding unadapted base. Keep Go and Markdown in separate directories. A 1.5B adapter cannot be applied to 7B. Avoid applying an adapter twice to a fused checkpoint.
 
 See the [benchmark guide](benchmarks/README.md) and [distribution review](DATASETS.md). A successful load establishes compatibility with the tested path. It does not establish model quality, release clearance or production readiness.
+
+## Optional Markdown research tools
+
+The [local experiment guide](docs/markdown-methods.md) covers custom pinned splits, explicit immediate stops, full-depth attention and MLP adapters, optional input staging and offline checkpoint comparisons.

@@ -21,6 +21,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements*.txt
+      - run: make test-decisions PYTHON=python
       - run: python -m pip install -r requirements-train.txt
       - run: make test PYTHON=python
       - run: node --check benchmarks/replay.cjs
