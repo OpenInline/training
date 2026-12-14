@@ -40,12 +40,12 @@ Of the original 48 training selections, **one has a completed fit**. A selection
 
 The [study results](markdown.md) cover seven further fits on overlapping data. R3 Mixed was trained twice with different adapter architectures. All eight fits from R1 through R3 reached step 92. The comparisons test specific interventions and leave the effect of individual sources and genres open.
 
-| Study | Completed 7B fits | Prepared alternatives without a fit |
+| Study | Completed fits (7B unless noted) | Prepared alternatives without a fit |
 |---|---|---|
 | R2 | `matched-long`, `matched-short`, `compose` and `retrieve` | `same-prompts`, `compose-missing`, `retrieve-missing` and `unmarked` |
 | R3 | `mixed` with full-depth and attention-only adapters, and `intact` with a full-depth adapter | `facts`, `absent` and `conflict` |
 | [R4](dataset-design.md#r4-paired) | [Paired and ten](r4/README.md) plus three Paired objective variants, two starts each | `positive`, `twenty` and `third` |
-| [R5](../markdown-7b.md) | One fit on revised R4-public Paired data, seed 702 | Second initialization deferred |
+| [R5](../markdown-1.5b.md#training-and-reproducibility) | 1.5B and 7B on revised R4-public Paired data, seed 702 | Second initialization deferred |
 
 The full Markdown pool contains 17,814 documentation gaps, 1,901 notes and 4,011 reports. Research abstracts account for 3,034 of those reports. A gain on that mix could hide weak performance on everyday notes or project updates. The 5,700-row `balanced` subset includes abstracts. The 1,152-row `workplace` subset excludes them and samples one gap per document. A direct comparison also changes size and selection criteria.
 

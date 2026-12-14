@@ -20,6 +20,7 @@ The timer below is the last validation entry in each fit log, rounded to the nea
 |---|---|---:|---:|---:|---:|---:|
 | Go G06 | 1.5B | 20,000 | 305,884 | 320 | 1,867,776 | 37m 01s |
 | Go G06 | 7B | 20,000 | 305,884 | 320 | 4,325,376 | 1h 47m 39s |
+| [Markdown R5](markdown-1.5b.md) | 1.5B | 8,232 | 58,081 | 104 | 18,464,768 | 14m 00s |
 | Markdown M06 | 1.5B | 10,200 | 73,487 | 120 | 1,867,776 | 4m 59s |
 | Markdown MD7 | 7B | 10,200 | 73,487 | 120 | 4,325,376 | 8m 08s |
 | Markdown MD9 | 7B | 14,548 | 97,225 | 156 | 4,325,376 | 15m 44s |
@@ -54,3 +55,14 @@ CPU checks verified the prepared inputs and scalar handling. We ran the optimize
 The [ten completed fits](research/r4/optimizer.csv) each had 58,081 supervised labels, 104 updates and 40,370,176 trainable parameters. Timers ranged from 28m 02s to 28m 33s. Peak driver allocation was 63.3–65.2 GiB. An uninterrupted fit including the serial benchmark took about 46–48 minutes end to end. Driver allocation differs from whole-machine memory use.
 
 The [three paused ten interventions](research/r4/screen.csv) each took roughly 15–16 minutes to fit to halfway and 1.2 minutes to screen. Completing and evaluating all three might have required about 90 additional minutes assuming comparable costs. This is an estimate. No final outcome was measured for those arms.
+
+## Markdown R5 at two model sizes
+
+The complete 1.5B run took **14m 07s** including setup and validation. The fit log recorded 14m 00s through the final validation. Both R5 sizes used identical examples, update groups and learning rates. Each fit used rank 16 across all 28 layers, including the feed-forward projections.
+
+| Base | Trainable parameters | Updates clipped at norm 1.0 | Released step |
+|---|---:|---:|---:|
+| [1.5B](markdown-1.5b.md) | 18,464,768 | 104/104 | 52 |
+| [7B](markdown-7b.md) | 40,370,176 | 53/104 | 78 |
+
+All recorded gradient norms were finite. These runs cannot isolate the effect of clipping. On 1.5B, validation loss fell from 2.120 at step 52 to 2.092 at step 104 while [useful writing suggestions](markdown-1.5b.md#why-step-52) fell from 94 to 83 out of 120.

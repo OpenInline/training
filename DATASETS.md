@@ -37,7 +37,7 @@ The generated `markdown-10k/licenses.txt` retains module and article notices. Th
 
 The [dataset design notes](docs/research/dataset-design.md) explain the separate natural writing, factual completion and stop examples used after the public recipe. They cover source families, paired variants, contamination checks and the [R4 results](docs/research/r4/README.md). Keep the archived manifests above intact when experimenting. New source material needs its own provenance and redistribution review.
 
-The [Markdown 7B release](docs/markdown-7b.md#training-and-reproducibility) used R5, a revision of R4-public Paired. The published checkpoint saw 6,174 of the 8,232 scheduled examples. Its [training credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) cover sources used through step 78.
+The [1.5B](docs/markdown-1.5b.md#training-and-reproducibility) and [7B](docs/markdown-7b.md#training-and-reproducibility) releases used R5, a revision of R4-public Paired. Of the same 8,232 scheduled examples, the released checkpoints saw 4,120 and 6,174 respectively. The [1.5B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) cover sources through step 52 and the [7B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) through step 78.
 
 ## Distribution review
 
