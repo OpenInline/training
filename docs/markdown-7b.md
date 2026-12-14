@@ -4,6 +4,8 @@
 
 Use **R5 step 78** for optional drafting in English documentation, notes and reports. The clearest improvement was in prose. Keep your regular coding model and review each suggestion. When a source was silent or contradicted itself, the adapter still offered text on **68 of 72** development prompts.
 
+For a smaller download, [compare both adapters on 108 fresh writing prompts](markdown-1.5b.md#fresh-writing-comparison).
+
 ## Choose one download
 
 | Use | Release | Download |
