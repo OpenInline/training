@@ -8,18 +8,21 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 |---|---:|---:|---|
 | [Go](configs/go-20k.toml) | 20,000 | 453 | 257 development gaps and 582 final gaps from separate repositories |
 | [Markdown](configs/markdown-10k.toml) | 10,200 | 450 | Developer documentation, notes and reports, including paired prompts |
+| [Markdown R4-public](docs/r4-public.md) | 8,232 per arm | 1,248 | 1,080 selection prompts across 60 briefs for Paired and ten |
 
 **[Go FIM 1.5B v0.1.0](docs/go-1.5b.md)** uses the G06 training selection in this repository. The adapter improved exact matches from 221 to 280 on the 582-gap regression suite and from 100 to 118 on 200 additional gaps. [Download the adapter or fused checkpoints on Hugging Face](https://huggingface.co/collections/OpenInline/openinline-go-fim-15b-6b1d998a0118c08cae07283f).
 
 **[Go FIM 7B v0.1.0-rc1](docs/go-7b.md)** uses the same G06 selection. The adapter improved exact matches from 303 to 345 on the regression suite and from 115 to 130 on the additional sample. [Browse the 7B collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-7b-6b1dde33d5c4f52b0228a924).
 
-**[Markdown research](docs/research/r4/README.md)** compares five recipes at two initializations. Moving 216 stops from intact text to unresolved facts improved complete triples but cost 31 supported suggestions out of 480 at both starts. We retained R4 Paired step 78 for factual comparisons and MD9 for retrieval. The table above lists the reproducible recipes. The [early benchmarks](docs/results.md) and later research use different data.
+**[Markdown research](docs/research/r4/README.md)** compares five recipes at two initializations. Moving 216 stops from intact text to unresolved facts improved complete triples but cost 31 supported suggestions out of 480 at both starts. We retained R4 Paired step 78 for factual comparisons and MD9 for retrieval. The [early benchmarks](docs/results.md) and later research use different data.
 
 **[Corpus v2](docs/research/corpus-v2.md)** contains 321,112 natural training insertions across seven languages and 31,948 optional tasks. Only selected Markdown mixtures have completed training. The inventory lists the remaining experiments and separates the local collection from the public recipes above.
 
 ## Published training data
 
-[OpenInline FIM on Hugging Face](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) provides 287,211 training examples across seven languages. The default configuration includes 283,282. [Download, verify and prepare a Rust experiment](docs/openinline-fim.md). This is a filtered selection from Corpus v2. The two pinned recipes above have their own inputs.
+[OpenInline FIM on Hugging Face](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) provides 287,211 training examples across seven languages. The default configuration includes 283,282. [Download, verify and prepare a Rust experiment](docs/openinline-fim.md). This is a filtered selection from Corpus v2. The Go and 10,200-row Markdown recipes use separate sources.
+
+[Markdown Decisions on Hugging Face](https://huggingface.co/datasets/OpenInline/Markdown-Decisions) supplies 3,456 fictional examples and a separate development panel. [Rebuild R4-public Paired and ten](docs/r4-public.md) with natural writing from OpenInline FIM. Each study has 8,232 training examples. The public recipes use replacements for material excluded from the release.
 
 ## Quick start
 
@@ -41,7 +44,7 @@ make prepare-go
 make verify-go
 ```
 
-For Markdown, the downloader obtains the tokenizer with the Hugging Face CLI and checksum-pinned sources from the Go module proxy and GitHub.
+For the 10,200-row Markdown recipe, the downloader obtains the tokenizer with the Hugging Face CLI and checksum-pinned sources from the Go module proxy and GitHub.
 
 ```sh
 make download-markdown

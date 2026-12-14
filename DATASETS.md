@@ -6,6 +6,10 @@ The selected training recipes use [pinned manifests](manifests/) and never need 
 
 See the [Corpus v2 inventory](docs/research/corpus-v2.md) for the seven-language split counts, sources, optional tasks and [training evidence by selection](docs/research/corpus-v2.md#which-selections-have-been-trained). The complete research collection stays local. A [public training subset](docs/openinline-fim.md) is available with per-row terms, credits and a pinned importer. The public Go and Markdown recipes below use their own pinned inputs.
 
+## Markdown Decisions and R4-public
+
+[Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions) contains original training scenarios, ordered study manifests and 1,080 development prompts. The [R4-public guide](docs/r4-public.md) combines those scenarios with five Markdown shards from OpenInline FIM. Keep the FIM attributions with the reconstructed studies. The separate 10,200-row recipe below uses different sources.
+
 ## Go, 20,000 examples
 
 The [Go 1.5B release](docs/go-1.5b.md) uses G06. Review of the [earlier G04 selection](https://github.com/OpenInline/training/blob/3669bb2fb2bde3f649c61d3a9c322238a3e95353/manifests/go-train.tsv) identified 73 files across 53 projects with provenance, generated-code or license signals. We removed all 100 affected gaps and excluded their near-duplicate clusters. The replacements use different functions on 100 retained files across 91 projects outside those 53. Each preserves the original gap kind and repository license label.

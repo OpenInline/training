@@ -30,7 +30,7 @@ Choose one grouping strategy and keep it fixed across recipes.
 - [Matched planning](markdown-methods.md#keep-optimizer-groups-fixed) accepts `--match-plan CONTROL_DIR STUDY_SHA256 GROUPS_SHA256` and verifies alignment and shared validation.
 - `--order ORDER_JSON SHA256` takes a separately reviewed optimizer order. The JSON object has `zero_based` set to true, `settings` containing the TOML values of microbatch, seed, updates, validate_every and warmup, and `updates` as a list of updates. Each update is a nonempty list of microbatches containing zero-based training indices. The reader checks the pin, group count, batch bounds and exactly one visit to each row. Check row alignment across datasets yourself. Historical R4 used an explicit shared order constructed across multiple alternative views with scenario separation. Recomputing the default planner from one view gives different groups.
 
-The full historical mixture, pair mappings and optimizer index file are outside this repository. The public natural-gap release alone lacks the explicit decisions needed here.
+The [R4-public walkthrough](r4-public.md) provides pinned study digests, pair maps and the original optimizer order. Use that order for both public allocations. Their natural examples differ from the historical mixture.
 
 ## Objective options
 
