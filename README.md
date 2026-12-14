@@ -51,6 +51,7 @@ Use `OPENINLINE_DATA` to put the cache and generated datasets on another volume.
 
 - [Training guide](TRAINING.md) covers existing model directories, preflight, explicit training and PEFT verification.
 - [Benchmarks](benchmarks/README.md) covers prompt validation, serial replay, scoring and human review.
+- [Instrumented inference](docs/inference.md) records first-token probabilities and replays editor decisions locally.
 - [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
 - [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.
 

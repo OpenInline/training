@@ -71,7 +71,7 @@ Only adding `--execute --output outputs/my-new-run` starts a fit. Use a fresh di
 | `visible` | Text left after replaying the original stream through the editor, including any insertion whitespace |
 | `eos_margin` | First-step log probability of EOS minus that of the strongest alternative under greedy decoding |
 
-The [public replay tool](../benchmarks/README.md) alone does not provide token-level evidence. Use an instrumented capture path and join observations by prompt digest. Preserve the raw stream, adapter checksums and editor revision separately. The scorer checks identities and consistency of the supplied records. It cannot authenticate the runtime or recover raw tokens from rendered text. Never infer an EOS label from an empty editor result.
+The [HTTP replay tool](../benchmarks/README.md) alone does not provide token-level evidence. Use [instrumented inference](inference.md) to capture a local base or adapter and export scorer inputs keyed by prompt digest. Preserve the raw stream, adapter checksums and editor revision separately. The scorer checks identities and consistency of the supplied records. It cannot authenticate the runtime or recover raw tokens from rendered text. Never infer an EOS label from an empty editor result.
 
 ```sh
 # Set the two digest variables to the independently recorded panel hashes.

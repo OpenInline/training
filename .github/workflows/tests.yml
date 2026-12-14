@@ -25,3 +25,4 @@ jobs:
       - run: python -m pip install -r requirements-train.txt
       - run: make test PYTHON=python
       - run: node --check benchmarks/replay.cjs
+      - run: node --check benchmarks/instrument.cjs
