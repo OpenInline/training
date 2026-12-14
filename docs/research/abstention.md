@@ -30,3 +30,7 @@ Compute the first-token margin as `log p(EOS) − max log p(other token)`. Posit
 For R3 B, pooled / matched AUC was 0.995 / 0.995 for intact text and 0.504 / 0.531 for unresolved facts. Of its 17 correct unresolved stops, 13 occurred where it also stopped on both supported variants. A global threshold has little evidence to work with on this panel. Evaluate any threshold on separate briefs and report how many useful answers it hides. A margin cannot tell us which insertion a stopped model would have written.
 
 [Results](markdown.md) · [Evaluation protocol](evaluation.md)
+
+## What changed in R4?
+
+[Two initializations](r4/README.md) showed that moving more supervision to unresolved facts helped the model rank some matched requests and increased false silence. Adding explicit paired ranking to Binary changed matched AUC by +.0271 at one start and −.0094 at the other. Keep evidence discrimination, absolute decisions and visible answer quality separate.

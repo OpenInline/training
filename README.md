@@ -13,7 +13,7 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 
 **[Go FIM 7B v0.1.0-rc1](docs/go-7b.md)** uses the same G06 selection. The adapter improved exact matches from 303 to 345 on the regression suite and from 115 to 130 on the additional sample. [Browse the 7B collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-7b-6b1dde33d5c4f52b0228a924).
 
-**[Markdown research](docs/research/markdown.md)** covers short insertions, useful reuse and when to stay silent. R3 B matched 62 of 144 supported facts, up from 39 for MD9, but offered text in 127 of 144 cases with missing or conflicting evidence. The table above lists the reproducible recipes. The [early benchmarks](docs/results.md) and later research use different data.
+**[Markdown research](docs/research/r4/README.md)** compares five recipes at two initializations. Moving 216 stops from intact text to unresolved facts improved complete triples but cost 31 supported suggestions out of 480 at both starts. We retained R4 Paired step 78 for factual comparisons and MD9 for retrieval. The table above lists the reproducible recipes. The [early benchmarks](docs/results.md) and later research use different data.
 
 **[Corpus v2](docs/research/corpus-v2.md)** contains 321,112 natural training insertions across seven languages and 31,948 optional tasks. Only selected Markdown mixtures have completed training. The inventory lists the remaining experiments and separates the local collection from the public recipes above.
 

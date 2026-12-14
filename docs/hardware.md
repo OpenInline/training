@@ -48,3 +48,9 @@ The Mixed process footprint peaked at **73.49 GiB**. Process footprint and Metal
 - **Keep the numerical comparison explicit.** A discarded Go 7B trial changed attention to SDPA and increased the microbatch size together. Its starting validation loss was 0.57455 versus 0.47046 for the selected setup. The trial cannot identify which change mattered.
 
 CPU checks verified the prepared inputs and scalar handling. We ran the optimized R3 studies on MPS without a matched unoptimized GPU control. The elapsed times above cannot establish a speedup from staging or grouped reads. Before comparing a new backend, check step-zero loss, masks, input order and the resulting editor behavior.
+
+## Markdown R4 · 8,232 examples
+
+The [ten completed fits](research/r4/optimizer.csv) each had 58,081 supervised labels, 104 updates and 40,370,176 trainable parameters. Timers ranged from 28m 02s to 28m 33s. Peak driver allocation was 63.3–65.2 GiB. An uninterrupted fit including the serial benchmark took about 46–48 minutes end to end. Driver allocation differs from whole-machine memory use.
+
+The [three paused ten interventions](research/r4/screen.csv) each took roughly 15–16 minutes to fit to halfway and 1.2 minutes to screen. Completing and evaluating all three might have required about 90 additional minutes assuming comparable costs. This is an estimate. No final outcome was measured for those arms.

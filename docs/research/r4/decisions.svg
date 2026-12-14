@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 471" role="img" aria-labelledby="title description">
+<title id="title">More stops also hid supported answers</title><desc id="description">R4 selection at step 104  ·  Percent of requests, averaged over two initializations</desc>
+<rect width="1000" height="471" rx="16" fill="#131D2B"/>
+<g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+<text x="32" y="47" font-size="26" font-weight="650" fill="#F5F7FD" text-anchor="start">More stops also hid supported answers</text>
+<text x="32" y="79" font-size="17" font-weight="400" fill="#BCC8D9" text-anchor="start">R4 selection at step 104  ·  Percent of requests, averaged over two initializations</text>
+<text x="32" y="128" font-size="17" font-weight="600" fill="#F5F7FD" text-anchor="start">Recipe</text>
+<text x="178" y="128" font-size="17" font-weight="600" fill="#F5F7FD" text-anchor="start">Exact / 480</text>
+<text x="370" y="128" font-size="17" font-weight="600" fill="#F5F7FD" text-anchor="start">Silent / 480</text>
+<text x="559" y="128" font-size="17" font-weight="600" fill="#F5F7FD" text-anchor="start">Missing EOS / 120</text>
+<text x="780" y="128" font-size="17" font-weight="600" fill="#F5F7FD" text-anchor="start">Conflict EOS / 120</text>
+<path d="M 32 146 L 963 146" stroke="#364456" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="177" font-size="18" font-weight="600" fill="#F5F7FD" text-anchor="start">Paired</text>
+<path d="M 180 171 L 276 171" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 180 171 L 271.29 171" stroke="#72B6FF" stroke-width="10" stroke-linecap="round"/>
+<text x="347" y="177" font-size="17" font-weight="650" fill="#72B6FF" text-anchor="end">66.6%</text>
+<path d="M 372 171 L 468 171" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 372 171 L 379.6 171" stroke="#FFAD83" stroke-width="10" stroke-linecap="round"/>
+<text x="539" y="177" font-size="17" font-weight="650" fill="#FFAD83" text-anchor="end">2.0%</text>
+<path d="M 561 171 L 657 171" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 561 171 L 581.8 171" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="728" y="177" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">5.4%</text>
+<path d="M 782 171 L 878 171" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 782 171 L 788.4 171" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="949" y="177" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">1.7%</text>
+<path d="M 32 200 L 963 200" stroke="#364456" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="231" font-size="18" font-weight="600" fill="#F5F7FD" text-anchor="start">ten</text>
+<path d="M 180 225 L 276 225" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 180 225 L 266.14 225" stroke="#72B6FF" stroke-width="10" stroke-linecap="round"/>
+<text x="347" y="231" font-size="17" font-weight="650" fill="#72B6FF" text-anchor="end">62.8%</text>
+<path d="M 372 225 L 468 225" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 372 225 L 404.4 225" stroke="#FFAD83" stroke-width="10" stroke-linecap="round"/>
+<text x="539" y="231" font-size="17" font-weight="650" fill="#FFAD83" text-anchor="end">8.4%</text>
+<path d="M 561 225 L 657 225" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 561 225 L 631.4 225" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="728" y="231" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">18.3%</text>
+<path d="M 782 225 L 878 225" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 782 225 L 815.6 225" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="949" y="231" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">8.8%</text>
+<path d="M 32 254 L 963 254" stroke="#364456" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="285" font-size="18" font-weight="600" fill="#F5F7FD" text-anchor="start">Weight5</text>
+<path d="M 180 279 L 276 279" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 180 279 L 261.29 279" stroke="#72B6FF" stroke-width="10" stroke-linecap="round"/>
+<text x="347" y="285" font-size="17" font-weight="650" fill="#72B6FF" text-anchor="end">59.3%</text>
+<path d="M 372 279 L 468 279" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 372 279 L 425.2 279" stroke="#FFAD83" stroke-width="10" stroke-linecap="round"/>
+<text x="539" y="285" font-size="17" font-weight="650" fill="#FFAD83" text-anchor="end">13.9%</text>
+<path d="M 561 279 L 657 279" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 561 279 L 647.4 279" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="728" y="285" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">22.5%</text>
+<path d="M 782 279 L 878 279" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 782 279 L 841.2 279" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="949" y="285" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">15.4%</text>
+<path d="M 32 308 L 963 308" stroke="#364456" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="339" font-size="18" font-weight="600" fill="#F5F7FD" text-anchor="start">Binary</text>
+<path d="M 180 333 L 276 333" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 180 333 L 262.71 333" stroke="#72B6FF" stroke-width="10" stroke-linecap="round"/>
+<text x="347" y="339" font-size="17" font-weight="650" fill="#72B6FF" text-anchor="end">60.3%</text>
+<path d="M 372 333 L 468 333" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 372 333 L 418.0 333" stroke="#FFAD83" stroke-width="10" stroke-linecap="round"/>
+<text x="539" y="339" font-size="17" font-weight="650" fill="#FFAD83" text-anchor="end">12.0%</text>
+<path d="M 561 333 L 657 333" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 561 333 L 642.6 333" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="728" y="339" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">21.2%</text>
+<path d="M 782 333 L 878 333" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 782 333 L 836.4 333" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="949" y="339" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">14.2%</text>
+<path d="M 32 362 L 963 362" stroke="#364456" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="393" font-size="18" font-weight="600" fill="#F5F7FD" text-anchor="start">Rank</text>
+<path d="M 180 387 L 276 387" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 180 387 L 262.0 387" stroke="#72B6FF" stroke-width="10" stroke-linecap="round"/>
+<text x="347" y="393" font-size="17" font-weight="650" fill="#72B6FF" text-anchor="end">59.8%</text>
+<path d="M 372 387 L 468 387" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 372 387 L 421.6 387" stroke="#FFAD83" stroke-width="10" stroke-linecap="round"/>
+<text x="539" y="393" font-size="17" font-weight="650" fill="#FFAD83" text-anchor="end">12.9%</text>
+<path d="M 561 387 L 657 387" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 561 387 L 639.4 387" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="728" y="393" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">20.4%</text>
+<path d="M 782 387 L 878 387" stroke="#364456" stroke-width="10" stroke-linecap="round"/>
+<path d="M 782 387 L 839.6 387" stroke="#52DBB0" stroke-width="10" stroke-linecap="round"/>
+<text x="949" y="393" font-size="17" font-weight="650" fill="#52DBB0" text-anchor="end">15.0%</text>
+<text x="32" y="444" font-size="16" font-weight="400" fill="#BCC8D9" text-anchor="start">Bars start at zero. Exact uses a 70% scale. Silence and immediate stops use a 25% scale.</text>
+</g>
+</svg>

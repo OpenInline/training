@@ -1,8 +1,8 @@
 # What improved Markdown completion?
 
-[Research index](README.md) · [How we score](evaluation.md) · [Next experiment](dataset-design.md#r4-paired)
+[Research index](README.md) · [How we score](evaluation.md) · [R4 results](r4/README.md)
 
-**R3 B is our reference for supported facts. MD9 remains the reference for useful reuse.** Neither reliably recognizes an unresolved fact. Keep Mixed as a comparison for the cost of stopping too often. These conclusions describe a single seed on development data.
+**R3 B was the supported-fact reference before R4. MD9 remains the reference for useful reuse.** Neither reliably recognizes an unresolved fact. Keep Mixed as a comparison for the cost of stopping too often. These conclusions describe a single seed on development data.
 
 ![Supported outcomes and unresolved guesses by model. B gains 23 exact answers over MD9 but makes eight more unsupported offers. Counts follow in the table.](outcomes.svg)
 
@@ -60,4 +60,4 @@ All three used 4,872 natural insertions, 672 structured insertions and 456 immed
 | Conventions exact /144 | 18 | 20 | 20 | 38 | 24 | 50 |
 | Complete reuse pairs /120 | 20 | 69 | 65 | 59 | 59 | 63 |
 
-B’s regular gain over MD9 was 1.48 points (95% interval −0.82 to +3.65). MD9 still won on exact retrieval followed by a correct stop on the intact partner. On 592 natural gaps Mixed and B each offered 589 insertions, with 11 exact matches. Many wordings can be useful. A small review of selected disagreements cannot establish a writing preference. The next comparison should retain separate prose review, reuse and abstention measures.
+B’s regular gain over MD9 was 1.48 points (95% interval −0.82 to +3.65). MD9 still won on exact retrieval followed by a correct stop on the intact partner. On 592 natural gaps Mixed and B each offered 589 insertions, with 11 exact matches. Many wordings can be useful. A small review of selected disagreements cannot establish a writing preference. Subsequent comparisons should retain separate prose review, reuse and abstention measures.

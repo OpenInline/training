@@ -12,7 +12,7 @@ Keep related variants together across splits. In a controlled comparison record 
 
 ## R4 Paired
 
-**Prepared design, no training result.** R3 B recovered supported answers but missed most opportunities to abstain on unresolved facts. The next question is whether more factual practice with a small number of unresolved prompts can preserve those gains and distinguish missing evidence.
+**[Completed Paired and ten comparisons](r4/README.md).** R3 B recovered supported answers but missed most opportunities to abstain on unresolved facts. The next question is whether more factual practice with a small number of unresolved prompts can preserve those gains and distinguish missing evidence.
 
 | Rows per alternative | R4 ten | R4 Paired |
 |---|---:|---:|
@@ -23,7 +23,7 @@ Keep related variants together across splits. In a controlled comparison record 
 | Conflict stops | 162 | 54 |
 | Total | 8,232 | 8,232 |
 
-The proposed first fit uses Paired. The separate ten comparison keeps the same targets, 58,081 supervised positions and 104 update groups. Paired replaces 216 unresolved prompts with intact partners across 108 combinations of task, domain and presentation. Prompt lengths and padding can change. A direct comparison with R3 also changes the task mix and training duration. The [selection rule](evaluation.md) changes with the new panel.
+The first fit used Paired. The separate ten comparison keeps the same targets, 58,081 supervised positions and 104 update groups. Paired replaces 216 unresolved prompts with intact partners across 108 combinations of task, domain and presentation. Prompt lengths and padding can change. A direct comparison with R3 also changes the task mix and training duration. The [selection rule](evaluation.md) changes with the new panel.
 
 ## Provenance and separation
 
