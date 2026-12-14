@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from common import ROOT, file_hash
+from common import ROOT, file_hash, model_spec
 from pilot import Example, read_config
 
 
@@ -132,7 +132,15 @@ class ResearchTraining(unittest.TestCase):
         cfg = read_config(ROOT / "configs/markdown-r4.toml")
         cfg["run"].update(device="cpu", updates=4, warmup=1, validate_every=2)
         cfg["adapter"].update(rank=2, alpha=4, last_layers=1)
-        report = dict(config=cfg, stage_batches=True, initialization_seed=1702)
+        spec = model_spec("7b")
+        report = dict(
+            config=cfg,
+            stage_batches=True,
+            initialization_seed=1702,
+            size="7b",
+            base=spec["repo_id"],
+            model_revision=spec["revision"],
+        )
 
         def tiny(*_):
             torch.manual_seed(report["initialization_seed"])
@@ -161,6 +169,15 @@ class ResearchTraining(unittest.TestCase):
                 validate(split, report, 2, "0" * 64)
             with self.assertRaises(ValueError):
                 validate(split, report | {"initialization_seed": 123}, 2, pin)
+            other = model_spec("1.5b")
+            changed = dict(
+                report,
+                size="1.5b",
+                base=other["repo_id"],
+                model_revision=other["revision"],
+            )
+            with self.assertRaisesRegex(ValueError, "Run configuration changed"):
+                validate(split, changed, 2, pin)
             fit(*args, split, objective=objective, resume=(2, pin))
             self.assertEqual(
                 expected, (random.random(), np.random.rand(), torch.rand(1).item())

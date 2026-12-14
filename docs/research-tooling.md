@@ -2,7 +2,7 @@
 
 [Prepare labeled data](markdown-methods.md) · [Instrumented capture](inference.md) · [Evaluation design](research/evaluation.md)
 
-Use Python 3.12 and the [training environment](../TRAINING.md#1-install-and-check-the-trainer). These opt-in tools operate on local, reviewed Markdown studies with a verified 7B base. Historical Go and Markdown commands still use ordinary token cross-entropy. No command here schedules another job or promotes an adapter.
+Use Python 3.12 and the [training environment](../TRAINING.md#1-install-and-check-the-trainer). These opt-in tools operate on local, reviewed Markdown studies with a verified Qwen2.5-Coder Base. The research runner defaults to `7b` for existing studies. Choose `--size 1.5b` for the smaller model. Historical Go and Markdown commands still use ordinary token cross-entropy. No command here schedules another job or promotes an adapter.
 
 ## Preflight a study
 
@@ -11,18 +11,23 @@ Freeze the labeled train and validation files with [study.py](markdown-methods.m
 ```sh
 py=.venv/bin/python
 study=data/my-markdown
-run=outputs/paired-702
+size=7b
+run="outputs/paired-$size-702"
 # Set STUDY_PIN to the independently recorded digest.
 paired_study() {
     "$py" scripts/research.py \
-        --study "$study" --study-sha256 "$STUDY_PIN" \
+        --size "$size" --study "$study" --study-sha256 "$STUDY_PIN" \
         --config configs/markdown-r4.toml --objective plain \
         --initialization-seed 702 --output "$run" "$@"
 }
 paired_study --until 52
 ```
 
+For a 1.5B study, set `size=1.5b` before assigning `run`. Follow [base setup](../TRAINING.md#2-select-one-base) for that size. If you use `OPENINLINE_MODEL`, point it at the matching unquantized base directory. The selector does not download weights or change the training schedule.
+
 This command checks the full plan without fitting. Confirm the row counts, trainable layers, validation cadence, optimizer groups, auxiliary positions and device. Preflight uses the full 104-step learning-rate schedule even when stopping at 52. Use a fresh output directory for each arm. Changing only `--initialization-seed` to 1702 varies the starting adapter while retaining the TOML order seed of 702.
+
+For a matched size comparison, check that the input and group hashes agree. With this full-depth recipe, expect 18,464,768 trainable parameters for 1.5B and 40,370,176 for 7B. Verify `size`, `base` and `model_revision` in each report. Use the same size for [adapter validation](../TRAINING.md) and [inference](inference.md).
 
 Choose one grouping strategy and keep it fixed across recipes.
 
@@ -59,7 +64,7 @@ The trainer saves adapters at scheduled boundaries. In metrics.jsonl each update
 
 A planned pause prints a manifest SHA-256. Save it separately. Pause state includes trainable factors, Adam moments and counters in safetensors, random generator states, and digests of the run, log, best result and saved adapters. Keep the snapshots private. The fixed base remains external. Avoid editing the run folder during a pause. Another process cannot fit into the same locked folder. This mechanism does not recover an arbitrary crash or promise bitwise equality across hardware or changed kernels.
 
-After replay and a decision to continue, preflight the resume and then explicitly authorize execution. Use the exact same training arguments. Omit the old `--until 52` stop.
+After replay and a decision to continue, preflight the resume and then explicitly authorize execution. Use the exact same training arguments, including the base size. A pause belongs to the original base revision and implementation. Resume older runs with the original scripts. Omit the old `--until 52` stop.
 
 ```sh
 paired_study --resume 52 "$PAUSE_PIN"

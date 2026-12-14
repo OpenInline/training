@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import platform
 
-from common import check, file_hash, sha, unique_fields
+from common import SIZES, check, file_hash, sha, unique_fields
 from pilot import target_count
 from study import groups_hash
 from experiment import prepare
@@ -51,6 +51,9 @@ def read_order(path, pin, run, rows):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument(
+        "--size", choices=SIZES, default="7b", help="Qwen2.5-Coder Base size (default: 7b)"
+    )
     parser.add_argument("--study", type=Path, required=True)
     parser.add_argument("--study-sha256", required=True)
     parser.add_argument("--config", type=Path, required=True)
@@ -80,7 +83,7 @@ def main(argv=None):
     )
     cfg, t, v, groups, report = prepare(
         "markdown",
-        "7b",
+        a.size,
         a.config,
         study=a.study,
         study_sha256=a.study_sha256,

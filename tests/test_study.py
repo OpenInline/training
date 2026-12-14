@@ -14,7 +14,7 @@ from typing import ClassVar
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from common import ROOT
+from common import ROOT, model_spec
 from pilot import Example, batches, plan, read_config
 from prepare import MIDDLE, PREFIX, SUFFIX, guard_tokens
 from study import freeze, groups_hash, load_study, matched_plan, read_split
@@ -195,28 +195,93 @@ class StudyTests(unittest.TestCase):
     "Optional training dependencies",
 )
 class ResearchTests(unittest.TestCase):
+    def test_research_size_preflight(self):
+        import experiment
+        import research
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            cfg = read_config(FULL)
+            run = cfg["run"]
+            count = run["updates"] * run["microbatch"]
+            (folder / "train.jsonl").write_bytes(lines(*(row(i) for i in range(count))))
+            (folder / "validation.jsonl").write_bytes(lines(row(count)))
+            args = [
+                "--study",
+                tmp,
+                "--study-sha256",
+                freeze(folder),
+                "--config",
+                str(FULL),
+            ]
+            for flags, size in [
+                ([], "7b"),
+                (["--size", "7b"], "7b"),
+                (["--size", "1.5b"], "1.5b"),
+            ]:
+                with (
+                    self.subTest(size=flags),
+                    patch.object(experiment, "verify_model") as verify,
+                    patch.object(experiment, "Tokenizer") as tokenizer,
+                    patch.object(experiment, "model_plan", return_value={}) as plan,
+                    patch.object(research, "fit") as fit,
+                    contextlib.redirect_stdout(io.StringIO()) as output,
+                ):
+                    tokenizer.from_file.return_value = Tokens()
+                    research.main(args + flags)
+                    verify.assert_called_once_with(size)
+                    plan.assert_called_once_with(cfg["adapter"], size)
+                    fit.assert_not_called()
+                    report, _ = json.JSONDecoder().raw_decode(output.getvalue())
+                    spec = model_spec(size)
+                    self.assertEqual(report["run"]["size"], size)
+                    self.assertEqual(report["run"]["base"], spec["repo_id"])
+                    self.assertEqual(report["run"]["model_revision"], spec["revision"])
+            with (
+                patch.object(research, "prepare") as prepare,
+                contextlib.redirect_stderr(io.StringIO()),
+                self.assertRaises(SystemExit),
+            ):
+                research.main(args + ["--size", "3b"])
+            prepare.assert_not_called()
+
     def test_meta_full_depth(self):
         import torch
+        from check_adapter import check_config
+        from instrument.runtime import factor_shapes
         from peft import get_peft_model_state_dict
         from train import Qwen2Config, Qwen2ForCausalLM, attach
 
-        config = Qwen2Config(
-            hidden_size=3584,
-            intermediate_size=18944,
-            num_attention_heads=28,
-            num_key_value_heads=4,
-            num_hidden_layers=28,
-            tie_word_embeddings=False,
-        )
-        with torch.device("meta"):
-            base = Qwen2ForCausalLM(config).to(dtype=torch.bfloat16)
-            model = attach(base, read_config(FULL)["adapter"], "7b")
-            state = get_peft_model_state_dict(model, save_embedding_layers=False)
-            self.assertEqual(len(state), 392)
-            self.assertEqual(sum(t.numel() for t in state.values()), 40_370_176)
-            self.assertEqual(sum(".mlp." in k for k in state), 168)
-            self.assertEqual(sum(".self_attn." in k for k in state), 224)
-            self.assertTrue(all(v.dtype == torch.float32 for v in state.values()))
+        adapter = read_config(FULL)["adapter"]
+        for size, hidden, wide, heads, kv, count in [
+            ("1.5b", 1536, 8960, 12, 2, 18_464_768),
+            ("7b", 3584, 18944, 28, 4, 40_370_176),
+        ]:
+            with self.subTest(size=size), torch.device("meta"):
+                config = Qwen2Config(
+                    hidden_size=hidden,
+                    intermediate_size=wide,
+                    num_attention_heads=heads,
+                    num_key_value_heads=kv,
+                    num_hidden_layers=28,
+                    tie_word_embeddings=size == "1.5b",
+                )
+                base = Qwen2ForCausalLM(config).to(dtype=torch.bfloat16)
+                tied = base.lm_head.weight is base.model.embed_tokens.weight
+                self.assertEqual(tied, size == "1.5b")
+                model = attach(base, adapter, size)
+                cfg = model.peft_config["default"].to_dict()
+                check_config(cfg, model_spec(size), adapter)
+                state = get_peft_model_state_dict(model, save_embedding_layers=False)
+                self.assertEqual(
+                    {k: tuple(v.shape) for k, v in state.items()},
+                    factor_shapes(size, adapter),
+                )
+                self.assertEqual(len(state), 392)
+                self.assertEqual(sum(t.numel() for t in state.values()), count)
+                self.assertEqual(sum(".mlp." in k for k in state), 168)
+                self.assertEqual(sum(".self_attn." in k for k in state), 224)
+                self.assertTrue(all(v.dtype == torch.float32 for v in state.values()))
 
     def test_staging_padding_and_reduction(self):
         import torch
