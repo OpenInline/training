@@ -1,0 +1,24 @@
+# Comparing checkpoints without rewarding silence
+
+## Freeze the decision before replay
+
+1. Record the base revision, tokenizer, input hashes, training seed, optimizer groups, checkpoint steps and scoring rules. Keep a fixed endpoint so a better selector cannot masquerade as a better fit.
+2. Use natural validation loss to monitor language modeling. Use a separate **selection** panel to rank behavior. Include step zero. Freeze eligible steps and winners before confirmation. Keep confirmation and all previously consulted panels in development. Leave the held test sealed.
+3. For R3 we used isolated serial MLX 8-bit inference, a common unadapted base, greedy decoding capped at 24 tokens and replay of original chunks through OpenInline 0.7.0. Pin prompt bytes, context policy, editor version, adapter identity and decoding per comparison. Capture the [first token and visible insertion](abstention.md) separately.
+4. Keep every answer and stop from one brief together. Report denominators, both evidence directions, wrong offers and false silence. Verify one complete capture per request and checkpoint before scoring.
+
+## Selection rules differ by study
+
+**R3 A and B.** At steps 0, 23, 46, 69 and 92 require at least 123 visible offers on 144 supported selection prompts. Among eligible steps prioritize complete triples, all six states correct, both supported answers correct and exact answers minus false silence. Retain the original tie-breaks. If no step qualifies, disclose the failure and fall back to the base. Applying this rule to the earlier Mixed run is retrospective. Report the unrestricted choice and the fixed endpoint too.
+
+**R4 proposal.** Each placement has four scored supported variants, a simpler diagnostic, two intact cases and two unresolved cases. At steps 0, 26, 52, 78 and 104 require 408 visible offers on 480 scored supported prompts. Rank by exact insertions plus complete missing and conflict triples. Break ties by all four answers correct, complete intact pairs, intact stops, fewer false silences and then earlier step. Report failure if no checkpoint qualifies. Keep the unrestricted winner and step 104 visible regardless. The 120 simple diagnostics are outside the coverage denominator.
+
+## Estimate uncertainty at the right level
+
+In R3, selection and confirmation each used 36 different briefs × two sides × six states. For each of 3,000 paired bootstrap draws, sample 36 briefs with replacement. Retain both sides and every variant for both models, compute the difference in rates, then use the 2.5th and 97.5th percentiles across draws. Treating 432 requests as independent would ignore their shared wording. These exploratory intervals describe brief sampling. They cannot account for seed variation, repeated panel use or exposure in pretraining.
+
+Show a second comparison on prompts where both models offered text. It helps distinguish more offers from more accurate answers, but changes the mix of prompts. For an equal-count diagnostic, rank observed offers by increasing EOS margin, splitting boundary ties fractionally. Never impute a completion for a stop.
+
+For natural prose, sample across documentation, notes and reports. Blind reviewers to model identity and distinguish useful as written, useful with edits and incorrect. Track copying, unsupported claims, overwritten text and damaged suffixes separately. Exact reference matches and overlap flags are insufficient to establish preference.
+
+[Public replay guide](../../benchmarks/README.md) · [R3 results](markdown.md)

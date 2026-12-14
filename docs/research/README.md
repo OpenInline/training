@@ -1,0 +1,20 @@
+# Markdown completion research
+
+A good inline model can fill a small gap, leave intact text alone and recognize when a document lacks the answer. Our best results on those tasks come from different runs.
+
+| Question | Where to start |
+|---|---|
+| Which comparisons changed our decisions? | [From MD9 to R3](markdown.md) |
+| How do we tell a correct stop from a hidden suggestion? | [Abstention](abstention.md) |
+| How do we vary the evidence while keeping the answer fixed? | [Dataset design and R4 plan](dataset-design.md) |
+| How do we choose checkpoints and compare models? | [Evaluation protocol](evaluation.md) |
+
+**Scope.** The [public Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../results.md#markdown) provide a runnable starting point. This notebook documents subsequent 7B experiments through R3 and the proposed R4 comparison. It reports aggregate development results. The later corpora, checkpoint files, prompts and captures are outside this repository. No Markdown model is recommended as a default. The held test remains sealed.
+
+## Related work
+
+- [Qwen2.5-Coder technical report, Figure 3](https://arxiv.org/pdf/2409.12186) describes the fill-in-the-middle format. Suffix evidence matters in an editor because the model sees both sides of the cursor.
+- [LoRA](https://arxiv.org/abs/2106.09685) motivates learning low-rank updates on frozen weights. Our base stayed in BF16 during fitting. The separate 8-bit evaluation route differs from [QLoRA](https://arxiv.org/abs/2305.14314), which quantizes the frozen base during fitting.
+- [LoRA Without Regret](https://thinkingmachines.ai/blog/lora/) motivates testing attention and feed-forward projections together. Our smaller arm changes depth and parameter count too. Its result cannot establish the independent contribution of feed-forward layers.
+- [Gradient accumulation](https://huggingface.co/blog/gradient_accumulation) explains why a token-level objective needs the total supervised count across an update. The distinction matters when one batch has long insertions and another contains mostly stops.
+- [When to Show a Suggestion?](https://arxiv.org/abs/2306.04930) studies when to offer code completions. Our replay measures visible suggestions and reference matches. Whether a writer wants the suggestion requires separate user evidence.

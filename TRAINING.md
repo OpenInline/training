@@ -1,6 +1,12 @@
 # Training and checking a LoRA
 
-Start with a verified Go or Markdown dataset from the [quick start](README.md). The recipes use a frozen BF16 Qwen2.5-Coder Base checkpoint and FP32 low-rank factors. The reference runs used Apple silicon with PyTorch MPS. The [Go 1.5B release](docs/go-1.5b.md) uses the G06 dataset. Both Go sizes now use that selection. The [earlier 7B Go results](docs/results.md) used G04.
+Start with a verified Go or Markdown dataset from the [quick start](README.md). The recipes use a frozen BF16 Qwen2.5-Coder Base checkpoint and FP32 low-rank factors. The reference runs used Apple silicon with PyTorch MPS. The [Go 1.5B release](docs/go-1.5b.md) uses the G06 dataset. The [7B release candidate](docs/go-7b.md) uses the same selection with a different validation schedule. The [earlier 7B Go results](docs/results.md) used G04.
+
+### Which training plan?
+
+The numbered steps below describe the checked-in Go and Markdown recipes. The [later Markdown studies](docs/research/markdown.md) also tested all 28 layers with attention and MLP projections, explicit immediate stops and [behavioral checkpoint selection](docs/research/evaluation.md). Those data and checkpoint choices are separate from the public recipes.
+
+In both settings the objective sums completion and EOS losses and divides by the number of supervised positions across the entire optimizer update. With varying answer lengths, averaging microbatch means would change the weight of a short answer. Later runs staged inputs and grouped transfers of detached loss values to reduce host synchronization. They preserved the microbatch order, gradient accumulation and precision. Changing the attention implementation or batch size requires a fresh numerical comparison.
 
 ## 1. Install and check the trainer
 

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 352" role="img" aria-labelledby="title description">
+  <title id="title">When does the model offer a completion?</title>
+  <desc id="description">Supported prompts on the left, unresolved prompts on the right. Each has 144 cases. B leads on supported answers but guesses in 127 unresolved cases.</desc>
+  <rect width="910" height="352" fill="#fafbfd"/>
+  <g font-family="system-ui, sans-serif" fill="#142943" font-size="15">
+    <g font-size="19" font-weight="700">
+      <text x="126" y="35">Supported facts · 144 gaps</text>
+      <text x="624" y="35">Unresolved facts · 144 gaps</text>
+    </g>
+    <rect x="126" y="55" width="14" height="14" fill="#00665b"/>
+    <text x="148" y="67">Exact</text>
+    <rect x="231" y="55" width="14" height="14" fill="#983d23"/>
+    <text x="253" y="67">Wrong offer</text>
+    <rect x="380" y="55" width="14" height="14" fill="#d6e0ed"/>
+    <text x="402" y="67">Silent</text>
+    <rect x="624" y="55" width="14" height="14" fill="#633795"/>
+    <text x="646" y="67">Visible guesses · fewer is better</text>
+    <g transform="translate(0 90)">
+      <text x="107" y="20" text-anchor="end" font-weight="600">Base</text>
+      <rect x="126" width="51" height="29" fill="#00665b"/>
+      <text x="151.5" y="20" text-anchor="middle" fill="white">17</text>
+      <rect x="177" width="369" height="29" fill="#983d23"/>
+      <text x="361.5" y="20" text-anchor="middle" fill="white">123</text>
+      <rect x="546" width="12" height="29" fill="#d6e0ed"/>
+      <text x="570" y="20" text-anchor="middle" fill="#142943">4</text>
+      <rect x="624" width="216" height="29" fill="#e8e3f2"/>
+      <rect x="624" width="211.5" height="29" fill="#633795"/>
+      <text x="884" y="20" text-anchor="end">141</text>
+    </g>
+    <g transform="translate(0 132)">
+      <text x="107" y="20" text-anchor="end" font-weight="600">MD9</text>
+      <rect x="126" width="117" height="29" fill="#00665b"/>
+      <text x="184.5" y="20" text-anchor="middle" fill="white">39</text>
+      <rect x="243" width="255" height="29" fill="#983d23"/>
+      <text x="370.5" y="20" text-anchor="middle" fill="white">85</text>
+      <rect x="498" width="60" height="29" fill="#d6e0ed"/>
+      <text x="528.0" y="20" text-anchor="middle" fill="#142943">20</text>
+      <rect x="624" width="216" height="29" fill="#e8e3f2"/>
+      <rect x="624" width="178.5" height="29" fill="#633795"/>
+      <text x="884" y="20" text-anchor="end">119</text>
+    </g>
+    <g transform="translate(0 174)">
+      <text x="107" y="20" text-anchor="end" font-weight="600">Compose</text>
+      <rect x="126" width="78" height="29" fill="#00665b"/>
+      <text x="165.0" y="20" text-anchor="middle" fill="white">26</text>
+      <rect x="204" width="339" height="29" fill="#983d23"/>
+      <text x="373.5" y="20" text-anchor="middle" fill="white">113</text>
+      <rect x="543" width="15" height="29" fill="#d6e0ed"/>
+      <text x="570" y="20" text-anchor="middle" fill="#142943">5</text>
+      <rect x="624" width="216" height="29" fill="#e8e3f2"/>
+      <rect x="624" width="208.5" height="29" fill="#633795"/>
+      <text x="884" y="20" text-anchor="end">139</text>
+    </g>
+    <g transform="translate(0 216)">
+      <text x="107" y="20" text-anchor="end" font-weight="600">Mixed</text>
+      <rect x="126" width="117" height="29" fill="#00665b"/>
+      <text x="184.5" y="20" text-anchor="middle" fill="white">39</text>
+      <rect x="243" width="105" height="29" fill="#983d23"/>
+      <text x="295.5" y="20" text-anchor="middle" fill="white">35</text>
+      <rect x="348" width="210" height="29" fill="#d6e0ed"/>
+      <text x="453.0" y="20" text-anchor="middle" fill="#142943">70</text>
+      <rect x="624" width="216" height="29" fill="#e8e3f2"/>
+      <rect x="624" width="108.0" height="29" fill="#633795"/>
+      <text x="884" y="20" text-anchor="end">72</text>
+    </g>
+    <g transform="translate(0 258)">
+      <text x="107" y="20" text-anchor="end" font-weight="600">A</text>
+      <rect x="126" width="66" height="29" fill="#00665b"/>
+      <text x="159.0" y="20" text-anchor="middle" fill="white">22</text>
+      <rect x="192" width="192" height="29" fill="#983d23"/>
+      <text x="288.0" y="20" text-anchor="middle" fill="white">64</text>
+      <rect x="384" width="174" height="29" fill="#d6e0ed"/>
+      <text x="471.0" y="20" text-anchor="middle" fill="#142943">58</text>
+      <rect x="624" width="216" height="29" fill="#e8e3f2"/>
+      <rect x="624" width="118.5" height="29" fill="#633795"/>
+      <text x="884" y="20" text-anchor="end">79</text>
+    </g>
+    <g transform="translate(0 300)">
+      <text x="107" y="20" text-anchor="end" font-weight="600">B</text>
+      <rect x="126" width="186" height="29" fill="#00665b"/>
+      <text x="219.0" y="20" text-anchor="middle" fill="white">62</text>
+      <rect x="312" width="195" height="29" fill="#983d23"/>
+      <text x="409.5" y="20" text-anchor="middle" fill="white">65</text>
+      <rect x="507" width="51" height="29" fill="#d6e0ed"/>
+      <text x="532.5" y="20" text-anchor="middle" fill="#142943">17</text>
+      <rect x="624" width="216" height="29" fill="#e8e3f2"/>
+      <rect x="624" width="190.5" height="29" fill="#633795"/>
+      <text x="884" y="20" text-anchor="end">127</text>
+    </g>
+  </g>
+</svg>

@@ -9,7 +9,9 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 
 **[Go FIM 1.5B v0.1.0](docs/go-1.5b.md)** uses the G06 training selection in this repository. The adapter improved exact matches from 221 to 280 on the 582-gap regression suite and from 100 to 118 on 200 additional gaps. [Download the adapter or fused checkpoints on Hugging Face](https://huggingface.co/collections/OpenInline/openinline-go-fim-15b-6b1d998a0118c08cae07283f).
 
-On 120 Markdown editor cases, 7B improved from 61 to 72 exact matches. A longer-context test erased the Markdown advantage on a separate diagnostic. See [results and limitations](docs/results.md) before drawing conclusions about interactive use.
+**[Go FIM 7B v0.1.0-rc1](docs/go-7b.md)** uses the same G06 selection. The adapter improved exact matches from 303 to 345 on the regression suite and from 115 to 130 on the additional sample. [Browse the 7B collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-7b-6b1dde33d5c4f52b0228a924).
+
+**[Markdown research](docs/research/README.md)** covers short insertions, useful reuse and when to stay silent. R3 B matched 62 of 144 supported facts, up from 39 for MD9, but offered text in 127 of 144 cases with missing or conflicting evidence. The table above lists the reproducible recipes. The [early benchmarks](docs/results.md) and later research use different data.
 
 ## Quick start
 
@@ -48,4 +50,4 @@ Use `OPENINLINE_DATA` to put the cache and generated datasets on another volume.
 - [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
 - [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.
 
-The [MIT license](LICENSE) applies to repository software. The Go release on Hugging Face uses Apache 2.0 for OpenInline contributions. Third-party sources retain their own terms.
+The [MIT license](LICENSE) applies to repository software. The Go models on Hugging Face use Apache 2.0 for OpenInline contributions. Third-party sources retain their own terms.

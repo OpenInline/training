@@ -25,6 +25,10 @@ Each of developer documentation, notes and reports contributes 3,400 examples. W
 
 The generated `markdown-10k/licenses.txt` retains module and article notices. The output contains third-party text. Keep it outside the repository.
 
+## Later Markdown experiments
+
+The [dataset design notes](docs/research/dataset-design.md) explain the separate natural writing, factual completion and stop examples used after the public recipe. They cover source families, paired variants, contamination checks and the planned R4 comparison. Keep the archived manifests above intact when experimenting. New source material needs its own provenance and redistribution review.
+
 ## Distribution review
 
 These checks support provenance review. They cannot determine authorship of every passage, detect every nested license, or resolve rights in model outputs. Review source exceptions, notice obligations and substantial verbatim reproduction before distributing weights or generated data. The short-term repetition tests measure copying from the current input. They do not test whether an adapter recalls training passages. Retain source and base-model terms separately from the repository software license.
