@@ -89,6 +89,8 @@ Supply UTF-8 JSONL with one cursor per line and exactly three fields. Keep expec
 
 ## Optional MLX 8-bit backend
 
-**Experimental.** GPU execution and numerical parity require live validation. In an isolated Apple silicon environment with compatible `mlx` and `mlx-lm` packages plus the training dependencies, add `--mlx-base /path/to/local-q8` to preflight and capture. With `--execute` this path can use the GPU. The CPU default never imports MLX. No backend silently substitutes for another.
+**Validated on one 7B configuration.** On a Mac Studio M5 Ultra with MLX 0.32.5 and MLX LM 0.32.3.dev8+g0d4d3d04f, we repeated the [R3 Mixed](research/markdown.md) selection panel with the base and four static checkpoints. All 2,160 responses matched the archived token IDs, chunks, termination, first-step EOS probability and margin. Replaying both streams through OpenInline 0.7.0 gave identical visible insertions. The original comparison used the same MLX runtime with a different adapter loader. This checks reproducibility on that setup. Other conversions and runtime versions need their own checks.
+
+In an isolated Apple silicon environment with compatible `mlx` and `mlx-lm` packages plus the training dependencies, add `--mlx-base /path/to/local-q8` to preflight and capture. With `--execute` this path can use the GPU. The CPU default never imports MLX. No backend silently substitutes for another.
 
 Use an unadapted affine 8-bit conversion with group size 64 and the original tokenizer. Check the conversion against your own conversion receipt. Preflight validates architecture and tokenizer, inventories local shards and binds them to the plan. It cannot infer the source revision from quantized weights alone. Each process applies one static adapter directly to the requested projections. Keep CPU and MLX comparisons separate. For a backend comparison, start with identical requests and examine token IDs, margins and visible text before comparing aggregate scores.
