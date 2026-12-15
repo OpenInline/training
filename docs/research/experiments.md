@@ -1,8 +1,8 @@
 # Experiment registry
 
-**14 December 2026 · 41 completed OpenInline LoRA fits** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
+**15 December 2026 · 43 completed OpenInline LoRA fits** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
 
-The two Go releases use G06. For Markdown, use R5 [1.5B step 52](../markdown-1.5b.md) or [7B step 78](../markdown-7b.md) for optional drafting. Keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. None reliably distinguishes missing facts from answerable ones.
+The current [Go releases](../go-v0.2.0.md) use G07 at 1.5B step 320 and 7B step 240. For Markdown, use R5 [1.5B step 52](../markdown-1.5b.md) or [7B step 78](../markdown-7b.md) for optional drafting. Keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. None reliably distinguishes missing facts from answerable ones.
 
 ## Reading the tables
 
@@ -10,9 +10,9 @@ Each row represents one completed fit from Qwen2.5-Coder Base. Rows count traini
 
 Steps are completed optimizer updates. The outcome names the panel or denominator because the studies used different tasks and checkpoint rules. Compare models within a panel. An exact match, a reviewed usable answer and a confirmed behavioral pass measure different things. Checkpoint sweeps, discarded trials, adapter blends, conversions and replays do not add fits.
 
-## Go · 12 fits
+## Go · 14 fits
 
-The [pilot](../pilot.md) compared A–D after fusion and 8-bit conversion. Later [development comparisons](../results.md#go-training-decisions) used separate adapters. The 257 development gaps guided selection. The 582 regression gaps track later changes.
+The [pilot](../pilot.md) compared A–D after fusion and 8-bit conversion. Later [development comparisons](../results.md#go-training-decisions) used separate adapters. Through G06, 257 development gaps guided selection and 582 regression gaps tracked changes. G07 used separate validation panels.
 
 | Fit | Base | Data or intervention | Rows | Rank / layers | Steps | Outcome and decision |
 |---|---|---|---:|---:|---:|---|
@@ -28,8 +28,10 @@ The [pilot](../pilot.md) compared A–D after fusion and 8-bit conversion. Later
 | G04 | 7B | Original 20k selection | 20,000 | 16 / 12 | 320 | 339/582 exact. Historical 7B reference. |
 | G06 | 1.5B | Replaced 100 gaps after source review | 20,000 | 16 / 12 | 320 | 280/582 exact. Released as [v0.1.0](../go-1.5b.md). |
 | G06 | 7B | Same revised selection | 20,000 | 16 / 12 | 320 | 345/582 exact. Released as [v0.1.0-rc1](../go-7b.md). |
+| G07 | 1.5B | Match G06 target lengths with 18,063 public FIM gaps and 1,937 retained rows | 20,000 | 16 / 12 | 320 | 574/1,536 exact vs 538 for G06. Released step 320. |
+| G07 | 7B | Same mixture and update groups | 20,000 | 16 / 12 | 320 | 710/1,536 exact vs 665 for G06. Released step 240. |
 
-The 20,000-example selections above predate [Corpus v2](corpus-v2.md). Neither release establishes how the newer Go data performs.
+[Go FIM v0.2.0](../go-v0.2.0.md) reports the matched G06 comparisons on the newer validation panel. The earlier 582-gap results use a different denominator.
 
 ## Markdown · 9 earlier fits
 

@@ -18,6 +18,8 @@ The timer below is the last validation entry in each fit log, rounded to the nea
 
 | Fit | Base | Rows | Supervised tokens | Updates | Trainable parameters | Fit timer |
 |---|---|---:|---:|---:|---:|---:|
+| [Go G07](go-v0.2.0.md) | 1.5B | 20,000 | 305,884 | 320 | 1,867,776 | 32m 10s |
+| [Go G07](go-v0.2.0.md) | 7B | 20,000 | 305,884 | 320 | 4,325,376 | 1h 29m 09s |
 | Go G06 | 1.5B | 20,000 | 305,884 | 320 | 1,867,776 | 37m 01s |
 | Go G06 | 7B | 20,000 | 305,884 | 320 | 4,325,376 | 1h 47m 39s |
 | [Markdown R5](markdown-1.5b.md) | 1.5B | 8,232 | 58,081 | 104 | 18,464,768 | 14m 00s |
@@ -27,6 +29,8 @@ The timer below is the last validation entry in each fit log, rounded to the nea
 | Markdown R3 Mixed | 7B | 6,000 | 50,893 | 92 | 40,370,176 | 25m 04s |
 | Markdown R3 A | 7B | 6,000 | 50,893 | 92 | 4,325,376 | 15m 24s |
 | Markdown R3 B | 7B | 6,000 | 50,893 | 92 | 40,370,176 | 25m 06s |
+
+G07 validated every 80 updates. Both timers cover all 320 updates, including the final 80 after the selected 7B checkpoint. We subtracted 3,173 seconds of deliberate suspension from the 7B timer. Including setup, the two training phases took 33m 04s at 1.5B and 1h 30m 14s at 7B, excluding suspensions and the midpoint evaluation.
 
 Supervised tokens include EOS. Prompt tokens and padding still cost compute. Sequence length, layers receiving gradients, validation frequency and checkpoint I/O all influence elapsed time. G06 validated every 64 updates on 1.5B and every 160 on 7B. A comparison by row count alone would miss these differences.
 

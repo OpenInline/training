@@ -7,7 +7,8 @@ The Go studies compare correctness and response time. The Markdown studies ask w
 | What have we trained and why? | [Registry of completed experiments](experiments.md) |
 | How long did each type of fit take? | [Training hardware and memory](../hardware.md) |
 | Which Markdown model should I use for drafting? | [1.5B step 52 and size comparison](../markdown-1.5b.md) · [7B step 78](../markdown-7b.md) |
-| Which Go model fits a typing pause? | [Official oMLX benchmarks](../go-deployment.md) |
+| Which Go model should I use? | [G07 release and validation](../go-v0.2.0.md) |
+| Which G06 model fits a typing pause? | [Official oMLX benchmarks](../go-deployment.md) |
 | Which parts of the seven-language collection have been trained? | [Corpus v2 inventory and evidence](corpus-v2.md) |
 | Which comparisons changed our decisions? | [From MD9 to R3](markdown.md) |
 | How do we tell a correct stop from a hidden suggestion? | [Abstention](abstention.md) |
