@@ -64,6 +64,7 @@ Run `make test-docs` to check local Markdown links, headings and table widths of
 - [Benchmarks](benchmarks/README.md) covers prompt validation, serial replay, scoring and human review.
 - [Instrumented inference](docs/inference.md) records first-token probabilities and replays editor decisions locally.
 - [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
+- [Reproduce Go v0.2.0](docs/go-g07.md) covers the G07 mixture, optimizer schedule and released checkpoints.
 - [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.
 
 The [MIT license](LICENSE) applies to repository software. The Go and Markdown models on Hugging Face use Apache 2.0 for OpenInline contributions. Third-party sources retain their own terms.
