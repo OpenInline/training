@@ -1,8 +1,10 @@
 # Go FIM 1.5B v0.1.0
 
-[Download the models](https://huggingface.co/collections/OpenInline/openinline-go-fim-15b-6b1d998a0118c08cae07283f) · [Training instructions](../TRAINING.md) · [Data selection](../DATASETS.md) · [Benchmark guide](../benchmarks/README.md) · [Official oMLX results](go-deployment.md)
+This page records G06. See [Go FIM v0.2.0](go-v0.2.0.md) for current downloads and G07 results.
 
-The first OpenInline Go release uses **G06**, trained from [Qwen2.5-Coder-1.5B Base](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/tree/df3ce67c0e24480f20468b6ef2894622d69eb73b). Choose the [PEFT adapter](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA) for dynamic switching on the unadapted base. For standalone inference, choose [BF16](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-BF16), [MLX 8-bit](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-MLX-8bit), [MLX 4-bit](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-MLX-4bit) or [GGUF](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-GGUF). These checkpoints already include the adapter.
+[Current collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-15b-6b1d998a0118c08cae07283f) · [Training instructions](../TRAINING.md) · [Data selection](../DATASETS.md) · [Benchmark guide](../benchmarks/README.md) · [Official oMLX results](go-deployment.md)
+
+The first OpenInline Go release uses **G06**, trained from [Qwen2.5-Coder-1.5B Base](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/tree/df3ce67c0e24480f20468b6ef2894622d69eb73b). Choose the [PEFT adapter](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tree/v0.1.0) for dynamic switching on the unadapted base. For standalone inference, choose [BF16](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-BF16/tree/v0.1.0), [MLX 8-bit](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-MLX-8bit/tree/v0.1.0), [MLX 4-bit](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-MLX-4bit/tree/v0.1.0) or [GGUF](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-GGUF/tree/v0.1.0). These checkpoints already include the adapter.
 
 ## Reproduce the training inputs
 

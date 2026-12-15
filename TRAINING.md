@@ -1,8 +1,10 @@
 # Training and checking a LoRA
 
-Start with a verified Go or Markdown dataset from the [quick start](README.md). The recipes use a frozen BF16 Qwen2.5-Coder Base checkpoint and FP32 low-rank factors. The reference runs used Apple silicon with PyTorch MPS. The [Go 1.5B release](docs/go-1.5b.md) uses the G06 dataset. The [Go 7B release candidate](docs/go-7b.md) uses the same selection with a different validation schedule. The [earlier 7B Go results](docs/results.md) used G04.
+Start with a verified Go or Markdown dataset from the [quick start](README.md). The recipes use a frozen BF16 Qwen2.5-Coder Base checkpoint and FP32 low-rank factors. The reference runs used Apple silicon with PyTorch MPS. The [Go 1.5B v0.1.0 release](docs/go-1.5b.md) uses the G06 dataset. The [Go 7B release candidate](docs/go-7b.md) uses the same selection with a different validation schedule. The [earlier 7B Go results](docs/results.md) used G04.
 
 The Markdown releases use R5 [1.5B step 52](docs/markdown-1.5b.md) and [7B step 78](docs/markdown-7b.md). Both checkpoints came from 104-update fits. The [R4-public guide](docs/r4-public.md) reproduces the earlier studies. R5 changed the prompts and optimizer order.
+
+For **[Go FIM v0.2.0](docs/go-v0.2.0.md)**, G07 uses a mixed training set, 512 loss-validation examples and an editor screen every 80 steps. The Go commands and lowest-loss selection below describe G06. The lowest-loss 7B G07 checkpoint came after the selected adapter.
 
 ## Which training plan?
 

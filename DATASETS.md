@@ -4,15 +4,21 @@ The selected training recipes use [pinned manifests](manifests/) and never need 
 
 ## Expanded research collection
 
-See the [Corpus v2 inventory](docs/research/corpus-v2.md) for the seven-language split counts, sources, optional tasks and [training evidence by selection](docs/research/corpus-v2.md#which-selections-have-been-trained). The complete research collection stays local. A [public training subset](docs/openinline-fim.md) is available with per-row terms, credits and a pinned importer. The public Go and Markdown recipes below use their own pinned inputs.
+See the [Corpus v2 inventory](docs/research/corpus-v2.md) for the seven-language split counts, sources, optional tasks and [training evidence by selection](docs/research/corpus-v2.md#which-selections-have-been-trained). The complete research collection stays local. A [public training subset](docs/openinline-fim.md) is available with per-row terms, credits and a pinned importer. The historical G06 and 10,200-row Markdown recipes below use separate pinned inputs.
 
 ## Markdown Decisions and R4-public
 
 [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions) contains original training scenarios, ordered study manifests and 1,080 development prompts. The [R4-public guide](docs/r4-public.md) combines those scenarios with five Markdown shards from OpenInline FIM. Keep the FIM attributions with the reconstructed studies. The separate 10,200-row recipe below uses different sources.
 
+## Go G07
+
+[Go FIM v0.2.0](docs/go-v0.2.0.md) combines 18,063 training gaps from the direct Go shard of [OpenInline-FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) with 1,937 from G06. The selection spans 3,674 projects. The direct shard starts at four answer tokens. Retaining 800 two-token and 1,050 three-token gaps plus 87 longer examples filled the deficits in the G06 length distribution. Lengths exclude EOS.
+
+The 1.5B checkpoint used all 20,000 gaps. The 7B checkpoint used 13,533 OpenInline-FIM and 1,483 G06 gaps through update 240. Preserve the source credit IDs and the Go Fix SFT pair IDs. Each package includes training credits for the rows consumed by its selected checkpoint. The 512 loss-validation rows use different owners from both training sources. The separate editor panels remain local.
+
 ## Go, 20,000 examples
 
-The [Go 1.5B release](docs/go-1.5b.md) uses G06. Review of the [earlier G04 selection](https://github.com/OpenInline/training/blob/3669bb2fb2bde3f649c61d3a9c322238a3e95353/manifests/go-train.tsv) identified 73 files across 53 projects with provenance, generated-code or license signals. We removed all 100 affected gaps and excluded their near-duplicate clusters. The replacements use different functions on 100 retained files across 91 projects outside those 53. Each preserves the original gap kind and repository license label.
+The [Go 1.5B v0.1.0 release](docs/go-1.5b.md) uses G06. Review of the [earlier G04 selection](https://github.com/OpenInline/training/blob/3669bb2fb2bde3f649c61d3a9c322238a3e95353/manifests/go-train.tsv) identified 73 files across 53 projects with provenance, generated-code or license signals. We removed all 100 affected gaps and excluded their near-duplicate clusters. The replacements use different functions on 100 retained files across 91 projects outside those 53. Each preserves the original gap kind and repository license label.
 
 The [exclusion manifest](manifests/go-exclusions.tsv) records one set of fingerprints per retired gap. Both preparation and offline verification reject matches on any source pair ID, file digest, hashed near-cluster ID, normalized function hash or rendered prompt hash in this list. The historical 6,000-example pilot is unchanged and predates that review.
 

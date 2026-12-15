@@ -1,8 +1,8 @@
 # Corpus v2 · Seven-language dataset inventory
 
-**Research snapshot · 14 December 2026** · [Public recipes](../../DATASETS.md) · [Markdown results](markdown.md) · [Evaluation methods](evaluation.md)
+**Research snapshot · 15 December 2026** · [Public recipes](../../DATASETS.md) · [Markdown results](markdown.md) · [Evaluation methods](evaluation.md)
 
-**Only Markdown has completed a training run using this collection.** We trained one 7B adapter on the original Markdown `decisions-6k` selection and 17 more on later variants. All six programming languages still need their first Corpus v2 fit. The [1.5B](../go-1.5b.md) and [7B](../go-7b.md) Go models used G06, a separate 20,000-example selection.
+**Go and Markdown have completed fits using this collection.** Both [G07 sizes](../go-v0.2.0.md) used a mixture of public Go rows and G06 examples. Markdown used the original `decisions-6k` selection and later variants. The other five programming languages still have no completed fit from this collection.
 
 The [public dataset](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) is a filtered training edition with 283,282 default and 287,211 total examples. The larger inventory below describes the local parent collection. Its optional tasks and evaluation panels are excluded from the release. The [quick start](../../README.md#quick-start) uses separate historical Go and Markdown inputs.
 
@@ -12,7 +12,7 @@ A natural gap is an insertion removed from an existing source file. The three na
 
 | Language | Natural train | Natural validation | Natural held test | Optional train | Corpus v2 training evidence |
 |---|---:|---:|---:|---:|---|
-| Go | 65,346 | 2,070 | 4,510 | 10,000 | No fit |
+| Go | 65,346 | 2,070 | 4,510 | 10,000 | G07 mixture, 1.5B and 7B |
 | Rust | 50,134 | 2,411 | 3,482 | 1,510 | No fit |
 | Python | 40,081 | 2,136 | 3,550 | 3,328 | No fit |
 | Java | 47,316 | 1,973 | 3,274 | 5,029 | No fit |
@@ -35,6 +35,10 @@ Of the original 48 training selections, **one has a completed fit**. A selection
 | `tasks` | Complete unit tests in code or lists, headings and tables in Markdown. | None of the 31,948 supplementary tasks has been evaluated as a training selection. |
 | Markdown `balanced` and `workplace` | Give documentation, notes and reports equal weight. | Neither selection has a fit. Results on prose validation panels do not test these training mixes. |
 | Markdown `decisions-6k` | Combine 5,520 natural insertions, 240 supported decisions, 120 intact stops and 120 missing facts. | R1 completed. It scored 78/880 exact regular insertions against 77 for base and 101 for MD9. |
+
+### Go release mixture
+
+G07 used 18,063 public Go examples and 1,937 retained G06 gaps. It is a [separate selection](../../DATASETS.md#go-g07) outside the original 48. These fits do not test the standalone Go `20k` subset.
 
 ### Later Markdown experiments
 
@@ -60,7 +64,7 @@ The full Markdown pool contains 17,814 documentation gaps, 1,901 notes and 4,011
 
 ## What would establish a gain?
 
-For each programming language, compare an unadapted base and a fresh natural `6k` fit on identical validation requests. Report editor-visible accuracy, useful offers lost to silence, intact stops and functional outcomes separately. For Go, include G06 as an additional reference and disclose the different training budgets. For JSX and TSX, report component edits separately from ordinary script edits.
+For each programming language, compare an unadapted base and a fresh natural `6k` fit on identical validation requests. Report editor-visible accuracy, useful offers lost to silence, intact stops and functional outcomes separately. For Go, include G07 and G06 as additional references and disclose the different training budgets. For JSX and TSX, report component edits separately from ordinary script edits.
 
 Additional cursor positions and authored controls bring the main evaluation to 25,638 validation requests and 55,480 held requests. Several requests can share one source. Keep linked variants together when estimating uncertainty. Use validation for development and keep the held test sealed until the comparison is fixed.
 

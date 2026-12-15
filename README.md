@@ -2,17 +2,16 @@
 
 Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInline](https://github.com/OpenInline/OpenInline). The model sees text on both sides of an editor cursor and predicts the missing insertion. The same training code supports the 1.5B and 7B **Base** editions of Qwen2.5-Coder.
 
-[Choose a Go checkpoint](docs/go-deployment.md) · [Plan training time and memory](docs/hardware.md) · [Browse the experiment registry](docs/research/experiments.md)
+[Choose a Go checkpoint](docs/go-v0.2.0.md) · [Plan training time and memory](docs/hardware.md) · [Browse the experiment registry](docs/research/experiments.md)
 
 | Recipe | Train | Validation | Evaluation |
 |---|---:|---:|---|
-| [Go](configs/go-20k.toml) | 20,000 | 453 | 257 development gaps and 582 final gaps from separate repositories |
+| [Go G07](docs/go-v0.2.0.md) | 20,000 | 512 | 534 natural edits for selection and 1,536 for confirmation |
+| [Go G06](configs/go-20k.toml) | 20,000 | 453 | 257 development gaps and 582 final gaps from separate repositories |
 | [Markdown](configs/markdown-10k.toml) | 10,200 | 450 | Developer documentation, notes and reports, including paired prompts |
 | [Markdown R4-public](docs/r4-public.md) | 8,232 per arm | 1,248 | 1,080 selection prompts across 60 briefs for Paired and ten |
 
-**[Go FIM 1.5B v0.1.0](docs/go-1.5b.md)** uses the G06 training selection in this repository. The adapter improved exact matches from 221 to 280 on the 582-gap regression suite and from 100 to 118 on 200 additional gaps. [Download the adapter or fused checkpoints on Hugging Face](https://huggingface.co/collections/OpenInline/openinline-go-fim-15b-6b1d998a0118c08cae07283f).
-
-**[Go FIM 7B v0.1.0-rc1](docs/go-7b.md)** uses the same G06 selection. The adapter improved exact matches from 303 to 345 on the regression suite and from 115 to 130 on the additional sample. [Browse the 7B collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-7b-6b1dde33d5c4f52b0228a924).
+**[Go FIM v0.2.0](docs/go-v0.2.0.md)** uses G07. On 1,536 natural validation edits, [1.5B step 320](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tree/v0.2.0) improved from 538 to 574 exact insertions over G06. [7B step 240](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Go-FIM-LoRA/tree/v0.2.0) improved from 665 to 710. Both sizes are available as adapters or standalone checkpoints.
 
 **Markdown FIM v0.1.0-rc1** supports optional drafting in English documentation, notes and reports. Choose [1.5B](docs/markdown-1.5b.md) for a smaller download or [7B](docs/markdown-7b.md) for stronger writing. On [108 fresh prompts](docs/markdown-1.5b.md#fresh-writing-comparison), an AI reviewer rated 52 suggestions from the 1.5B adapter and 69 from 7B useful as written. Check facts carefully. Both models often guess when evidence is missing or contradictory.
 
@@ -22,7 +21,7 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 
 ## Published training data
 
-[OpenInline FIM on Hugging Face](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) provides 287,211 training examples across seven languages. The default configuration includes 283,282. [Download, verify and prepare a Rust experiment](docs/openinline-fim.md). This is a filtered selection from Corpus v2. The Go and 10,200-row Markdown recipes use separate sources.
+[OpenInline FIM on Hugging Face](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) provides 287,211 training examples across seven languages. The default configuration includes 283,282. [Download, verify and prepare a Rust experiment](docs/openinline-fim.md). This is a filtered selection from Corpus v2. G07 combines the Go shard with selected G06 examples. The original G06 and 10,200-row Markdown recipes use separate sources.
 
 [Markdown Decisions on Hugging Face](https://huggingface.co/datasets/OpenInline/Markdown-Decisions) supplies 3,456 fictional examples and a separate development panel. [Rebuild R4-public Paired and ten](docs/r4-public.md) with natural writing from OpenInline FIM. Each study has 8,232 training examples. The public recipes use replacements for material excluded from the release.
 
@@ -38,7 +37,7 @@ python3.12 -m venv .venv
 make test
 ```
 
-For Go, download the pinned public data and validation files with the Hugging Face CLI, then build and independently verify the selected rows. If you previously prepared G04, rerun `make prepare-go` to replace the old files under `go-20k/`. Set `OPENINLINE_DATA` to a separate directory first if you want to keep both versions.
+For the historical Go G06 recipe, download the pinned public data and validation files with the Hugging Face CLI, then build and independently verify the selected rows. If you previously prepared G04, rerun `make prepare-go` to replace the old files under `go-20k/`. Set `OPENINLINE_DATA` to a separate directory first if you want to keep both versions.
 
 ```sh
 make download-data download-validation
