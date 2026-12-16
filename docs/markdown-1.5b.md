@@ -1,5 +1,7 @@
 # Markdown FIM 1.5B · v0.1.0-rc1
 
+This page records the earlier R5 release. See [Markdown FIM v0.2.0](markdown-v0.2.0.md) for current builds, results and data.
+
 [Hugging Face collection](https://huggingface.co/collections/OpenInline/openinline-markdown-fim-15b-6b206dce1e60ed0d4456d1e2) · [Configure a separate writing model](https://docs.openinline.dev/configuration/#use-a-different-model-for-writing) · [7B release](markdown-7b.md)
 
 Choose **1.5B R5 step 52** for a small, optional English drafting model. It improved prose on the checkpoint selection panel. The [7B adapter](markdown-7b.md) gave more useful suggestions on fresh prompts. Both frequently invented facts when the document lacked an answer. Check numbers, commands and file operations before accepting any suggestion.

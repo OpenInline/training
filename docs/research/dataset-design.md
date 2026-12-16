@@ -10,6 +10,8 @@ For each fictional brief, change one decisive fact and verify that the answer ch
 
 Keep related variants together across splits. In a controlled comparison record which prompts, targets, lengths, loss positions, update membership and padding changed. Separate new examples from the frozen control. Combining mutually exclusive variants would oversample shared text and mix incompatible comparisons.
 
+[Teacher-assisted selection](teacher-mining.md) checks answers against source records and counts complete groups of related variants.
+
 ## R4 Paired
 
 **[Completed Paired and ten comparisons](r4/README.md).** R3 B recovered supported answers but missed most opportunities to abstain on unresolved facts. The next question is whether more factual practice with a small number of unresolved prompts can preserve those gains and distinguish missing evidence.

@@ -39,11 +39,19 @@ Each of developer documentation, notes and reports contributes 3,400 examples. W
 
 The generated `markdown-10k/licenses.txt` retains module and article notices. The output contains third-party text. Keep it outside the repository.
 
+## Markdown R8
+
+[Markdown Practice](https://huggingface.co/datasets/OpenInline/Markdown-Practice/tree/849b9c6a11ad66fa0118664ff63d9aac7551fe97) provides 18,432 practice requests, 3,240 regular structured examples and 832 additional rehearsal examples under MIT. The 22,504 unique examples include 5,868 immediate stops. A second 832 rehearsal slots in the full schedule revisit earlier practice rows. Neither the natural text nor the tokenizer is bundled.
+
+[Rebuild the R8 inputs](docs/markdown-v0.2.0.md#rebuild-the-training-inputs) using pinned versions of all three datasets. Keep the [upstream attribution requirements](https://huggingface.co/datasets/OpenInline/Markdown-Practice/blob/849b9c6a11ad66fa0118664ff63d9aac7551fe97/ATTRIBUTION.md) with the resulting natural data. Both models use the same practice order. Their regular stages have different amounts of rehearsal and different selected endpoints.
+
 ## Later Markdown experiments
 
 The [dataset design notes](docs/research/dataset-design.md) explain the separate natural writing, factual completion and stop examples used after the public recipe. They cover source families, paired variants, contamination checks and the [R4 results](docs/research/r4/README.md). Keep the archived manifests above intact when experimenting. New source material needs its own provenance and redistribution review.
 
-The [1.5B](docs/markdown-1.5b.md#training-and-reproducibility) and [7B](docs/markdown-7b.md#training-and-reproducibility) releases used R5, a revision of R4-public Paired. Of the same 8,232 scheduled examples, the released checkpoints saw 4,120 and 6,174 respectively. The [1.5B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) cover sources through step 52 and the [7B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) through step 78.
+The [R6–R8 studies](docs/research/markdown-practice.md#reconstructing-the-data) use a different training schedule. The later practice and rehearsal stages revisit some examples deliberately. The [Java mixtures](docs/research/java.md) also use selected public gaps with additional source-derived edits. The public recipes here do not recreate those runs.
+
+The earlier v0.1.0-rc1 [1.5B](docs/markdown-1.5b.md#training-and-reproducibility) and [7B](docs/markdown-7b.md#training-and-reproducibility) releases used R5, a revision of R4-public Paired. Of the same 8,232 scheduled examples, the released checkpoints saw 4,120 and 6,174 respectively. The [1.5B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) cover sources through step 52 and the [7B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) through step 78.
 
 ## Distribution review
 

@@ -15,6 +15,10 @@
 
 **R4 secondary selector.** On selection require 317 exact, 456 visible, 230 intact stops and natural CE at most 1.95. Rank eligible steps by weaker triple class, distinct successful briefs, total triples, weaker selective stop class, supported exact, four correct and earlier step. Report no choice when all fail. These exploratory floors are distinct from the original selector and the halfway review. The [two-start analysis](r4/README.md) compares fixed endpoints at 104 and a sensitivity check at 78 using 20,000 resamples of 60 briefs. The former confirmation panel is historical development data.
 
+## Separate selection from evaluation
+
+[Teacher coverage](teacher-mining.md) counts training examples for which an independent source check succeeded. A gain in that count can come from using more teachers on the same prompts. Evaluate the fitted adapter on different source groups before attributing any benefit to mining. The [Java checkpoint comparison](java.md) shows why syntax, early stops and repetition can change in different directions.
+
 ## Estimate uncertainty at the right level
 
 In R3, selection and confirmation each used 36 different briefs × two sides × six states. For each of 3,000 paired bootstrap draws, sample 36 briefs with replacement. Retain both sides and every variant for both models, compute the difference in rates, then use the 2.5th and 97.5th percentiles across draws. Treating 432 requests as independent would ignore their shared wording. These exploratory intervals describe brief sampling. They cannot account for seed variation, repeated panel use or exposure in pretraining.

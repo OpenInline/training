@@ -1,5 +1,7 @@
 # Markdown FIM 7B · v0.1.0-rc1
 
+This page records the earlier R5 release. See [Markdown FIM v0.2.0](markdown-v0.2.0.md) for current builds, results and data.
+
 [Hugging Face collection](https://huggingface.co/collections/OpenInline/openinline-markdown-fim-7b-6b20529447368bb50a6228ff) · [Configure a Markdown model in OpenInline](https://docs.openinline.dev/configuration/#use-a-different-model-for-writing) · [Experiment registry](research/experiments.md)
 
 Use **R5 step 78** for optional drafting in English documentation, notes and reports. The clearest improvement was in prose. Keep your regular coding model and review each suggestion. When a source was silent or contradicted itself, the adapter still offered text on **68 of 72** development prompts.

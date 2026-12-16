@@ -2,7 +2,7 @@
 
 Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInline](https://github.com/OpenInline/OpenInline). The model sees text on both sides of an editor cursor and predicts the missing insertion. The same training code supports the 1.5B and 7B **Base** editions of Qwen2.5-Coder.
 
-[Choose a Go checkpoint](docs/go-v0.2.0.md) · [Plan training time and memory](docs/hardware.md) · [Browse the experiment registry](docs/research/experiments.md)
+[Go](docs/go-v0.2.0.md) · [Markdown](docs/markdown-v0.2.0.md) · [Java](docs/research/java.md) · [Plan training time and memory](docs/hardware.md) · [Browse the experiment registry](docs/research/experiments.md)
 
 | Recipe | Train | Validation | Evaluation |
 |---|---:|---:|---|
@@ -13,13 +13,17 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 
 **[Go FIM v0.2.0](docs/go-v0.2.0.md)** uses G07. On 1,536 natural validation edits, [1.5B step 320](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tree/v0.2.0) improved from 538 to 574 exact insertions over G06. [7B step 240](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Go-FIM-LoRA/tree/v0.2.0) improved from 665 to 710. Both sizes are available as adapters or standalone checkpoints.
 
-**Markdown FIM v0.1.0-rc1** supports optional drafting in English documentation, notes and reports. Choose [1.5B](docs/markdown-1.5b.md) for a smaller download or [7B](docs/markdown-7b.md) for stronger writing. On [108 fresh prompts](docs/markdown-1.5b.md#fresh-writing-comparison), an AI reviewer rated 52 suggestions from the 1.5B adapter and 69 from 7B useful as written. Check facts carefully. Both models often guess when evidence is missing or contradictory.
+**[Markdown FIM v0.2.0](docs/markdown-v0.2.0.md)** uses R8. Choose 7B B104 for general drafting or 1.5B T78 for a smaller download. On 192 unresolved fields the 7B adapter on MLX 8-bit reduced unsupported offers from 187 to 54 against R5. It also filled fewer formatting gaps exactly. Review insertions before accepting them.
 
-**[Markdown research](docs/research/r4/README.md)** compares five recipes at two initializations. Moving 216 stops from intact text to unresolved facts improved complete triples but cost 31 supported suggestions out of 480 at both starts. We retained R4 Paired step 78 for factual comparisons and MD9 for retrieval. The [early benchmarks](docs/results.md) and later research use different data.
+**[Java FIM v0.1.0](docs/research/java.md)** uses J4-B at [1.5B step 160](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Java-FIM-LoRA/tree/v0.1.0) and [7B step 320](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Java-FIM-LoRA/tree/v0.1.0). Both recovered more source insertions and reduced parse errors on historical comparisons. Both also missed some facts the base model could use. Review comparisons and null checks before accepting them.
 
-**[Corpus v2](docs/research/corpus-v2.md)** contains 321,112 natural training insertions across seven languages and 31,948 optional tasks. Only selected Markdown mixtures have completed training. The inventory lists the remaining experiments and separates the local collection from the public recipes above.
+**Research findings.** [Markdown R6–R8](docs/research/markdown-practice.md) compares teacher selection, lookup practice and rehearsal. [Go G08](docs/research/go-capacity.md) tests how adapter placement, rank and distillation affect completions. These studies use development panels. The model links above point to published versions.
+
+**[Corpus v2](docs/research/corpus-v2.md)** contains 321,112 natural training insertions across seven languages and 31,948 optional tasks. Selected Go, Java and Markdown mixtures have completed training. The inventory lists the remaining experiments and separates the local collection from the public recipes above.
 
 ## Published training data
+
+[Markdown Practice](https://huggingface.co/datasets/OpenInline/Markdown-Practice/tree/849b9c6a11ad66fa0118664ff63d9aac7551fe97) adds 22,504 fictional training requests. [Reconstruct both R8 schedules](docs/markdown-v0.2.0.md#rebuild-the-training-inputs) using its manifests, Markdown Decisions and OpenInline FIM.
 
 [OpenInline FIM on Hugging Face](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) provides 287,211 training examples across seven languages. The default configuration includes 283,282. [Download, verify and prepare a Rust experiment](docs/openinline-fim.md). This is a filtered selection from Corpus v2. G07 combines the Go shard with selected G06 examples. The original G06 and 10,200-row Markdown recipes use separate sources.
 
@@ -64,7 +68,8 @@ Run `make test-docs` to check local Markdown links, headings and table widths of
 - [Benchmarks](benchmarks/README.md) covers prompt validation, serial replay, scoring and human review.
 - [Instrumented inference](docs/inference.md) records first-token probabilities and replays editor decisions locally.
 - [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
+- [Rebuild Markdown v0.2.0 inputs](docs/markdown-v0.2.0.md#rebuild-the-training-inputs) covers the two stages, intentional revisits and selected checkpoints.
 - [Reproduce Go v0.2.0](docs/go-g07.md) covers the G07 mixture, optimizer schedule and released checkpoints.
 - [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.
 
-The [MIT license](LICENSE) applies to repository software. The Go and Markdown models on Hugging Face use Apache 2.0 for OpenInline contributions. Third-party sources retain their own terms.
+The [MIT license](LICENSE) applies to repository software. The Go, Java and Markdown models on Hugging Face use Apache 2.0 for OpenInline contributions. Third-party sources retain their own terms.
