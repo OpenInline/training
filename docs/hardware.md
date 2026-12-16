@@ -4,6 +4,14 @@
 
 For a 6,000-row Markdown experiment on our **Mac Studio M5 Ultra with 256 GB of unified memory**, the 7B attention-only fit took about 16 minutes. Full-depth attention and MLP fits took about 25 minutes. The 20,000-row Go 7B release fit took about 1 hour 48 minutes. Use these measurements to plan a first run. They are single-machine observations with different data and validation schedules.
 
+In the [Go G08 study](research/go-capacity.md), the 7B fit with attention and MLP adapters across 28 blocks took 2 hours 38 minutes to run 320 updates on the Studio. It used the same 20,000-example G07 schedule. That timing excludes the later serial checkpoint comparisons.
+
+## Later CUDA studies
+
+The [Markdown practice studies](research/markdown-practice.md) used a single RTX 5090 for training with frozen BF16 Base weights and FP32 factors. At 1.5B the regular R7 control took 11.1 minutes. Shuffled practice took 5.35 minutes and the regular stage with rehearsal took another 11.89 minutes. These timings include recorded validation, excluding preflight, transfers and evaluation. Sharing a completed warm-up makes a second comparison cheaper.
+
+For 7B the later regular stage took 23.7 minutes after practice. Adding 16 rehearsal rows per update took about 92 seconds more. These measurements cover the second stage alone. The data, attention implementation and validation schedules differ from the Apple silicon experiments, so these runs do not measure relative hardware speed.
+
 ## What runs at which precision?
 
 1. **Fit.** Load the pinned, unquantized Qwen2.5-Coder Base in BF16. Freeze it and train FP32 LoRA factors with PyTorch MPS. The Go release runs and R3 used eager attention, Adam and two examples per microbatch. The optimizer sees only the trainable factors.

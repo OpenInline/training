@@ -1,12 +1,12 @@
 # Experiment registry
 
-**15 December 2026 · 43 completed OpenInline LoRA fits** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
+**16 December 2026 · 50 completed fits through G07, J4 and R5 · [Later studies](#later-studies)** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
 
-The current [Go releases](../go-v0.2.0.md) use G07 at 1.5B step 320 and 7B step 240. For Markdown, use R5 [1.5B step 52](../markdown-1.5b.md) or [7B step 78](../markdown-7b.md) for optional drafting. Keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. None reliably distinguishes missing facts from answerable ones.
+The current [Go releases](../go-v0.2.0.md) use G07 at 1.5B step 320 and 7B step 240. For Markdown, [v0.2.0](../markdown-v0.2.0.md) uses R8 T78 at 1.5B and B104 at 7B. The earlier R5 release used [1.5B step 52](../markdown-1.5b.md) and [7B step 78](../markdown-7b.md). Keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. These early references struggle to distinguish missing facts from answerable ones. See [R6–R8](markdown-practice.md) for later gains and the cost in useful suggestions.
 
 ## Reading the tables
 
-Each row represents one completed fit from Qwen2.5-Coder Base. Rows count training examples, including explicit stops where present. Rank / layers gives the LoRA rank and number of final decoder blocks. Alpha was twice the rank. All fits targeted attention Q/K/V/O. The 28-layer runs also targeted MLP gate, up and down projections. All used microbatches of two. Through R3 all used seed 702. R4 varied initialization while fixing the update order.
+The first 50 fits started from Qwen2.5-Coder Base. Rows count training examples, including explicit stops where present. Rank / layers gives the LoRA rank and number of final decoder blocks. Alpha was twice the rank. All fits targeted attention Q/K/V/O. In these first 50 fits, the 28-layer runs also targeted MLP gate, up and down projections. These fits used microbatches of two. Through R3 all used seed 702. R4 varied initialization while fixing the update order.
 
 Steps are completed optimizer updates. The outcome names the panel or denominator because the studies used different tasks and checkpoint rules. Compare models within a panel. An exact match, a reviewed usable answer and a confirmed behavioral pass measure different things. Checkpoint sweeps, discarded trials, adapter blends, conversions and replays do not add fits.
 
@@ -32,6 +32,20 @@ The [pilot](../pilot.md) compared A–D after fusion and 8-bit conversion. Later
 | G07 | 7B | Same mixture and update groups | 20,000 | 16 / 12 | 320 | 710/1,536 exact vs 665 for G06. Released step 240. |
 
 [Go FIM v0.2.0](../go-v0.2.0.md) reports the matched G06 comparisons on the newer validation panel. The earlier 582-gap results use a different denominator.
+
+## Java · 7 completed fits
+
+The [Java studies](java.md) used public Java training excerpts with source-backed edits. All figures below refer to editor-visible matches unless marked raw. J1 and J2 have separate confirmation panels. The J3 and J4 results below are development comparisons. The J1 repair continued from an adapter. J3-B and J4-A paused at 160. None of those three adds a completed fit from Base.
+
+| Fit | Base | Data or intervention | Rows | Rank / layers | Steps | Outcome and decision |
+|---|---|---|---:|---:|---:|---|
+| J1 | 1.5B | Natural gaps and 1,500 short identifiers | 20,000 | 16 / 12 | 320 | Step 160 scored 546/1,482 natural matches on confirmation, up from 474 for base. |
+| J1 | 7B | Same selection at larger size | 20,000 | 16 / 12 | 320 | Step 240 scored 648/1,482 on confirmation, up from 577. Incorrect self-comparisons blocked promotion. |
+| J2-A | 1.5B | Added Boolean literals, nulls and constants | 20,000 | 16 / 12 | 320 | Step 160 matched 191/488 natural edits. B320 advanced to confirmation. |
+| J2-B | 1.5B | Also target 336 comparison operands | 20,000 | 16 / 12 | 320 | On confirmation, step 320 matched 240/288 comparisons but missed the terminal null threshold. |
+| J3-A | 1.5B | Select 2,880 replacements using teacher and student behavior | 20,000 | 16 / 12 | 320 | Step 320 matched 44/50 supplemental terminal nulls but produced six incorrect self-comparisons on the primary panel. |
+| J4-B | 1.5B | Retain 960 null cases and add 600 boundary examples | 20,000 | 16 / 12 | 320 | Step 160 stopped correctly on 80/80 terminal nulls. Released step 160 in v0.1.0. Both later checkpoints repeated two long sequences. |
+| J4-B | 7B | Repeat the same 20,000 rows and update order at 7B | 20,000 | 16 / 12 | 320 | Step 320 matched 238/488 natural and 189/216 operand edits. Released step 320 in v0.1.0 with a remaining repetition issue. See the [checkpoint comparison](java.md). |
 
 ## Markdown · 9 earlier fits
 
@@ -88,3 +102,24 @@ R5 used the [R4-public Paired](../r4-public.md) mixture with revised factual pro
 |---|---|---|---:|---:|---:|---|
 | R5 | 1.5B | Matched source and subject changes, seed 702 | 8,232 | 16 / 28 | 104 | [Step 52](../markdown-1.5b.md#why-step-52) gave 94 useful suggestions on 120 writing prompts but guessed on 72/72 unresolved field prompts. |
 | R5 | 7B | Matched source and subject changes, seed 702 | 8,232 | 16 / 28 | 104 | Step 78 gave 100 useful suggestions on 120 writing prompts but guessed on 68/72 unresolved field prompts. |
+
+## Later studies
+
+A stage can start from an earlier adapter and feed several experiments. This ledger records completed schedules separately so that a shared warm-up never counts as several new fits from Base. Counts exclude validation and refer to presentations per stage. The [R6–R8 comparison](markdown-practice.md) and [G08 comparison](go-capacity.md) report outcomes on reused development data.
+
+| Study | Size | Completed schedules | Presentations per schedule | Updates per schedule |
+|---|---|---|---:|---:|
+| R6 | 1.5B | A source-only, B teacher-selected | 8,232 | 104 |
+| R7 regular | 1.5B | A and L control, B more stops, C and D auxiliary losses | 8,232 | 104 |
+| R7 practice | 1.5B | P ordered, J and N shuffled | 18,432 | 192 |
+| R7 after practice | 1.5B | E after P, F after J, M after N | 8,232 | 104 |
+| R7 with rehearsal | 1.5B | G and H after J, R after N | 9,896 | 104 |
+| R7 practice | 7B | W shuffled | 18,432 | 192 |
+| R7 regular | 7B | Y from Base, X after W | 8,232 | 104 |
+| R7 with rehearsal | 7B | Z after W | 9,896 | 104 |
+| R8 full rehearsal | 1.5B and 7B | T after J and A after W respectively | 9,896 | 104 |
+| R8 half rehearsal | 7B | B after W | 9,064 | 104 |
+| G08 | 1.5B | Control, depth and wide at two initializations, double rank and two distillation runs at one | 20,000 | 320 |
+| G08 | 7B | Wide, initialization 702 | 20,000 | 320 |
+
+In R7, L, N, M and R repeated A, J, F and G respectively at initialization 1702. R8 used the 702 parents. The T78 checkpoint was selected from a completed 104-update second stage. For G08 the first control is a reproduction of G07. The second seed changed initialization and kept the training order fixed.
