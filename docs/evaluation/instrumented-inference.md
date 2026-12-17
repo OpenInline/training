@@ -13,14 +13,14 @@ Use Python 3.12 with `requirements-train.txt`, Node.js 22 and npm. Follow the [b
 Build [OpenInline 0.7.0](https://github.com/OpenInline/OpenInline/tree/3c241f351e68119451c145b227440478c6783db9) separately from any active extension checkout. The bridge verifies six compiled JavaScript files before loading them. The older HTTP suite has its own editor revision.
 
 ```sh
-git clone https://github.com/OpenInline/OpenInline.git ../openinline-replay-070
+git clone https://github.com/OpenInline/OpenInline.git ../openinline-replay-070 &&
 (
-    cd ../openinline-replay-070
-    git checkout --detach 3c241f351e68119451c145b227440478c6783db9
-    npm ci
+    cd ../openinline-replay-070 &&
+    git checkout --detach 3c241f351e68119451c145b227440478c6783db9 &&
+    npm ci &&
     npm run build
-)
-editor=../openinline-replay-070/out
+) &&
+editor=../openinline-replay-070/out &&
 py=.venv/bin/python
 ```
 
@@ -29,8 +29,8 @@ py=.venv/bin/python
 From the training repository, create a new example directory. The command prints the panel SHA-256 and separates the answer key from the 12 unlabeled requests. These requests exercise two evidence directions and six related states. They are only a smoke test.
 
 ```sh
-demo=outputs/inference-demo
-panel=$("$py" scripts/inference.py example --editor "$editor" --output-dir "$demo")
+demo=outputs/inference-demo &&
+panel=$("$py" scripts/inference.py example --editor "$editor" --output-dir "$demo") &&
 "$py" scripts/inference.py prompts --editor "$editor" --requests "$demo/requests.jsonl"
 ```
 
@@ -65,8 +65,7 @@ Set `TRACE_SHA256` to the returned `trace_sha256`. Replay needs the requests, ed
 "$py" scripts/inference.py replay \
     --editor "$editor" --requests "$demo/requests.jsonl" \
     --trace "$demo/base.trace.json" --trace-sha256 "$TRACE_SHA256" \
-    --output "$demo/step-0000.json"
-
+    --output "$demo/step-0000.json" &&
 "$py" scripts/decisions.py score "$demo/panel.json" \
     --sha256 "$panel" "$demo/step-0000.json"
 ```

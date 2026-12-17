@@ -12,7 +12,7 @@ This walkthrough trains **Go G06** or **early Markdown** from scratch at either 
 ## 1. Install and check the trainer
 
 ```sh
-.venv/bin/python -m pip install -r requirements-train.txt
+.venv/bin/python -m pip install -r requirements-train.txt &&
 make test
 ```
 
@@ -40,8 +40,15 @@ Switch the variable when changing size or run `unset OPENINLINE_MODEL` to return
 
 Select the language and size you have prepared. These examples show two of the four supported combinations.
 
+**Go · 1.5B**
+
 ```sh
 .venv/bin/python scripts/experiment.py go --size 1.5b
+```
+
+**Markdown · 7B**
+
+```sh
 .venv/bin/python scripts/experiment.py markdown --size 7b
 ```
 
@@ -51,10 +58,27 @@ Preflight verifies source manifest pins, checks the ordered train and validation
 
 Run one command at a time, with the matching base selected. Choose a fresh output path for each experiment. Only the explicit execution command runs the optimizer.
 
+**Go · 1.5B**
+
 ```sh
 .venv/bin/python scripts/experiment.py go --size 1.5b --execute --output outputs/go-small
+```
+
+**Go · 7B**
+
+```sh
 .venv/bin/python scripts/experiment.py go --size 7b --execute --output outputs/go-large
+```
+
+**Markdown · 1.5B**
+
+```sh
 .venv/bin/python scripts/experiment.py markdown --size 1.5b --execute --output outputs/md-small
+```
+
+**Markdown · 7B**
+
+```sh
 .venv/bin/python scripts/experiment.py markdown --size 7b --execute --output outputs/md-large
 ```
 

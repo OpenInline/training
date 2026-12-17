@@ -17,6 +17,8 @@ Both recipes finish with an offline verification command. Investigate any checks
 
 [Install the trainer](../training/README.md#1-install-and-check-the-trainer), then [download or verify the 1.5B base](../training/README.md#2-select-one-base). For the Go example, run the following from the repository root.
 
+**Go · 1.5B**
+
 ```sh
 .venv/bin/python scripts/experiment.py go --size 1.5b
 ```

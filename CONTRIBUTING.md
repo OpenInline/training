@@ -7,15 +7,15 @@ Start with the [documentation](docs/README.md) and the [experiment registry](doc
 From the repository root, run the offline documentation and decision checks with Python 3.12.
 
 ```sh
-make test-docs PYTHON=python3.12
+make test-docs PYTHON=python3.12 &&
 make test-decisions PYTHON=python3.12
 ```
 
 For trainer or evaluation changes, [install the training dependencies](docs/training/README.md#1-install-and-check-the-trainer) and run the full suite. Check the JavaScript bridges with Node.js 22.
 
 ```sh
-make test
-node --check benchmarks/replay.cjs
+make test &&
+node --check benchmarks/replay.cjs &&
 node --check benchmarks/instrument.cjs
 ```
 

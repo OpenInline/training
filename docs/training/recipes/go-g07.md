@@ -9,15 +9,13 @@ Both [1.5B](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tre
 Start with the [Python 3.12 environment](../../getting-started/installation.md). Run commands from the repository root. Use a fresh `OPENINLINE_DATA` directory if you want to preserve earlier builds. Keep it set throughout. Skip preparation steps for inputs you already have and run their verification commands.
 
 ```sh
-make download-data download-validation
-make prepare-go
-make verify-go
-
-make download-fim FIM_CONFIG=go
-.venv/bin/python scripts/fim.py prepare --config go --development
-.venv/bin/python scripts/fim.py verify --config go --development
-
-.venv/bin/python scripts/g07.py prepare
+make download-data download-validation &&
+make prepare-go &&
+make verify-go &&
+make download-fim FIM_CONFIG=go &&
+.venv/bin/python scripts/fim.py prepare --config go --development &&
+.venv/bin/python scripts/fim.py verify --config go --development &&
+.venv/bin/python scripts/g07.py prepare &&
 .venv/bin/python scripts/g07.py verify
 ```
 
@@ -33,9 +31,9 @@ The [selector](../../../scripts/g07.py) reads only the original G06 training fil
 Install the training dependencies and choose the matching unmodified BF16 Base. For a local snapshot, [set OPENINLINE_MODEL](../README.md#2-select-one-base) to the corresponding directory. For 7B, change `size` to `7b` and use `make download-7b`.
 
 ```sh
-.venv/bin/python -m pip install -r requirements-train.txt
-size=1.5b
-make download-model
+.venv/bin/python -m pip install -r requirements-train.txt &&
+size=1.5b &&
+make download-model &&
 .venv/bin/python scripts/experiment.py go --size "$size" --g07
 ```
 
@@ -64,6 +62,11 @@ Save the printed manifest SHA-256 at the pause. Review the run, then set `pin` t
 ```sh
 pin='replace-with-the-recorded-midpoint-sha256'
 .venv/bin/python scripts/experiment.py go --size "$size" --g07 --output "$run" --resume "$pin"
+```
+
+After the resume check passes, continue the fit in the same shell.
+
+```sh
 .venv/bin/python scripts/experiment.py go --size "$size" --g07 --output "$run" --resume "$pin" --execute
 ```
 

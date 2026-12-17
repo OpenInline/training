@@ -11,8 +11,8 @@ For Markdown FIM v0.2.0, [rebuild the R8 inputs](../training/recipes/markdown-r8
 Follow the [installation guide](../getting-started/installation.md). Choose one configuration. The first command invokes the Hugging Face CLI for missing or damaged files. The others run offline.
 
 ```sh
-make download-fim FIM_CONFIG=rust
-make prepare-fim FIM_CONFIG=rust
+make download-fim FIM_CONFIG=rust &&
+make prepare-fim FIM_CONFIG=rust &&
 make verify-fim FIM_CONFIG=rust
 ```
 
@@ -33,9 +33,9 @@ Under `OPENINLINE_DATA` (default `data/`), the immutable input cache is `fim-hub
 After downloading Rust, create a separate development import. This step deterministically assigns about 10% of GitHub owners to validation by hashing their lowercased names. A package follows its upstream owner. The public train split remains unchanged. The development split is for local experiments only. It cannot establish independence from forks, prior model exposure or public benchmarks.
 
 ```sh
-study="${OPENINLINE_DATA:-data}/fim/rust-dev"
-pin=$(.venv/bin/python scripts/fim.py prepare --config rust --development)
-.venv/bin/python scripts/fim.py verify --config rust --development
+study="${OPENINLINE_DATA:-data}/fim/rust-dev" &&
+pin=$(.venv/bin/python scripts/fim.py prepare --config rust --development) &&
+.venv/bin/python scripts/fim.py verify --config rust --development &&
 printf '%s\n' "$pin"
 ```
 

@@ -21,23 +21,25 @@ Report exact answers, wrong visible text and false silence over all supported pr
 Start in the training repository with the [Python dependencies](../getting-started/installation.md) installed. Install Node.js 22, npm and Go with `gofmt`. Use a separate checkout of the extension. The replay loads the JavaScript completion processor from the pinned build. It checks module and benchmark hashes in [extension.json](../../benchmarks/extension.json) before running.
 
 ```sh
-git clone https://github.com/OpenInline/OpenInline.git ../openinline-bench
-export OPENINLINE_EXTENSION="$(cd ../openinline-bench && pwd)"
+git clone https://github.com/OpenInline/OpenInline.git ../openinline-bench &&
 (
-  cd "$OPENINLINE_EXTENSION"
-  git checkout --detach 806af5213821e10961d5159f54972cfdbfa97b2f
-  npm ci
-  npm run build
-)
+    cd ../openinline-bench &&
+    git checkout --detach 806af5213821e10961d5159f54972cfdbfa97b2f &&
+    npm ci &&
+    npm run build
+) &&
+export OPENINLINE_EXTENSION="$PWD/../openinline-bench" &&
 make download-data
 ```
 
 Use the following checks before starting a server. The Go checks use the downloaded, verified source files. The Markdown editor suite comes from the extension. Two further Markdown panels are generated from deterministic recipes.
 
 ```sh
-for suite in go-dev go-final markdown challenge paired; do
-  .venv/bin/python scripts/benchmark.py check "$suite" || break
-done
+(
+    for suite in go-dev go-final markdown challenge paired; do
+        .venv/bin/python scripts/benchmark.py check "$suite" || exit 1
+    done
+)
 ```
 
 ## Capture and score
@@ -45,9 +47,9 @@ done
 Run a local OpenAI-compatible streaming completions server with the base, base plus adapter, or standalone fused checkpoint already loaded. Never apply an adapter again to a fused checkpoint. Use the exact route ID advertised by the server. Set `OPENINLINE_BENCH_KEY` in the environment if required. The runner accepts loopback endpoints only. The URL defaults to `http://127.0.0.1:8000/v1`. It does not manage the server.
 
 ```sh
-export MODEL_ID="your-local-model-route"
-.venv/bin/python scripts/benchmark.py capture go-dev --model "$MODEL_ID" --folder outputs/bench/dev
-.venv/bin/python scripts/benchmark.py capture markdown --model "$MODEL_ID" --folder outputs/bench/editor
+export MODEL_ID="your-local-model-route" &&
+.venv/bin/python scripts/benchmark.py capture go-dev --model "$MODEL_ID" --folder outputs/bench/dev &&
+.venv/bin/python scripts/benchmark.py capture markdown --model "$MODEL_ID" --folder outputs/bench/editor &&
 .venv/bin/python scripts/benchmark.py capture paired --model "$MODEL_ID" --folder outputs/bench/pairs
 ```
 

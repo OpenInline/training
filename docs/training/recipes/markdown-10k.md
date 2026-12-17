@@ -5,8 +5,8 @@
 This is the default single-stage writing recipe. It balances documentation, notes and reports. Most examples are authored. The historical M06 and MD7 studies used this selection at 1.5B and 7B respectively.
 
 ```sh
-make download-markdown
-make prepare-markdown
+make download-markdown &&
+make prepare-markdown &&
 make verify-markdown
 ```
 

@@ -27,8 +27,8 @@ Only these three fields are accepted. Keep provenance in a separate ledger keyed
 Run once per directory. Save the printed SHA-256 independently with the proposed run settings. Review the counts in `study.json`. The command refuses to overwrite that file.
 
 ```sh
-study=data/my-markdown
-pin=$(.venv/bin/python scripts/study.py "$study")
+study=data/my-markdown &&
+pin=$(.venv/bin/python scripts/study.py "$study") &&
 printf '%s\n' "$pin"
 ```
 

@@ -3,10 +3,10 @@
 Use Python 3.12, Git and Make. Examples use a POSIX shell. Run commands from the repository root and keep the same shell for examples that set variables.
 
 ```sh
-git clone https://github.com/OpenInline/training.git
-cd training
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+git clone https://github.com/OpenInline/training.git &&
+cd training &&
+python3.12 -m venv .venv &&
+.venv/bin/python -m pip install -r requirements.txt &&
 make test
 ```
 

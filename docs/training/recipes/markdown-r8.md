@@ -11,9 +11,8 @@ Rebuild the full arrays and identify the portion consumed by each selected check
 ```sh
 hf download OpenInline/Markdown-Practice --repo-type dataset \
   --revision 849b9c6a11ad66fa0118664ff63d9aac7551fe97 \
-  --local-dir ./practice
-
-cd practice
+  --local-dir ./practice &&
+cd practice &&
 shasum -a 256 -c SHA256SUMS
 ```
 

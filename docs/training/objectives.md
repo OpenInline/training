@@ -68,6 +68,11 @@ After replay and a decision to continue, preflight the resume and then explicitl
 
 ```sh
 paired_study --resume 52 "$PAUSE_PIN"
+```
+
+After the resume check passes, continue the fit in the same shell.
+
+```sh
 paired_study --resume 52 "$PAUSE_PIN" --execute
 ```
 

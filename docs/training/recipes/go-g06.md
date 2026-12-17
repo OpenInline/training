@@ -5,8 +5,8 @@
 Use G06 for the default Go trainer or as the first input to G07 and G08. The builder replaces 100 gaps from the earlier G04 selection. Set `OPENINLINE_DATA` to a fresh directory first if you need to preserve a previous `go-20k/` build.
 
 ```sh
-make download-data download-validation
-make prepare-go
+make download-data download-validation &&
+make prepare-go &&
 make verify-go
 ```
 

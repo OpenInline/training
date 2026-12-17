@@ -28,7 +28,7 @@ work=data/r4-public
 md=$work/decisions
 
 "$hf" download OpenInline/Markdown-Decisions --repo-type dataset \
-    --revision 294804040390f78853808f6e389fa7e356254cfe --local-dir "$md"
+    --revision 294804040390f78853808f6e389fa7e356254cfe --local-dir "$md" &&
 "$hf" download OpenInline/OpenInline-FIM --repo-type dataset \
     --revision 86f00b1089089f98441ad9105dd3a1475f1926dc \
     data/direct/markdown.parquet data/government/markdown.parquet \
@@ -80,7 +80,7 @@ r4_study() {
         --order "$md/recipes/order.json" 341d648710a55874331ca8ce9257da384b443792c83519b3b99fad731ffe8a1d \
         --stage-batches "$@"
 }
-r4_study paired --initialization-seed 702 --objective plain
+r4_study paired --initialization-seed 702 --objective plain &&
 r4_study ten --initialization-seed 702 --objective plain
 ```
 
@@ -88,11 +88,16 @@ Check `device_available` before fitting. Both plans must show 104 updates, 4,116
 
 ## 4. Optional training
 
-**These commands start two fits.** Run them serially in the same shell after preflight. Start each arm from the same frozen base with a fresh output directory.
+**Each command starts one fit.** Run them serially in the same shell after preflight. Start each arm from the same frozen base with a fresh output directory.
 
 ```sh
 r4_study paired --initialization-seed 702 --objective plain \
-    --output outputs/r4-public/paired-702 --execute &&
+    --output outputs/r4-public/paired-702 --execute
+```
+
+After Paired finishes successfully, start ten.
+
+```sh
 r4_study ten --initialization-seed 702 --objective plain \
     --output outputs/r4-public/ten-702 --execute
 ```

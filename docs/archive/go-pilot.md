@@ -9,13 +9,13 @@ The data pilot runs without model weights. A separate command downloads or verif
 Use Python 3.12 and Make. The requirements install the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-download) in the virtual environment. The public inputs need no token. Allow about 1 GB for the data pilot and another 3.1 GB for optional model files, plus temporary download space.
 
 ```sh
-git clone https://github.com/OpenInline/training.git
-cd training
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-make test
-make download-data
-make prepare
+git clone https://github.com/OpenInline/training.git &&
+cd training &&
+python3.12 -m venv .venv &&
+.venv/bin/python -m pip install -r requirements.txt &&
+make test &&
+make download-data &&
+make prepare &&
 make verify
 ```
 
@@ -30,7 +30,7 @@ Run `make pilot` for the last three steps. The old `make download` target remain
 For a managed copy in `models/Qwen2.5-Coder-1.5B/`, run these commands with `OPENINLINE_MODEL` unset. The first command fetches missing or damaged files and verifies the checkpoint. The second checks an existing copy offline.
 
 ```sh
-make download-model
+make download-model &&
 make verify-model
 ```
 
@@ -65,8 +65,8 @@ The [MIT license](../../LICENSE) covers the repository software, including the p
 After data and model verification, install the [training dependencies](../../requirements-train.txt) and fetch the separate validation source. Use the read-only preflight first.
 
 ```sh
-.venv/bin/python -m pip install -r requirements-train.txt
-make download-validation
+.venv/bin/python -m pip install -r requirements-train.txt &&
+make download-validation &&
 make preflight
 ```
 
