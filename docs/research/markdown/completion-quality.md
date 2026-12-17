@@ -1,4 +1,4 @@
-# What improved Markdown completion?
+# Markdown completion quality from MD9 to R3
 
 [Research index](../README.md) · [How we score](../../evaluation/checkpoint-selection.md) · [R4 results](r4/README.md)
 
@@ -61,3 +61,7 @@ All three used 4,872 natural insertions, 672 structured insertions and 456 immed
 | Complete reuse pairs /120 | 20 | 69 | 65 | 59 | 59 | 63 |
 
 B’s regular gain over MD9 was 1.48 points (95% interval −0.82 to +3.65). MD9 still won on exact retrieval followed by a correct stop on the intact partner. On 592 natural gaps Mixed and B each offered 589 insertions, with 11 exact matches. Many wordings can be useful. A small review of selected disagreements cannot establish a writing preference. Subsequent comparisons should retain separate prose review, reuse and abstention measures.
+
+---
+
+[Documentation](../../README.md) · [Research](../README.md) · [Reproducibility](../../reference/reproducibility.md)

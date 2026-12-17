@@ -1,6 +1,8 @@
-# Training on Apple silicon
+# Training time and memory
 
 [Training instructions](../training/README.md) · [Experiment registry](../research/experiments.md) · [Go inference benchmarks](../research/go/deployment.md)
+
+## Apple silicon measurements
 
 For a 6,000-row Markdown experiment on our **Mac Studio M5 Ultra with 256 GB of unified memory**, the 7B attention-only fit took about 16 minutes. Full-depth attention and MLP fits took about 25 minutes. The 20,000-row Go 7B G06 fit took about 1 hour 48 minutes. Use these measurements to plan a first run. They are single-machine observations with different data and validation schedules.
 
@@ -14,13 +16,15 @@ For 7B the later regular stage took 23.7 minutes after practice. Adding 16 rehea
 
 ## What runs at which precision?
 
+The steps below describe the Apple silicon workflow.
+
 1. **Fit.** Load the pinned, unquantized Qwen2.5-Coder Base in BF16. Freeze it and train FP32 LoRA factors with PyTorch MPS. The Go release runs and R3 used eager attention, Adam and two examples per microbatch. The optimizer sees only the trainable factors.
 2. **Evaluate.** Use the separate, unadapted MLX 8-bit base with the adapter for serial quality comparisons. Record the exact base conversion and runtime. An adapter trained against BF16 can give different results on quantized weights.
 3. **Deploy.** Keep the adapter separate or merge it into the base and convert the fused checkpoint to the desired precision. Applying the adapter again to a fused checkpoint would double the update.
 
 The md-002 1.5B pilot provides a precision check. With the same step-48 adapter, 116 of 120 visible insertions were identical on BF16 and 8-bit bases. The usability review accepted 82 on BF16 and 80 on 8-bit. Keep a fixed inference precision within a comparison. Recheck precision when changing the base conversion, investigating a regression or validating a release.
 
-## Measured training times
+## Apple silicon fit times
 
 The timer below is the last validation entry in each fit log, rounded to the nearest second. It includes validation and excludes model setup and subsequent evaluation. Checkpoint writing can fall outside the final timer. These entries give a common reference for planning, with different workloads per row.
 
@@ -80,3 +84,7 @@ The complete 1.5B run took **14m 07s** including setup and validation. The fit l
 | [7B](../models/markdown/v0.1.0-rc1-7b.md) | 40,370,176 | 53/104 | 78 |
 
 All recorded gradient norms were finite. These runs cannot isolate the effect of clipping. On 1.5B, validation loss fell from 2.120 at step 52 to 2.092 at step 104 while [useful writing suggestions](../models/markdown/v0.1.0-rc1-1.5b.md#why-step-52) fell from 94 to 83 out of 120.
+
+---
+
+[Documentation](../README.md) · [Command reference](../reference/commands.md)

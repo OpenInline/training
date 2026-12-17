@@ -1,8 +1,5 @@
-# Go and Markdown FIM experiments
-
-For current results and downloads see [Go FIM v0.3.0](../models/go/v0.3.0.md), [Java FIM v0.1.0](../research/java/completion-boundaries.md) and [Markdown FIM v0.2.0](../models/markdown/v0.2.0.md). For G06 results and downloads see [Go FIM 1.5B v0.1.0](../models/go/v0.1.0-1.5b.md) and [Go FIM 7B v0.1.0-rc1](../models/go/v0.1.0-rc1-7b.md). For subsequent Markdown studies see [MD9 through R3](../research/markdown/completion-quality.md), the [R4 comparisons](../research/markdown/r4/README.md) and the R5 writing releases for [1.5B](../models/markdown/v0.1.0-rc1-1.5b.md) and [7B](../models/markdown/v0.1.0-rc1-7b.md).
-
-The [experiment registry](../research/experiments.md) lists all completed fits. See [Go deployment](../research/go/deployment.md) for the separate official oMLX measurements.
+# Early Go and Markdown experiments
+[Current releases](../models/README.md) · [Experiment registry](../research/experiments.md) · [G06 oMLX measurements](../research/go/deployment.md)
 
 ## Historical setup
 
@@ -95,4 +92,8 @@ One exploratory replay prepended the same 2,037-character unrelated document con
 
 ## Scope
 
-The same-size Go and Markdown adapters could be registered together in the development server. All 96 serial switching checks matched independent captures after editor processing. This does not test concurrent requests. We also verified that standard PEFT on CPU could load the four selected adapters and recover the saved factors byte for byte. The repository contains no weights. The [data review](../datasets/provenance.md) documents remaining distribution questions.
+The same-size Go and Markdown adapters could be registered together in the development server. All 96 serial switching checks matched independent captures after editor processing. This does not test concurrent requests. We also verified that standard PEFT on CPU could load the four selected adapters and recover the saved factors byte for byte. The repository contains no weights. The [data review](../datasets/README.md) documents remaining distribution questions.
+
+---
+
+[Documentation](../README.md) · [Archive](README.md)

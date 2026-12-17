@@ -1,4 +1,4 @@
-# Choosing a Go checkpoint for oMLX
+# Go G06 latency on oMLX
 
 **G06 measurements.** For the current models, see [G08 downloads and validation](../../models/go/v0.3.0.md). The timings below apply to the earlier weights.
 
@@ -44,3 +44,7 @@ We converted the reference bases to MLX affine 8-bit in groups of 64. The [commu
 - **Latency** covers all 512 repository gaps, including empty results, from streaming request to completion cleanup. It excludes loading, context preparation, language-server work, typing debounce and UI rendering. We used one warm engine, serial loopback requests, responsive context, greedy decoding, a 128-token cap and no prefix caching.
 - **Peak memory** is the server process’s physical footprint sampled about every 100 ms during the 512-gap pass, in decimal GB. Allow headroom for the editor, OS, longer prompts and other workloads.
 - **Scope** is a replay of familiar cases. Model-card results used a development build and some timing protocols differed. Keep the two series separate. Developer acceptance needs its own evaluation.
+
+---
+
+[Documentation](../../README.md) · [Research](../README.md) · [Reproducibility](../../reference/reproducibility.md)

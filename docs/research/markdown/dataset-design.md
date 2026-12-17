@@ -14,7 +14,7 @@ Keep related variants together across splits. In a controlled comparison record 
 
 ## R4 Paired
 
-**[Completed Paired and ten comparisons](r4/README.md).** R3 B recovered supported answers but missed most opportunities to abstain on unresolved facts. The next question is whether more factual practice with a small number of unresolved prompts can preserve those gains and distinguish missing evidence.
+**[Completed Paired and ten comparisons](r4/README.md).** R3 B recovered supported answers but missed most opportunities to abstain on unresolved facts. In R4 we asked whether more factual practice with a small number of unresolved prompts could preserve those gains and distinguish missing evidence.
 
 | Rows per alternative | R4 ten | R4 Paired |
 |---|---:|---:|
@@ -35,4 +35,10 @@ The first fit used Paired. The separate ten comparison keeps the same targets, 5
 - The combined R4 review covered 9,528 distinct training views across alternatives, separate development panels and older validation inputs. It found no prohibited overlaps under those checks. The held test stayed closed. Paraphrases, semantic resemblance and pretraining exposure remain possible.
 - Keep credit records, raw data and captures outside the source repository. Screening supports internal review. Any release still needs its own rights, attribution, removal and memorization review.
 
-[Public dataset recipes](../../datasets/provenance.md) · [Worked example](abstention.md)
+[Public dataset recipes](../../datasets/README.md) · [Worked example](abstention.md)
+
+[Later experiments with practice and rehearsal](practice-and-rehearsal.md) · [Public R8 schedule](../../training/recipes/markdown-r8.md)
+
+---
+
+[Documentation](../../README.md) · [Research](../README.md) · [Reproducibility](../../reference/reproducibility.md)

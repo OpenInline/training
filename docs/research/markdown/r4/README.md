@@ -2,7 +2,7 @@
 
 [Research index](../../README.md) · [Experiment registry](../../experiments.md) · [Data design](../dataset-design.md#r4-paired) · [Scoring](../../../evaluation/checkpoint-selection.md)
 
-**Keep Paired step 78 as the factual reference and MD9 for retrieval.** We found a reproducible cost to asking the model to withhold more answers. Moving 216 stop examples from intact text to unresolved facts cost 31 supported suggestions out of 480 in each initialization. The model did get more decisions entirely right. Across two runs, the number of complete triples rose from 4 and 6 to 16 each, out of 240. No new intervention preserved all our development safeguards. We have no new Markdown default or evidence for transferring these objectives to Go.
+**For R4 comparisons, keep Paired step 78 as the factual reference and MD9 for retrieval.** We found a reproducible cost to asking the model to withhold more answers. Moving 216 stop examples from intact text to unresolved facts cost 31 supported suggestions out of 480 in each initialization. The model did get more decisions entirely right. Across two runs, the number of complete triples rose from 4 and 6 to 16 each, out of 240. No new intervention preserved all our development safeguards. These results did not warrant changing the Markdown default or transferring the objectives to Go.
 
 ![Selection results. More immediate stops on missing and conflicting facts came with more false silence and fewer exact supported answers.](decisions.svg)
 
@@ -65,9 +65,15 @@ We kept the full schedule when screening at 52. The three ten interventions show
 
 No identical training scenario had both missing and conflict variants. A third of conflict contrasts changed the record count. Agreeing duplicates appeared in 378 supported examples and zero unresolved examples. These are possible shortcuts. A useful next comparison would hold the stop budget fixed, use ordinary CE, vary authority independently of layout, and include missing, conflicting and agreeing records in the same scenario. Preserve independent evaluation material.
 
+[R5](../../../models/markdown/v0.1.0-rc1-7b.md#training-and-reproducibility) subsequently changed subject and source cues. [R6–R8](../practice-and-rehearsal.md) tested selection, practice and rehearsal. These studies changed several variables, leaving the isolated effect of layout open.
+
 ## Aggregate evidence
 
 - [Behavior](behavior.csv) gives raw panel counts and AUCs at 78 and 104. A selective stop requires both supported variants to avoid immediate EOS. Distinct successful briefs count at least one complete triple. The 120 simple diagnostics stay outside the supported denominator.
 - [Paired effects](effects.csv) contains candidate minus baseline by seed, two-start means and 95% bounds. Rates use percentage points (`pp`), margins and AUC use native units. [Transfer](transfer.csv) covers regular (880 supported), evidence (192 supported, 96 triples), natural (592) and reuse (120 pairs).
 - [Midpoint screens](screen.csv) include both prior controls and six seed-702 interventions. [Optimizer summaries](optimizer.csv) cover completed runs. A blank conditional choice means no eligible checkpoint.
 - [Per-update aggregates](updates.csv) and [natural validation loss](loss.csv) include paused fits only through step 52. Early control logs omit auxiliary fields. Compare unweighted CE across objectives. A total objective includes the listed increments and changes definition across recipes. No individual prompts, answers, source IDs or evaluation keys are included.
+
+---
+
+[Documentation](../../../README.md) · [Research](../../README.md) · [Reproducibility](../../../reference/reproducibility.md)

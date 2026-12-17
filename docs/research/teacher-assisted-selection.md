@@ -111,3 +111,7 @@ An experiment should compare a mined selection with a matched source-only select
 Freeze the comparison before fitting. On separate prompts, measure supported insertions, false silence, missing and conflicting stops, intact decisions, suffix duplication and correct responses to changed facts. Report both raw model output and editor-visible behavior. For prose, use blinded review by domain and allow useful alternative wording. Evaluate on fresh source groups before making a release claim. See the [evaluation protocol](../evaluation/checkpoint-selection.md).
 
 R6 changed just 216 training rows. This limits what we learned about more aggressive selection. R7 and R8 instead taught the student to answer different questions about the same fictional records. The [Go study](go/adapter-architecture.md#token-distillation) used a teacher distribution directly in the loss. These experiments test three different interventions. We report aggregate results and keep the raw teacher responses private.
+
+---
+
+[Documentation](../README.md) · [Research](README.md) · [Reproducibility](../reference/reproducibility.md)
