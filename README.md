@@ -2,7 +2,7 @@
 
 Train and evaluate local models that complete text at the cursor. [OpenInline](https://github.com/OpenInline/OpenInline) sends the text before and after a gap to a fill-in-the-middle (FIM) model. This repository contains the tools, data recipes and experiments behind our adapters for **Qwen2.5-Coder Base**.
 
-[Documentation](docs/README.md) · [First training run](docs/getting-started/first-training-run.md) · [Reproducibility](docs/reference/reproducibility.md)
+[Documentation](docs/README.md) · [First training run](docs/getting-started/first-training-run.md) · [Reproducibility](docs/reference/reproducibility.md) · [Research findings](docs/research/findings.md)
 
 ## Choose a model
 

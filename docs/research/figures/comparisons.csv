@@ -1,0 +1,25 @@
+chart,series,row,metric,denominator,count,better,runtime,source
+go-releases,1.5B,Base,exact,1536,454,higher,MLX 8-bit base,docs/models/go/v0.2.0.md
+go-releases,7B,Base,exact,1536,594,higher,MLX 8-bit base,docs/models/go/v0.2.0.md
+go-releases,1.5B,G06,exact,1536,538,higher,MLX 8-bit base,docs/models/go/v0.2.0.md
+go-releases,7B,G06,exact,1536,665,higher,MLX 8-bit base,docs/models/go/v0.2.0.md
+go-releases,1.5B,G07,exact,1536,574,higher,MLX 8-bit base,docs/models/go/v0.3.0.md
+go-releases,7B,G07,exact,1536,710,higher,MLX 8-bit base,docs/models/go/v0.3.0.md
+go-releases,1.5B,G08,exact,1536,617,higher,MLX 8-bit base,docs/models/go/v0.3.0.md
+go-releases,7B,G08,exact,1536,732,higher,MLX 8-bit base,docs/models/go/v0.3.0.md
+markdown-evidence,R5   /   Step 78,Supported exact,exact,192,144,higher,MLX 8-bit base,docs/models/markdown/v0.2.0.md
+markdown-evidence,R8   /   B104,Supported exact,exact,192,184,higher,MLX 8-bit base,docs/models/markdown/v0.2.0.md
+markdown-evidence,R5   /   Step 78,Unsupported offers ↓,visible,192,187,lower,MLX 8-bit base,docs/models/markdown/v0.2.0.md
+markdown-evidence,R8   /   B104,Unsupported offers ↓,visible,192,54,lower,MLX 8-bit base,docs/models/markdown/v0.2.0.md
+markdown-evidence,R5   /   Step 78,Formatting exact,exact,132,90,higher,MLX 8-bit base,docs/models/markdown/v0.2.0.md
+markdown-evidence,R8   /   B104,Formatting exact,exact,132,80,higher,MLX 8-bit base,docs/models/markdown/v0.2.0.md
+markdown-evidence,R5   /   Step 78,Useful writing,useful,72,46,higher,MLX 8-bit base,docs/models/markdown/v0.2.0.md
+markdown-evidence,R8   /   B104,Useful writing,useful,72,50,higher,MLX 8-bit base,docs/models/markdown/v0.2.0.md
+java-boundaries,Base,1.5B   Natural exact,exact,1482,474,higher,MLX 8-bit base,docs/models/java/v0.1.0.md
+java-boundaries,J4-B,1.5B   Natural exact,exact,1482,546,higher,MLX 8-bit base,docs/models/java/v0.1.0.md
+java-boundaries,Base,1.5B   Evidence exact,exact,144,39,higher,MLX 8-bit base,docs/models/java/v0.1.0.md
+java-boundaries,J4-B,1.5B   Evidence exact,exact,144,23,higher,MLX 8-bit base,docs/models/java/v0.1.0.md
+java-boundaries,Base,7B      Natural exact,exact,1482,577,higher,MLX 8-bit base,docs/models/java/v0.1.0.md
+java-boundaries,J4-B,7B      Natural exact,exact,1482,646,higher,MLX 8-bit base,docs/models/java/v0.1.0.md
+java-boundaries,Base,7B      Evidence exact,exact,144,84,higher,MLX 8-bit base,docs/models/java/v0.1.0.md
+java-boundaries,J4-B,7B      Evidence exact,exact,144,76,higher,MLX 8-bit base,docs/models/java/v0.1.0.md

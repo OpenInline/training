@@ -1,8 +1,8 @@
-# Java completion studies
+# Java completion boundaries from J1 to J4
 
 **The difficult decision is often where to stop.** Consider two illustrative insertions after `if (node == `. One condition needs only `null` before the existing closing parenthesis. Another needs `null || node.isEmpty()`. Always stopping after `null` fixes the first case at the cost of the second. Scoring the first token alone would miss the distinction.
 
-**Java FIM v0.1.0** uses J4-B. The [1.5B collection](https://huggingface.co/collections/OpenInline/openinline-java-fim-15b-6b22089f54f0c61b2a9d6ec0) uses step 160 and the [7B collection](https://huggingface.co/collections/OpenInline/openinline-java-fim-7b-6b2208a058650957d6c0ee15) uses step 320. Both include a LoRA, fused BF16, MLX 8-bit and 4-bit, and GGUF Q8_0 and Q4_K_M. The training selections and raw captures remain private.
+[Java v0.1.0 downloads and build guidance](../../models/java/v0.1.0.md) · [Experiment registry](../experiments.md)
 
 The [public FIM dataset](../../datasets/openinline-fim.md) supplies the source gaps. We built a separate 20,000-row mixture for each data recipe. The original Java 20k subset remains untested.
 
@@ -109,3 +109,7 @@ On 959 supported requests, [7B GGUF Q4_K_M](https://huggingface.co/OpenInline/Qw
 J3 and J4 changed which source locations the model saw and how they were scheduled. The J4 midpoint compares the two arms under a shared schedule. Earlier studies used different schedules. We cannot attribute every difference to teacher selection. Development results guide checkpoint choice. They do not substitute for independent evaluation or establish that a checkpoint is ready for distribution.
 
 [Experiment registry](../experiments.md) · [Evaluation protocol](../../evaluation/checkpoint-selection.md) · [Corpus inventory](../../datasets/corpus-v2.md)
+
+---
+
+[Documentation](../../README.md) · [Research](../README.md) · [Reproducibility](../../reference/reproducibility.md)

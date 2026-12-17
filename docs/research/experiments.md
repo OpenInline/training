@@ -1,12 +1,14 @@
 # Experiment registry
 
-**16 December 2026 · 50 completed fits through G07, J4 and R5 · [Later studies](#later-studies)** · [Training hardware](../getting-started/hardware.md) · [Dataset inventory](../datasets/corpus-v2.md) · [Deployment benchmarks](go/deployment.md)
+[Research findings](findings.md) · [Later schedules](#later-studies) · [Training hardware](../getting-started/hardware.md) · [Dataset inventory](../datasets/corpus-v2.md) · [Deployment benchmarks](go/deployment.md)
 
-[Go v0.3.0](../models/go/v0.3.0.md) uses G08 wide step 320 at both sizes. [Go v0.2.0](../models/go/v0.2.0.md) used G07 at 1.5B step 320 and 7B step 240. For Markdown, [v0.2.0](../models/markdown/v0.2.0.md) uses R8 T78 at 1.5B and B104 at 7B. The earlier R5 release used [1.5B step 52](../models/markdown/v0.1.0-rc1-1.5b.md) and [7B step 78](../models/markdown/v0.1.0-rc1-7b.md). Keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. These early references struggle to distinguish missing facts from answerable ones. See [R6–R8](markdown/practice-and-rehearsal.md) for later gains and the cost in useful suggestions.
+[Go v0.3.0](../models/go/v0.3.0.md) uses G08 wide step 320 at both sizes. [Go v0.2.0](../models/go/v0.2.0.md) used G07 at 1.5B step 320 and 7B step 240. For Markdown, [v0.2.0](../models/markdown/v0.2.0.md) uses R8 T78 at 1.5B and B104 at 7B. The earlier R5 release used [1.5B step 52](../models/markdown/v0.1.0-rc1-1.5b.md) and [7B step 78](../models/markdown/v0.1.0-rc1-7b.md). For historical comparisons, R4 Paired 78 was the supported-fact reference, MD9 tested literal reuse and R3 Mixed illustrated excessive silence. These early references struggle to distinguish missing facts from answerable ones. See [R6–R8](markdown/practice-and-rehearsal.md) for later gains and the cost in useful suggestions.
 
 ## Reading the tables
 
-The first 50 fits started from Qwen2.5-Coder Base. Rows count training examples, including explicit stops where present. Rank / layers gives the LoRA rank and number of final decoder blocks. Alpha was twice the rank. All fits targeted attention Q/K/V/O. In these first 50 fits, the 28-layer runs also targeted MLP gate, up and down projections. These fits used microbatches of two. Through R3 all used seed 702. R4 varied initialization while fixing the update order.
+The first ledger covers 50 completed fits through G07, J4 and R5. [Later schedules](#later-studies) include shared warm-ups and continuations. Counting them as independent fits would overstate the evidence.
+
+These 50 fits started from Qwen2.5-Coder Base. Rows count training examples, including explicit stops where present. Rank / layers gives the LoRA rank and number of final decoder blocks. Alpha was twice the rank. All fits targeted attention Q/K/V/O. In these first 50 fits, the 28-layer runs also targeted MLP gate, up and down projections. These fits used microbatches of two. Through R3 all used seed 702. R4 varied initialization while fixing the update order.
 
 Steps are completed optimizer updates. The outcome names the panel or denominator because the studies used different tasks and checkpoint rules. Compare models within a panel. An exact match, a reviewed usable answer and a confirmed behavioral pass measure different things. Checkpoint sweeps, discarded trials, adapter blends, conversions and replays do not add fits.
 
@@ -123,3 +125,7 @@ A stage can start from an earlier adapter and feed several experiments. This led
 | G08 | 7B | Wide, initialization 702 | 20,000 | 320 |
 
 In R7, L, N, M and R repeated A, J, F and G respectively at initialization 1702. R8 used the 702 parents. The T78 checkpoint was selected from a completed 104-update second stage. For G08 the first control is a reproduction of G07. The second seed changed initialization and kept the training order fixed.
+
+---
+
+[Documentation](../README.md) · [Research](README.md) · [Reproducibility](../reference/reproducibility.md)

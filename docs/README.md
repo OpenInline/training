@@ -11,7 +11,7 @@
 | Reproduce a result | [Check public coverage](reference/reproducibility.md) | [Estimate time and memory](getting-started/hardware.md) |
 | Build a dataset | [Choose sources](datasets/README.md) | [Provenance](datasets/provenance.md) · [Licensing](datasets/licensing.md) |
 | Compare checkpoints | [Choose an evaluation workflow](evaluation/README.md) | [Metrics](evaluation/metrics.md) · [Selection](evaluation/checkpoint-selection.md) |
-| Understand a training decision | [Research overview](research/README.md) | [All studies](research/experiments.md) |
+| Understand a training decision | [Key findings](research/findings.md) | [Research by question](research/README.md) · [All studies](research/experiments.md) |
 
 ## Guides by task
 

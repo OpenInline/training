@@ -88,15 +88,19 @@ We replayed the saved MLX streams, restoring one space only when decoding the co
 
 ## Reconstructing the data
 
-The [Markdown Practice release](../../models/markdown/v0.2.0.md#rebuild-the-training-inputs) contains 22,504 distinct fictional training requests. The regular mix combines 3,240 structured cases with 4,992 natural requests. Of the 1,664 full rehearsal slots, 832 reuse earlier practice rows. Concatenating unique rows would lose both order and repetitions.
+The [Markdown Practice release](../../training/recipes/markdown-r8.md) contains 22,504 distinct fictional training requests. The regular mix combines 3,240 structured cases with 4,872 natural gaps and 120 intact views. Of the 1,664 full rehearsal slots, 832 reuse earlier practice rows. Concatenating unique rows would lose both order and repetitions.
 
 | Stage | Unique fictional rows introduced | Presentations at T78 | Presentations at B104 |
 |---|---:|---:|---:|
 | Shuffled lookup practice | 18,432 | 18,432 | 18,432 |
-| Regular, including natural requests | 3,240 | 6,174 | 8,232 |
+| Regular, including gaps and intact views | 3,240 | 6,174 | 8,232 |
 | Rehearsal | 832 | 1,248 | 832 |
 | Total | 22,504 | 25,854 | 27,496 |
 
-T78 means the first 78 regular updates after 192 warm-up updates. B104 uses all 104 regular updates. The two checkpoints saw 92,000 and 105,886 supervised tokens respectively. Both used seed 702. The pinned Qwen2.5-Coder Base revisions were [1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/tree/df3ce67c0e24480f20468b6ef2894622d69eb73b) and [7B](https://huggingface.co/Qwen/Qwen2.5-Coder-7B/tree/0396a76181e127dfc13e5c5ec48a8cee09938b02). Training used frozen BF16 weights, FP32 factors, rank 16 and alpha 32 on attention and MLP projections across 28 blocks. Sum the masked cross-entropy over answers and terminal EOS, then divide by the supervised positions in the entire optimizer update. Regular microbatches contain two examples and practice batches contain eight.
+In the [public arrays](../../training/recipes/markdown-r8.md), J supplies both warm-ups. The 7B run called its warm-up W. The 1.5B T run uses the A schedule. T78 means the first 78 regular updates after 192 warm-up updates. B104 uses all 104 regular updates. The two checkpoints saw 92,000 and 105,886 supervised tokens respectively. Both used seed 702. The pinned Qwen2.5-Coder Base revisions were [1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/tree/df3ce67c0e24480f20468b6ef2894622d69eb73b) and [7B](https://huggingface.co/Qwen/Qwen2.5-Coder-7B/tree/0396a76181e127dfc13e5c5ec48a8cee09938b02). Training used frozen BF16 weights, FP32 factors, rank 16 and alpha 32 on attention and MLP projections across 28 blocks. Sum the masked cross-entropy over answers and terminal EOS, then divide by the supervised positions in the entire optimizer update. Regular microbatches contain two examples and practice batches contain eight.
 
 Two local rebuilds and a fresh download of Markdown Practice reproduced the ordered inputs byte for byte, including the 1,248 validation requests. The MIT package covers OpenInline's authored examples, manifests and reconstruction script. It references [OpenInline FIM](../../datasets/openinline-fim.md) and [Markdown Decisions](../../training/recipes/markdown-r4.md) separately. Natural text keeps its upstream terms. Teacher completions and evaluation answers are excluded from the training examples. The existing R4-public commands reproduce a different schedule. Rebuilding input arrays alone does not reproduce the weights.
+
+---
+
+[Documentation](../../README.md) · [Research](../README.md) · [Reproducibility](../../reference/reproducibility.md)

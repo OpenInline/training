@@ -1,4 +1,4 @@
-# Go G08 · Where to place LoRA adapters
+# Full-depth Go adapters and distillation (G08)
 
 **For a smaller adapter, try attention in every layer. For the highest observed source match, include the feed-forward projections too.** Both changes improved on the 1.5B control with two initializations. The extra gain from the feed-forward projections is less certain.
 
@@ -53,3 +53,7 @@ After the 1.5B replication, we trained one new 7B model with the wide configurat
 At matched step 240 the wider adapter added 21 exact suggestions. The screen selected step 320. Against the released G07 checkpoint it gained 54 and lost 32 correct insertions, a 1.43 percentage point improvement (95% owner bootstrap interval +0.08 to +2.69). Excluding similar-source requests left a gain of 1.38 points with the interval reaching zero. The last three checkpoints finished within one exact match of each other.
 
 On 21 intact continuation cases, immediate stops fell from 18 to 16 and one unwanted offer reached the editor. The later checkpoint still suggested text on all 72 missing-evidence requests. On the constructed grounding questions it matched 52 answers, down from 56 for G07 and 66 for base. A parseable completion can still refer to the wrong value. The [v0.3.0 release](../../models/go/v0.3.0.md) uses step 320 at both sizes, with initialization 1702 at 1.5B and 702 at 7B. Review the [4-bit comparisons](../../models/go/v0.3.0.md#format-comparison) before upgrading from [v0.2.0](../../models/go/v0.2.0.md).
+
+---
+
+[Documentation](../../README.md) · [Research](../README.md) · [Reproducibility](../../reference/reproducibility.md)
