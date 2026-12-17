@@ -6,7 +6,7 @@ Both [1.5B](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tre
 
 ## Build the mixed study
 
-Start with the [Python 3.12 environment](../../../README.md#quick-start). Run commands from the repository root. Use a fresh `OPENINLINE_DATA` directory if you want to preserve earlier builds. Keep it set throughout. Skip preparation steps for inputs you already have and run their verification commands.
+Start with the [Python 3.12 environment](../../getting-started/installation.md). Run commands from the repository root. Use a fresh `OPENINLINE_DATA` directory if you want to preserve earlier builds. Keep it set throughout. Skip preparation steps for inputs you already have and run their verification commands.
 
 ```sh
 make download-data download-validation

@@ -4,7 +4,7 @@
 
 **Go, Java and Markdown have completed fits using this collection.** [G08](../models/go/v0.3.0.md) and [G07](../models/go/v0.2.0.md) used a mixture of public Go rows and G06 examples. Markdown used the original `decisions-6k` selection and later variants. Java used custom selections of public FIM rows. The other four programming languages still have no completed fit from this collection.
 
-The [public dataset](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) is a filtered training edition with 283,282 default and 287,211 total examples. The larger inventory below describes the local parent collection. Its optional tasks and evaluation panels are excluded from the release. The [quick start](../../README.md#quick-start) uses separate historical Go and Markdown inputs.
+The [public dataset](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) is a filtered training edition with 283,282 default and 287,211 total examples. The larger inventory below describes the local parent collection. Its optional tasks and evaluation panels are excluded from the release. The [quick start](../getting-started/installation.md) uses separate historical Go and Markdown inputs.
 
 ## Inventory
 

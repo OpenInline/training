@@ -19,7 +19,7 @@ For Markdown FIM v0.2.0, [rebuild the R8 inputs](../../models/markdown/v0.2.0.md
 
 ## 1. Download the pinned inputs
 
-From the repository root, create the [Python 3.12 environment](../../../README.md#quick-start). The preparation steps need only `requirements.txt` and the tokenizer. Use a fresh directory under the ignored `data/` tree. Keep the source [terms and credits](https://huggingface.co/datasets/OpenInline/Markdown-Decisions/blob/294804040390f78853808f6e389fa7e356254cfe/ATTRIBUTION.md) with the reconstructed studies. MIT covers the original Markdown Decisions material. The external excerpts retain their own terms.
+From the repository root, create the [Python 3.12 environment](../../getting-started/installation.md). The preparation steps need only `requirements.txt` and the tokenizer. Use a fresh directory under the ignored `data/` tree. Keep the source [terms and credits](https://huggingface.co/datasets/OpenInline/Markdown-Decisions/blob/294804040390f78853808f6e389fa7e356254cfe/ATTRIBUTION.md) with the reconstructed studies. MIT covers the original Markdown Decisions material. The external excerpts retain their own terms.
 
 ```sh
 py=.venv/bin/python

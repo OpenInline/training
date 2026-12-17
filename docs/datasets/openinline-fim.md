@@ -8,7 +8,7 @@ For Markdown FIM v0.2.0, [rebuild the R8 inputs](../models/markdown/v0.2.0.md#re
 
 ## Download and reconstruct the published training rows
 
-Follow the [quick start](../../README.md#quick-start). Choose one configuration. The first command invokes the Hugging Face CLI for missing or damaged files. The others run offline.
+Follow the [quick start](../getting-started/installation.md). Choose one configuration. The first command invokes the Hugging Face CLI for missing or damaged files. The others run offline.
 
 ```sh
 make download-fim FIM_CONFIG=rust
