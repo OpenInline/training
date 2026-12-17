@@ -2,7 +2,7 @@
 
 **Research snapshot · 16 December 2026** · [Public recipes](../../DATASETS.md) · [Markdown results](markdown-practice.md) · [Evaluation methods](evaluation.md)
 
-**Go, Java and Markdown have completed fits using this collection.** Both [G07 sizes](../go-v0.2.0.md) used a mixture of public Go rows and G06 examples. Markdown used the original `decisions-6k` selection and later variants. Java used custom selections of public FIM rows. The other four programming languages still have no completed fit from this collection.
+**Go, Java and Markdown have completed fits using this collection.** [G08](../go-v0.3.0.md) and [G07](../go-v0.2.0.md) used a mixture of public Go rows and G06 examples. Markdown used the original `decisions-6k` selection and later variants. Java used custom selections of public FIM rows. The other four programming languages still have no completed fit from this collection.
 
 The [public dataset](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) is a filtered training edition with 283,282 default and 287,211 total examples. The larger inventory below describes the local parent collection. Its optional tasks and evaluation panels are excluded from the release. The [quick start](../../README.md#quick-start) uses separate historical Go and Markdown inputs.
 
@@ -12,7 +12,7 @@ A natural gap is an insertion removed from an existing source file. The three na
 
 | Language | Natural train | Natural validation | Natural held test | Optional train | Corpus v2 training evidence |
 |---|---:|---:|---:|---:|---|
-| Go | 65,346 | 2,070 | 4,510 | 10,000 | G07 mixture, 1.5B and 7B |
+| Go | 65,346 | 2,070 | 4,510 | 10,000 | G07 and G08 mixture, 1.5B and 7B |
 | Rust | 50,134 | 2,411 | 3,482 | 1,510 | No fit |
 | Python | 40,081 | 2,136 | 3,550 | 3,328 | No fit |
 | Java | 47,316 | 1,973 | 3,274 | 5,029 | [J1 through J4](java.md), custom mixtures |

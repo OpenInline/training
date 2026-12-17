@@ -1,6 +1,6 @@
 # Go FIM 7B v0.1.0-rc1
 
-This page records G06. See [Go FIM v0.2.0](go-v0.2.0.md) for current downloads and G07 results.
+This page records G06. See [Go FIM v0.3.0](go-v0.3.0.md) for current downloads or [v0.2.0](go-v0.2.0.md) for G07 results.
 
 [Current collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-7b-6b1dde33d5c4f52b0228a924) · [1.5B release](go-1.5b.md) · [Official oMLX results](go-deployment.md) · [Earlier experiments](results.md)
 

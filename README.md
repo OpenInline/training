@@ -2,16 +2,17 @@
 
 Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInline](https://github.com/OpenInline/OpenInline). The model sees text on both sides of an editor cursor and predicts the missing insertion. The same training code supports the 1.5B and 7B **Base** editions of Qwen2.5-Coder.
 
-[Go](docs/go-v0.2.0.md) · [Markdown](docs/markdown-v0.2.0.md) · [Java](docs/research/java.md) · [Plan training time and memory](docs/hardware.md) · [Browse the experiment registry](docs/research/experiments.md)
+[Go](docs/go-v0.3.0.md) · [Markdown](docs/markdown-v0.2.0.md) · [Java](docs/research/java.md) · [Plan training time and memory](docs/hardware.md) · [Browse the experiment registry](docs/research/experiments.md)
 
 | Recipe | Train | Validation | Evaluation |
 |---|---:|---:|---|
+| [Go G08](docs/go-v0.3.0.md) | 20,000 | 512 | Same G07 data and order, with both editor panels reused for development |
 | [Go G07](docs/go-v0.2.0.md) | 20,000 | 512 | 534 natural edits for selection and 1,536 for confirmation |
 | [Go G06](configs/go-20k.toml) | 20,000 | 453 | 257 development gaps and 582 final gaps from separate repositories |
 | [Markdown](configs/markdown-10k.toml) | 10,200 | 450 | Developer documentation, notes and reports, including paired prompts |
 | [Markdown R4-public](docs/r4-public.md) | 8,232 per arm | 1,248 | 1,080 selection prompts across 60 briefs for Paired and ten |
 
-**[Go FIM v0.2.0](docs/go-v0.2.0.md)** uses G07. On 1,536 natural validation edits, [1.5B step 320](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tree/v0.2.0) improved from 538 to 574 exact insertions over G06. [7B step 240](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Go-FIM-LoRA/tree/v0.2.0) improved from 665 to 710. Both sizes are available as adapters or standalone checkpoints.
+**[Go FIM v0.3.0](docs/go-v0.3.0.md)** uses G08 step 320 at both sizes. On 1,536 natural validation edits, exact matches rose from 574 to 617 at 1.5B and from 710 to 732 at 7B with separate adapters on MLX 8-bit bases. Prefer 8-bit when memory permits. Both 7B 4-bit builds trailed v0.2.0 on the [smaller mixed panel](docs/go-v0.3.0.md#format-comparison). Review conditions and identifiers carefully.
 
 **[Markdown FIM v0.2.0](docs/markdown-v0.2.0.md)** uses R8. Choose 7B B104 for general drafting or 1.5B T78 for a smaller download. On 192 unresolved fields the 7B adapter on MLX 8-bit reduced unsupported offers from 187 to 54 against R5. It also filled fewer formatting gaps exactly. Review insertions before accepting them.
 
@@ -25,7 +26,7 @@ Train and evaluate experimental fill-in-the-middle (FIM) adapters for [OpenInlin
 
 [Markdown Practice](https://huggingface.co/datasets/OpenInline/Markdown-Practice/tree/849b9c6a11ad66fa0118664ff63d9aac7551fe97) adds 22,504 fictional training requests. [Reconstruct both R8 schedules](docs/markdown-v0.2.0.md#rebuild-the-training-inputs) using its manifests, Markdown Decisions and OpenInline FIM.
 
-[OpenInline FIM on Hugging Face](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) provides 287,211 training examples across seven languages. The default configuration includes 283,282. [Download, verify and prepare a Rust experiment](docs/openinline-fim.md). This is a filtered selection from Corpus v2. G07 combines the Go shard with selected G06 examples. The original G06 and 10,200-row Markdown recipes use separate sources.
+[OpenInline FIM on Hugging Face](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) provides 287,211 training examples across seven languages. The default configuration includes 283,282. [Download, verify and prepare a Rust experiment](docs/openinline-fim.md). This is a filtered selection from Corpus v2. G07 and G08 combine the Go shard with selected G06 examples. The original G06 and 10,200-row Markdown recipes use separate sources.
 
 [Markdown Decisions on Hugging Face](https://huggingface.co/datasets/OpenInline/Markdown-Decisions) supplies 3,456 fictional examples and a separate development panel. [Rebuild R4-public Paired and ten](docs/r4-public.md) with natural writing from OpenInline FIM. Each study has 8,232 training examples. The public recipes use replacements for material excluded from the release.
 
@@ -69,6 +70,7 @@ Run `make test-docs` to check local Markdown links, headings and table widths of
 - [Instrumented inference](docs/inference.md) records first-token probabilities and replays editor decisions locally.
 - [Dataset provenance](DATASETS.md) describes source selection, license screening and holdouts.
 - [Rebuild Markdown v0.2.0 inputs](docs/markdown-v0.2.0.md#rebuild-the-training-inputs) covers the two stages, intentional revisits and selected checkpoints.
+- [Go v0.3.0 data and settings](docs/go-v0.3.0.md#training-data-and-settings) explains the shared G07 data and wider adapter.
 - [Reproduce Go v0.2.0](docs/go-g07.md) covers the G07 mixture, optimizer schedule and released checkpoints.
 - [Original 6,000-example Go pilot](docs/pilot.md) retains the smaller workflow and `make pilot`.
 

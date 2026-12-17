@@ -10,6 +10,10 @@ See the [Corpus v2 inventory](docs/research/corpus-v2.md) for the seven-language
 
 [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions) contains original training scenarios, ordered study manifests and 1,080 development prompts. The [R4-public guide](docs/r4-public.md) combines those scenarios with five Markdown shards from OpenInline FIM. Keep the FIM attributions with the reconstructed studies. The separate 10,200-row recipe below uses different sources.
 
+## Go G08
+
+[Go FIM v0.3.0](docs/go-v0.3.0.md) reuses the [G07 mixture](#go-g07) and optimizer groups. Both selected checkpoints consumed all 20,000 rows through update 320. The 7B package therefore covers 4,984 more training examples than its predecessor. Use the [existing preparation and verification commands](docs/go-g07.md#build-the-mixed-study). No additional dataset is required.
+
 ## Go G07
 
 [Go FIM v0.2.0](docs/go-v0.2.0.md) combines 18,063 training gaps from the direct Go shard of [OpenInline-FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) with 1,937 from G06. The selection spans 3,674 projects. The direct shard starts at four answer tokens. Retaining 800 two-token and 1,050 three-token gaps plus 87 longer examples filled the deficits in the G06 length distribution. Lengths exclude EOS.

@@ -1,6 +1,6 @@
 # Choosing a Go checkpoint for oMLX
 
-**G06 measurements.** For the current models, see [G07 downloads and validation](go-v0.2.0.md). The timings below apply to the earlier weights.
+**G06 measurements.** For the current models, see [G08 downloads and validation](go-v0.3.0.md). The timings below apply to the earlier weights.
 
 [1.5B release](go-1.5b.md) · [7B release candidate](go-7b.md) · [OpenInline performance guide](https://github.com/OpenInline/OpenInline/blob/369110779fcbbcb8932c63db6171bcec050e54e6/docs/performance/go-fim.md)
 

@@ -1,5 +1,7 @@
 # Reproduce the Go v0.2.0 training recipe
 
+For [Go v0.3.0](go-v0.3.0.md#training-data-and-settings), use the mixed study preparation below. The G07 training and checkpoint selection commands reproduce the earlier adapter configuration.
+
 Both [1.5B](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tree/v0.2.0) and [7B](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Go-FIM-LoRA/tree/v0.2.0) use G07. You can rebuild the ordered training data, loss validation, attribution and optimizer schedule from public inputs. The editor panels used for checkpoint selection and confirmation remain private. A new fit can differ numerically from the published weights.
 
 ## Build the mixed study

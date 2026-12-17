@@ -2,7 +2,7 @@
 
 [Training instructions](../TRAINING.md) · [Experiment registry](research/experiments.md) · [Go inference benchmarks](go-deployment.md)
 
-For a 6,000-row Markdown experiment on our **Mac Studio M5 Ultra with 256 GB of unified memory**, the 7B attention-only fit took about 16 minutes. Full-depth attention and MLP fits took about 25 minutes. The 20,000-row Go 7B release fit took about 1 hour 48 minutes. Use these measurements to plan a first run. They are single-machine observations with different data and validation schedules.
+For a 6,000-row Markdown experiment on our **Mac Studio M5 Ultra with 256 GB of unified memory**, the 7B attention-only fit took about 16 minutes. Full-depth attention and MLP fits took about 25 minutes. The 20,000-row Go 7B G06 fit took about 1 hour 48 minutes. Use these measurements to plan a first run. They are single-machine observations with different data and validation schedules.
 
 In the [Go G08 study](research/go-capacity.md), the 7B fit with attention and MLP adapters across 28 blocks took 2 hours 38 minutes to run 320 updates on the Studio. It used the same 20,000-example G07 schedule. That timing excludes the later serial checkpoint comparisons.
 
@@ -26,6 +26,8 @@ The timer below is the last validation entry in each fit log, rounded to the nea
 
 | Fit | Base | Rows | Supervised tokens | Updates | Trainable parameters | Fit timer |
 |---|---|---:|---:|---:|---:|---:|
+| [Go G08](go-v0.3.0.md) | 1.5B | 20,000 | 305,884 | 320 | 18,464,768 | 1h 01m 30s |
+| [Go G08](go-v0.3.0.md) | 7B | 20,000 | 305,884 | 320 | 40,370,176 | 2h 38m 26s |
 | [Go G07](go-v0.2.0.md) | 1.5B | 20,000 | 305,884 | 320 | 1,867,776 | 32m 10s |
 | [Go G07](go-v0.2.0.md) | 7B | 20,000 | 305,884 | 320 | 4,325,376 | 1h 29m 09s |
 | Go G06 | 1.5B | 20,000 | 305,884 | 320 | 1,867,776 | 37m 01s |
@@ -38,7 +40,7 @@ The timer below is the last validation entry in each fit log, rounded to the nea
 | Markdown R3 A | 7B | 6,000 | 50,893 | 92 | 4,325,376 | 15m 24s |
 | Markdown R3 B | 7B | 6,000 | 50,893 | 92 | 40,370,176 | 25m 06s |
 
-G07 validated every 80 updates. Both timers cover all 320 updates, including the final 80 after the selected 7B checkpoint. We subtracted 3,173 seconds of deliberate suspension from the 7B timer. Including setup, the two training phases took 33m 04s at 1.5B and 1h 30m 14s at 7B, excluding suspensions and the midpoint evaluation.
+G08 and G07 validated every 80 updates. Both G07 timers cover all 320 updates, including the final 80 after the selected 7B checkpoint. We subtracted 3,173 seconds of deliberate suspension from the 7B timer. Including setup, the two training phases took 33m 04s at 1.5B and 1h 30m 14s at 7B, excluding suspensions and the midpoint evaluation.
 
 Supervised tokens include EOS. Prompt tokens and padding still cost compute. Sequence length, layers receiving gradients, validation frequency and checkpoint I/O all influence elapsed time. G06 validated every 64 updates on 1.5B and every 160 on 7B. A comparison by row count alone would miss these differences.
 

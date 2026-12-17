@@ -1,6 +1,6 @@
 # Go FIM 1.5B v0.1.0
 
-This page records G06. See [Go FIM v0.2.0](go-v0.2.0.md) for current downloads and G07 results.
+This page records G06. See [Go FIM v0.3.0](go-v0.3.0.md) for current downloads or [v0.2.0](go-v0.2.0.md) for G07 results.
 
 [Current collection](https://huggingface.co/collections/OpenInline/openinline-go-fim-15b-6b1d998a0118c08cae07283f) · [Training instructions](../TRAINING.md) · [Data selection](../DATASETS.md) · [Benchmark guide](../benchmarks/README.md) · [Official oMLX results](go-deployment.md)
 
