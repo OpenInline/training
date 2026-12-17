@@ -1,10 +1,10 @@
 # Corpus v2 · Seven-language dataset inventory
 
-**Research snapshot · 16 December 2026** · [Public recipes](provenance.md) · [Markdown results](../research/markdown/practice-and-rehearsal.md) · [Evaluation methods](../evaluation/checkpoint-selection.md)
+**Research snapshot · 16 December 2026** · [Public recipes](README.md) · [Markdown results](../research/markdown/practice-and-rehearsal.md) · [Evaluation methods](../evaluation/checkpoint-selection.md)
 
 **Go, Java and Markdown have completed fits using this collection.** [G08](../models/go/v0.3.0.md) and [G07](../models/go/v0.2.0.md) used a mixture of public Go rows and G06 examples. Markdown used the original `decisions-6k` selection and later variants. Java used custom selections of public FIM rows. The other four programming languages still have no completed fit from this collection.
 
-The [public dataset](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) is a filtered training edition with 283,282 default and 287,211 total examples. The larger inventory below describes the local parent collection. Its optional tasks and evaluation panels are excluded from the release. The [quick start](../getting-started/installation.md) uses separate historical Go and Markdown inputs.
+The [public dataset](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) is a filtered training edition with 283,282 default and 287,211 total examples. The larger inventory below describes the local parent collection. Its optional tasks and evaluation panels are excluded from the release. The [first training run](../getting-started/first-training-run.md) uses separate historical Go and Markdown inputs.
 
 ## Inventory
 
@@ -75,3 +75,7 @@ For each programming language, compare an unadapted base and a fresh natural `6k
 Additional cursor positions and authored controls bring the main evaluation to 25,638 validation requests and 55,480 held requests. Several requests can share one source. Keep linked variants together when estimating uncertainty. Use validation for development and keep the held test sealed until the comparison is fixed.
 
 For Markdown, compare `closed-6k` with `decisions-6k` to estimate what changed when explicit factual decisions replaced some intact and natural examples. Review documentation, notes and reports separately. Track [correct stops and false silence](../research/markdown/abstention.md) alongside exact answers. A completed fit alone cannot establish that a mix improves the editor.
+
+---
+
+[Documentation](../README.md) · [Datasets](README.md)

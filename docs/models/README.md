@@ -29,7 +29,7 @@ An insertion of one space followed by `b` would produce `return a + b;`. Preserv
 
 Pin the version shown on the language page and use a new directory. The release examples use the Hugging Face CLI and `shasum`. For a complete repository download, run the checksum command from inside the downloaded directory. On Linux, `sha256sum -c SHA256SUMS` is an alternative. A partial GGUF download can only be checked against the entries you fetched.
 
-[How we evaluate builds](../datasets/provenance.md#distribution-review) · [Licensing and credits](../datasets/provenance.md#distribution-review)
+[How we evaluate builds](../evaluation/release-validation.md) · [Licensing and credits](../datasets/licensing.md)
 
 ---
 

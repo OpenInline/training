@@ -1,0 +1,33 @@
+# Contributing to OpenInline Training
+
+Start with the [documentation](docs/README.md) and the [experiment registry](docs/research/experiments.md). A small reproducible case with a fictional prompt is often the most useful starting point for a completion issue.
+
+## Check a change
+
+From the repository root, run the offline documentation and decision checks with Python 3.12.
+
+```sh
+make test-docs PYTHON=python3.12
+make test-decisions PYTHON=python3.12
+```
+
+For trainer or evaluation changes, [install the training dependencies](docs/training/README.md#1-install-and-check-the-trainer) and run the full suite. Check the JavaScript bridges with Node.js 22.
+
+```sh
+make test
+node --check benchmarks/replay.cjs
+node --check benchmarks/instrument.cjs
+```
+
+Use synthetic fixtures. Keep weights, access tokens, generated answers, raw training examples and private evaluation data out of commits and issues.
+
+## Report an experiment
+
+- State the question, control, changed variable and any differences in compute or data order. Include the base revision, training seed, size, configuration and checkpoint rule.
+- Name the runtime, quantization, editor revision, panel and denominator. Distinguish a reference match from a suggestion judged useful. Report lost answers and unwanted offers alongside gains.
+- For new data, document the source revision, terms, attribution, transformations and separation checks. Preserve old manifests and use a new selection for changed rows.
+- Add the result to the [research index](docs/research/README.md) or [registry](docs/research/experiments.md) as appropriate. Include inconclusive results when they change a decision.
+
+## Update a release guide
+
+Keep the current choice on the language landing page. Put tagged downloads, checksums, comparisons and warnings in the versioned release page. Update the [coverage table](docs/reference/reproducibility.md) when public inputs or tooling change. See [release validation](docs/evaluation/release-validation.md) for the checks behind a release.

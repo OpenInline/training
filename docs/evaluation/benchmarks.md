@@ -1,4 +1,8 @@
-# Measuring FIM insertions
+# Replay the public HTTP benchmarks
+
+[Choose an evaluation workflow](README.md) · [Metric definitions](metrics.md)
+
+This suite uses OpenInline 0.6.0. Its historical `go-final` panel has since informed development. Use a fresh, independent panel for new confirmation claims.
 
 Measure the text the editor would insert. Do the same replay for the plain base and each compatible adapter. Use one model route per run, serial requests, temperature zero, a fixed server configuration and an empty output directory. Keep prompt caching disabled for comparisons with the [Go 1.5B release](../models/go/v0.1.0-1.5b.md) and [earlier experiments](../archive/early-experiments.md).
 
@@ -14,7 +18,7 @@ Report exact answers, wrong visible text and false silence over all supported pr
 
 ## Setup
 
-Start in the training repository with the [Python dependencies](../../README.md) installed. Install Node.js 22, npm and Go with `gofmt`. Use a separate checkout of the extension. The replay loads the JavaScript completion processor from the pinned build. It checks module and benchmark hashes in [extension.json](../../benchmarks/extension.json) before running.
+Start in the training repository with the [Python dependencies](../getting-started/installation.md) installed. Install Node.js 22, npm and Go with `gofmt`. Use a separate checkout of the extension. The replay loads the JavaScript completion processor from the pinned build. It checks module and benchmark hashes in [extension.json](../../benchmarks/extension.json) before running.
 
 ```sh
 git clone https://github.com/OpenInline/OpenInline.git ../openinline-bench
@@ -68,3 +72,7 @@ The capture directory contains the model ID, responses, summary and pending case
 ```
 
 Re-scoring is offline. The score binds each review to the inserted text by hash. Until pending reaches zero, usable and wrong earlier matches are partial counts. An earlier match is an insertion found at word boundaries in the preceding text, allowing outer backticks and a final period to differ. Useful retrieval and harmful copying should be reported separately. Pair scores require two exact matches. Neither metric estimates developer acceptance or rules out memorization of training material.
+
+---
+
+[Documentation](../README.md) · [Evaluation](README.md) · [Glossary](../reference/glossary.md)

@@ -12,7 +12,7 @@ All three languages have **1.5B and 7B** releases. Choose a LoRA to switch langu
 |---|---|---|
 | [Go](docs/models/go/README.md) | [v0.3.0](docs/models/go/v0.3.0.md) | Prefer 8-bit when it fits. Both 7B 4-bit builds lost ground on a mixed set of edits. |
 | [Markdown](docs/models/markdown/README.md) | [v0.2.0](docs/models/markdown/v0.2.0.md) | Choose 7B for drafting. Both sizes guess fewer missing facts but leave more formatting gaps blank. |
-| [Java](docs/models/java/README.md) | [v0.1.0](docs/research/java/completion-boundaries.md) | Both sizes recover more source text than base. Review comparisons and null checks carefully. |
+| [Java](docs/models/java/README.md) | [v0.1.0](docs/models/java/v0.1.0.md) | Both sizes recover more source text than base. Review comparisons and null checks carefully. |
 
 [Compare formats](docs/models/README.md) · [Browse Hugging Face](https://huggingface.co/OpenInline) · [Use the extension](https://github.com/OpenInline/OpenInline)
 
@@ -22,7 +22,7 @@ All three languages have **1.5B and 7B** releases. Choose a LoRA to switch langu
 |---|---|---|
 | [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) | 287,211 natural gaps across seven languages, including 283,282 in the default configuration | [Prepare a Rust split](docs/datasets/openinline-fim.md#prepare-a-rust-experiment) |
 | [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions) | 3,456 fictional examples and a separate development panel | [Compare two ways to teach stopping](docs/training/recipes/markdown-r4.md) |
-| [Markdown Practice](https://huggingface.co/datasets/OpenInline/Markdown-Practice) | 22,504 fictional requests and the order for two training stages | [Rebuild the Markdown release inputs](docs/models/markdown/v0.2.0.md#rebuild-the-training-inputs) |
+| [Markdown Practice](https://huggingface.co/datasets/OpenInline/Markdown-Practice) | 22,504 fictional requests and the order for two training stages | [Rebuild the Markdown release inputs](docs/training/recipes/markdown-r8.md) |
 
 ## Quick start
 
@@ -40,6 +40,6 @@ To train an adapter, [install the preparation tools](docs/getting-started/instal
 - [When should the model stay silent?](docs/research/markdown/practice-and-rehearsal.md) Practicing factual decisions helped Markdown, with a cost to formatting.
 - [When is a completion finished?](docs/research/java/completion-boundaries.md) Getting the first token right can still leave a broken condition.
 
-[Evaluation tools](docs/evaluation/benchmarks.md) · [Experiment registry](docs/research/experiments.md)
+[Evaluation tools](docs/evaluation/README.md) · [Experiment registry](docs/research/experiments.md) · [Contributing](CONTRIBUTING.md)
 
-[MIT](LICENSE) covers the software. OpenInline model contributions use Apache 2.0. [Dataset terms](docs/datasets/provenance.md#distribution-review) vary by source.
+[MIT](LICENSE) covers the software. OpenInline model contributions use Apache 2.0. [Dataset terms](docs/datasets/licensing.md) vary by source.

@@ -1,4 +1,8 @@
-# Comparing checkpoints without rewarding silence
+# Checkpoint selection and uncertainty
+
+[Metric definitions](metrics.md) · [Release validation](release-validation.md)
+
+The detailed selectors below belong to R3 and R4. For later decisions, compare [G07 loss and editor matches](../training/recipes/go-g07.md#explicit-training-and-midpoint-review), [R8 writing and evidence](../research/markdown/practice-and-rehearsal.md#r8-corrections-and-incomplete-values) and [Java stopping and repetition](../research/java/completion-boundaries.md).
 
 ## Freeze the decision before replay
 
@@ -28,3 +32,7 @@ Show a second comparison on prompts where both models offered text. It helps dis
 For natural prose, sample across documentation, notes and reports. Blind reviewers to model identity and distinguish useful as written, useful with edits and incorrect. Track copying, unsupported claims, overwritten text and damaged suffixes separately. Exact reference matches and overlap flags are insufficient to establish preference.
 
 [Public replay guide](benchmarks.md) · [R3 results](../research/markdown/completion-quality.md)
+
+---
+
+[Documentation](../README.md) · [Evaluation](README.md) · [Glossary](../reference/glossary.md)

@@ -2,7 +2,7 @@
 
 Reproduce the 6,000-example Go fill-in-the-middle pilot for [OpenInline](https://github.com/OpenInline/OpenInline). The intended base is [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/tree/df3ce67c0e24480f20468b6ef2894622d69eb73b). The experiment asks whether more correct suggestions can arrive within 250 ms.
 
-The data pilot runs without model weights. A separate command downloads or verifies the optional Base checkpoint. None of these commands starts training.
+The data pilot runs without model weights. A separate command downloads or verifies the optional Base checkpoint. Only the explicit execution command at the end launches a fit.
 
 ## Quick start
 
@@ -56,10 +56,9 @@ Without Make, use `.venv/bin/python scripts/download.py data`, `scripts/prepare.
 | `licenses.txt` | Exact-commit license and NOTICE records for the selected repositories |
 | `summary.json` | Counts by gap type and license, token totals and maximum length |
 
-Keep both the data and model directories local. Read [dataset selection, commercial-use considerations and limits](../datasets/provenance.md) before using the pilot. See the [OpenInline benchmarks](https://github.com/OpenInline/OpenInline/tree/main/benchmarks) for the evaluation harness.
+Keep both the data and model directories local. Read [dataset selection, commercial-use considerations and limits](pilot-provenance.md) before using the pilot. See the [OpenInline benchmarks](https://github.com/OpenInline/OpenInline/tree/main/benchmarks) for the evaluation harness.
 
 The [MIT license](../../LICENSE) covers the repository software, including the prompt logic adapted from OpenInline. Downloaded artifacts and generated examples retain their upstream terms.
-
 
 ## Training the original pilot
 
@@ -76,3 +75,7 @@ The [original recipe](../../configs/go-001.toml) uses rank 8 and eight layers. T
 ```sh
 .venv/bin/python scripts/train.py --execute --output outputs/go-001
 ```
+
+---
+
+[Documentation](../README.md) · [Archive](README.md)

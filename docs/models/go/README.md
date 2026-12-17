@@ -8,7 +8,7 @@
 
 | Release | What changed | Reproduction |
 |---|---|---|
-| [v0.3.0](v0.3.0.md) | Attention and MLP adapters in all 28 blocks | [G08 inputs and schedule](v0.3.0.md#training-data-and-settings) |
+| [v0.3.0](v0.3.0.md) | Attention and MLP adapters in all 28 blocks | [G08 inputs and schedule](../../training/recipes/go-g08.md) |
 | [v0.2.0](v0.2.0.md) | Combined public FIM gaps with short examples from G06 | [G07 fit](../../training/recipes/go-g07.md) |
 | [1.5B v0.1.0](v0.1.0-1.5b.md) · [7B v0.1.0-rc1](v0.1.0-rc1-7b.md) | Revised source selection | [G06 defaults](../../training/recipes/go-g06.md) |
 

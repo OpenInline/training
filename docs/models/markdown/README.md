@@ -11,7 +11,7 @@ For documents dominated by tables and lists, keep the earlier version available.
 | [v0.2.0](v0.2.0.md) | 1.5B T78 and 7B B104 | Lookup practice followed by regular training with rehearsal |
 | [1.5B v0.1.0-rc1](v0.1.0-rc1-1.5b.md) · [7B v0.1.0-rc1](v0.1.0-rc1-7b.md) | R5 steps 52 and 78 | Selected for everyday drafting |
 
-[Rebuild R8 inputs](v0.2.0.md#rebuild-the-training-inputs) · [Study stopping with R4-public](../../training/recipes/markdown-r4.md)
+[Rebuild R8 inputs](../../training/recipes/markdown-r8.md) · [Study stopping with R4-public](../../training/recipes/markdown-r4.md)
 
 ---
 

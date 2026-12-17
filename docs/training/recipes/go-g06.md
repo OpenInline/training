@@ -1,6 +1,6 @@
 # Go G06 · Prepare the 20,000-row baseline
 
-[Installation](../../getting-started/installation.md) · [Source selection](../../datasets/provenance.md#go-20000-examples) · [G07 mixture](go-g07.md)
+[Installation](../../getting-started/installation.md) · [Source selection](../../datasets/provenance.md#historical-go-g06) · [G07 mixture](go-g07.md)
 
 Use G06 for the default Go trainer or as the first input to G07 and G08. The builder replaces 100 gaps from the earlier G04 selection. Set `OPENINLINE_DATA` to a fresh directory first if you need to preserve a previous `go-20k/` build.
 

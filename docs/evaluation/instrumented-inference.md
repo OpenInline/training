@@ -94,3 +94,7 @@ Supply UTF-8 JSONL with one cursor per line and exactly three fields. Keep expec
 In an isolated Apple silicon environment with compatible `mlx` and `mlx-lm` packages plus the training dependencies, add `--mlx-base /path/to/local-q8` to preflight and capture. With `--execute` this path can use the GPU. The CPU default never imports MLX. No backend silently substitutes for another.
 
 Use an unadapted affine 8-bit conversion with group size 64 and the original tokenizer. Check the conversion against your own conversion receipt. Preflight validates architecture and tokenizer, inventories local shards and binds them to the plan. It cannot infer the source revision from quantized weights alone. Each process applies one static adapter directly to the requested projections. Keep CPU and MLX comparisons separate. For a backend comparison, start with identical requests and examine token IDs, margins and visible text before comparing aggregate scores.
+
+---
+
+[Documentation](../README.md) · [Evaluation](README.md) · [Glossary](../reference/glossary.md)

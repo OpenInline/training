@@ -2,7 +2,7 @@
 
 [Trainer](README.md) · [Full-depth settings](../../configs/markdown-full.toml) · [Offline scoring](#score-editor-decisions)
 
-For the released Markdown v0.2.0 models, [reconstruct the ordered R8 inputs](../models/markdown/v0.2.0.md#rebuild-the-training-inputs). The local examples below use a different, single-stage workflow.
+For the released Markdown v0.2.0 models, [reconstruct the ordered R8 inputs](recipes/markdown-r8.md). The local examples below use a different, single-stage workflow.
 
 Use this path to study short factual answers, intact cursors and missing evidence on your own reviewed data. The standard Go and Markdown recipes retain their original manifests and reject empty targets. This guide describes the interfaces for new experiments. It does not include the historical research corpora, editor captures or adapters.
 
@@ -114,3 +114,7 @@ Earlier steps win remaining ties. The R4 simple diagnostic is outside the covera
 ## Paused studies
 
 The [R4 research tools](objectives.md) add separate initialization and ordering controls, opt-in objectives, planned pause and resume, paired intervals, midpoint review and a secondary selection rule. The commands above retain their original behavior.
+
+---
+
+[Documentation](../README.md) · [Training](README.md) · [Command reference](../reference/commands.md)

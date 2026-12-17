@@ -2,7 +2,7 @@
 
 [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions/tree/294804040390f78853808f6e389fa7e356254cfe) · [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) · [Historical results](../../research/markdown/r4/README.md)
 
-For Markdown FIM v0.2.0, [rebuild the R8 inputs](../../models/markdown/v0.2.0.md#rebuild-the-training-inputs). The earlier v0.1.0-rc1 candidates used [R5 step 52 for 1.5B](../../models/markdown/v0.1.0-rc1-1.5b.md) and [step 78 for 7B](../../models/markdown/v0.1.0-rc1-7b.md). R5 changed 942 authored examples and the order of selected stops, so these commands reproduce the earlier studies only.
+For Markdown FIM v0.2.0, [rebuild the R8 inputs](markdown-r8.md). The earlier v0.1.0-rc1 candidates used [R5 step 52 for 1.5B](../../models/markdown/v0.1.0-rc1-1.5b.md) and [step 78 for 7B](../../models/markdown/v0.1.0-rc1-7b.md). R5 changed 942 authored examples and the order of selected stops, so use this guide for the public R4 variants only.
 
 **Start with Paired and ten.** Each study has 444 immediate end-of-sequence (EOS) targets. In 216 of those positions, Paired shows intact text while ten asks for a fact with missing or conflicting evidence. The comparison asks whether the model learns to withhold unsupported suggestions without going silent on answerable gaps.
 
@@ -129,3 +129,7 @@ This prints a plan. Use the guide's [capture](../../evaluation/instrumented-infe
 Repeat at 78 and use the [selection rules](../objectives.md#choose-on-selection-only) to report checkpoint choices separately. Score visible exact answers and silence on 480 supported prompts, immediate EOS on 240 intact and 120 each missing and conflict prompts, and complete triples. The 120 simple controls are separate. The 1,080 prompts share 60 briefs. The comparison resamples whole briefs.
 
 The 1,248 natural validation examples include 616 documentation gaps, 616 reports and only 16 notes. Compare losses within this edition. The historical secondary cutoff of 1.95 has no calibration on this split. The public panel has already informed checkpoint selection. It cannot establish independent performance. Confirmation, reserve and held-test data stay outside this workflow.
+
+---
+
+[Documentation](../../README.md) · [Training](../README.md) · [Command reference](../../reference/commands.md)

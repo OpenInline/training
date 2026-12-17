@@ -1,4 +1,4 @@
-# Paused Markdown studies and paired comparisons
+# Markdown objectives, pauses and paired screening
 
 [Prepare labeled data](custom-datasets.md) · [Instrumented capture](../evaluation/instrumented-inference.md) · [Evaluation design](../evaluation/checkpoint-selection.md)
 
@@ -99,3 +99,7 @@ Compare matched steps with the first capture as control. Each additional pair re
 ```
 
 Pin the completed metrics file before comparison. The report preserves the original 408-visible rule and adds the secondary rule. Eligible steps need at least 317 exact and 456 visible supported insertions, 230 intact stops and natural validation CE at most 1.95. Rank by the weaker triple class, distinct successful briefs, total triples, weaker selective stop class, supported exact, all four supported correct and earlier step. No qualifying step gives a null choice. Always report fixed 104 and sensitivity 78 separately. Freeze choices before consulting historical panels. Keep the independent reserve and held test sealed.
+
+---
+
+[Documentation](../README.md) · [Training](README.md) · [Command reference](../reference/commands.md)

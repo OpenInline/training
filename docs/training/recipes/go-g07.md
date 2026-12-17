@@ -1,6 +1,6 @@
-# Reproduce the Go v0.2.0 training recipe
+# Go G07 · Reproduce the v0.2.0 recipe
 
-For [Go v0.3.0](../../models/go/v0.3.0.md#training-data-and-settings), use the mixed study preparation below. The G07 training and checkpoint selection commands reproduce the earlier adapter configuration.
+For [Go v0.3.0](go-g08.md), use the mixed study preparation and schedule check below. The G07 training and checkpoint selection commands reproduce the earlier adapter configuration.
 
 Both [1.5B](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tree/v0.2.0) and [7B](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Go-FIM-LoRA/tree/v0.2.0) use G07. You can rebuild the ordered training data, loss validation, attribution and optimizer schedule from public inputs. The editor panels used for checkpoint selection and confirmation remain private. A new fit can differ numerically from the published weights.
 
@@ -26,7 +26,7 @@ The [selector](../../../scripts/g07.py) reads only the original G06 training fil
 - Match the original histogram of answer lengths before EOS. Prefer public rows in each bucket. Fill deficits with G06 rows of that length. Order candidates and the final selection by SHA-256 of `g07-v1|` followed by the hexadecimal prompt digest.
 - Drop incoming prompt collisions after removing whitespace and case folding. Reserve loss-validation owners outside the selected training set and the entire G06 training pool.
 - Keep 18,063 OpenInline FIM examples and 1,937 G06 examples. The latter include 800 two-token and 1,050 three-token completions.
-- Keep both aligned indexes under `go-g07` alongside the data, `study.json` and `audit.json`. Verification checks the pinned audit and all five file digests offline. Preserve the original [source credits and notices](../../datasets/openinline-fim.md) and [G06 provenance](../../datasets/provenance.md) when reusing the data.
+- Keep both aligned indexes under `go-g07` alongside the data, `study.json` and `audit.json`. Verification checks the pinned audit and all five file digests offline. Preserve the original [source credits and notices](../../datasets/openinline-fim.md) and [G06 provenance](../../datasets/README.md) when reusing the data.
 
 ## Check a schedule without training
 
@@ -47,6 +47,8 @@ Check `device_available` before launching. The optimizer group SHA-256 must be `
 |---|---:|---|---:|---:|
 | 1.5B | 1,867,776 | `step-0320` | 20,000 | 305,884 |
 | 7B | 4,325,376 | `step-0240` | 15,016 | 229,458 |
+
+**Rebuilding G08 inputs? Stop here.** [G08 uses a different adapter](go-g08.md). The commands below train G07.
 
 ## Explicit training and midpoint review
 
@@ -80,3 +82,7 @@ esac
 The [offline scoring helpers](../../../scripts/g07_scores.py) accept aligned cases and already filtered editor responses. They count exact visible text, flag literal repeats on mismatches and distinguish immediate EOS from a blank response. For natural edits, compare the same cases in the same order. The paired bootstrap samples owners with replacement 10,000 times using seed 702 and reports case-weighted differences in percentage points. A nonmatch can still be a valid alternative.
 
 [Tests](../../../tests/test_g07.py) use synthetic cases. The 512 public loss-validation examples cannot substitute for the private editor screen or the separate 1,536-edit confirmation set. For a new experiment, choose checkpoints on a separate development panel and lock the choice before confirmation.
+
+---
+
+[Documentation](../../README.md) · [Training](../README.md) · [Command reference](../../reference/commands.md)

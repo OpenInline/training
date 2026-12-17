@@ -1,6 +1,6 @@
 # Terms and experiment names
 
-[Research index](../research/README.md) · [Metric definitions](../research/markdown/abstention.md) · [Experiment registry](../research/experiments.md)
+[Research index](../research/README.md) · [Metric definitions](../evaluation/metrics.md) · [Experiment registry](../research/experiments.md)
 
 ## Models and training
 

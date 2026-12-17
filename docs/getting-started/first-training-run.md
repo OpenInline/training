@@ -21,13 +21,13 @@ Both recipes finish with an offline verification command. Investigate any checks
 .venv/bin/python scripts/experiment.py go --size 1.5b
 ```
 
-For the writing example, substitute `markdown` for `go`. Confirm the input hashes, model size, update count and trainable layers. Expect 320 updates for Go or 120 for Markdown. Preflight can report `device_available` as false. Resolve the [device setting](../training/README.md#4-launch-explicitly) before execution.
+For the writing example, substitute `markdown` for `go`. Confirm the input hashes, model size, update count and trainable layers. Expect 320 updates for Go or 120 for Markdown. Preflight can report `device_available` as false. Resolve the [device setting](../training/configuration.md) before execution.
 
 ## 3. Fit and check
 
 When ready to allocate the device, run only the matching [explicit execution command](../training/README.md#4-launch-explicitly) with a new output directory. Training creates a run record, metrics and checkpoints. Check [the selected adapter](../training/README.md#5-check-the-selected-adapter) before evaluating it.
 
-Use [one replay workflow](../evaluation/benchmarks.md) for both the base and the trained adapter. Compare the same prompts with identical settings. A lower loss alone cannot tell you whether the editor offers more useful insertions.
+Use [one replay workflow](../evaluation/README.md) for both the base and the trained adapter. Compare the same prompts with identical settings. A lower loss alone cannot tell you whether the editor offers more useful insertions.
 
 ---
 

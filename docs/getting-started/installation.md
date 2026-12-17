@@ -31,7 +31,7 @@ The manual R4 and R8 guides set working directories explicitly. Keep source tree
 
 - **Prepare data** with the environment above. [Choose a first recipe](first-training-run.md).
 - **Preflight or fit** with [the training dependencies](../training/README.md#1-install-and-check-the-trainer) and a verified BF16 base. See [hardware measurements](hardware.md) before downloading weights.
-- **Replay through the editor** with Node.js 22, npm and the specific extension revision in the [evaluation guide](../evaluation/benchmarks.md). The HTTP Go suite also needs Go and `gofmt`.
+- **Replay through the editor** with Node.js 22, npm and the specific extension revision in the [evaluation guide](../evaluation/README.md). The HTTP Go suite also needs Go and `gofmt`.
 
 ---
 
