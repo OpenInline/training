@@ -1,0 +1,33 @@
+# Terms and experiment names
+
+[Research index](../research/README.md) · [Metric definitions](../evaluation/metrics.md) · [Experiment registry](../research/experiments.md)
+
+## Models and training
+
+| Term | Meaning in this project |
+|---|---|
+| FIM | Fill in the middle. The model sees the prefix and suffix and generates the insertion. |
+| Base | The original Qwen2.5-Coder checkpoint before adaptation. Use the Base edition for these recipes. |
+| LoRA | Low-rank adaptation. Train small matrices while keeping the original weights frozen. |
+| PEFT | The adapter library and format used by the training scripts. |
+| Fused | The adapter update has already been merged into the model. |
+| BF16 / FP32 | The floating-point formats used for frozen base weights and trainable factors, respectively. |
+| EOS | End of sequence. Immediate EOS trains the model to emit no insertion. |
+| CE | Cross-entropy, the token prediction loss. |
+| Update | One optimizer step after accumulating microbatch gradients. |
+| Presentation | One visit to a training example. Rehearsal can visit an example again. |
+| Panel | A set of requests scored together. Related requests may share a source or fictional brief. |
+
+## Reading identifiers
+
+**G** denotes a Go study and **J** a Java study. Early Markdown runs used several names including M06 and MD7. **R** identifies a later Markdown study. A letter after the study usually identifies a particular training variant.
+
+- **G08 wide** trained both attention and feed-forward projections across all 28 blocks.
+- **J4-B step 160** identifies the B variant of Java study 4 after 160 updates.
+- **R8 T78** means 78 updates of the 1.5B second stage after the 192-update warm-up. **B104** uses all 104 second-stage updates at 7B.
+
+Study IDs identify experiments. Version tags identify downloadable artifacts. The same version number can refer to different experiments across languages.
+
+---
+
+[Documentation](../README.md) · [Project home](../../README.md)

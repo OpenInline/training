@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 411" width="880" height="411" role="img" aria-labelledby="title desc">
+<title id="title">Exact source matches by release</title>
+<desc id="desc">Natural insertions recovered by base and three released Go adapters. Each size uses a separate MLX 8-bit base.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="880" height="411" rx="16" fill="#f4f7fb"/>
+<text x="26" y="31" font-size="14" font-weight="700" fill="#256283" text-anchor="start">GO    /    NATURAL EDITS</text>
+<text x="26" y="66" font-size="25" font-weight="700" fill="#112a42" text-anchor="start">Exact source matches by release</text>
+<text x="26" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">Checkpoint</text>
+<rect x="345" y="91" width="13" height="13" rx="3" fill="#4164bd"/>
+<text x="366" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">1.5B</text>
+<rect x="610" y="91" width="13" height="13" rx="3" fill="#0a8076"/>
+<text x="631" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">7B</text>
+<rect x="19" y="119" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="150" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">Base</text>
+<text x="309" y="150" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/1,536</text>
+<rect x="345" y="138" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="138" width="47.0" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="151" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">454</text>
+<rect x="610" y="138" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="138" width="61.49" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="151" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">594</text>
+<rect x="19" y="176" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="207" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">G06</text>
+<text x="309" y="207" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/1,536</text>
+<rect x="345" y="195" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="195" width="55.69" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="208" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">538</text>
+<rect x="610" y="195" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="195" width="68.84" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="208" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">665</text>
+<rect x="19" y="233" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="264" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">G07</text>
+<text x="309" y="264" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/1,536</text>
+<rect x="345" y="252" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="252" width="59.42" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="265" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">574</text>
+<rect x="610" y="252" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="252" width="73.5" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="265" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">710</text>
+<rect x="19" y="290" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="321" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">G08</text>
+<text x="309" y="321" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/1,536</text>
+<rect x="345" y="309" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="309" width="63.87" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="322" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">617</text>
+<rect x="610" y="309" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="309" width="75.77" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="322" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">732</text>
+<text x="26" y="385" font-size="15" font-weight="400" fill="#445e76" text-anchor="start">Same 1,536 edits across two studies   ·   Separate adapters on MLX 8-bit bases   ·   Higher is better</text>
+</g>
+</svg>

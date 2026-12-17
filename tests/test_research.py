@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1] / "docs" / "research" / "r4"
+ROOT = Path(__file__).resolve().parents[1] / "docs" / "research" / "markdown" / "r4"
 
 
 def rows(name):

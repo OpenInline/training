@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 411" width="880" height="411" role="img" aria-labelledby="title desc">
+<title id="title">Source recovery and evidence use diverged</title>
+<desc id="desc">Both J4-B adapters improved on natural edits but lost exact answers on constructed evidence prompts.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="880" height="411" rx="16" fill="#f4f7fb"/>
+<text x="26" y="31" font-size="14" font-weight="700" fill="#256283" text-anchor="start">JAVA    /    HISTORICAL REPLAY</text>
+<text x="26" y="66" font-size="25" font-weight="700" fill="#112a42" text-anchor="start">Source recovery and evidence use diverged</text>
+<text x="26" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">Measure</text>
+<rect x="345" y="91" width="13" height="13" rx="3" fill="#4164bd"/>
+<text x="366" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">Base</text>
+<rect x="610" y="91" width="13" height="13" rx="3" fill="#0a8076"/>
+<text x="631" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">J4-B</text>
+<rect x="19" y="119" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="150" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">1.5B   Natural exact</text>
+<text x="309" y="150" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/1,482</text>
+<rect x="345" y="138" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="138" width="50.85" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="151" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">474</text>
+<rect x="610" y="138" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="138" width="58.58" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="151" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">546</text>
+<rect x="19" y="176" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="207" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">1.5B   Evidence exact</text>
+<text x="309" y="207" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/144</text>
+<rect x="345" y="195" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="195" width="43.06" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="208" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">39</text>
+<rect x="610" y="195" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="195" width="25.4" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="208" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">23</text>
+<rect x="19" y="233" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="264" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">7B      Natural exact</text>
+<text x="309" y="264" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/1,482</text>
+<rect x="345" y="252" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="252" width="61.9" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="265" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">577</text>
+<rect x="610" y="252" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="252" width="69.31" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="265" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">646</text>
+<rect x="19" y="290" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="321" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">7B      Evidence exact</text>
+<text x="309" y="321" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/144</text>
+<rect x="345" y="309" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="309" width="92.75" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="322" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">84</text>
+<rect x="610" y="309" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="309" width="83.92" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="322" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">76</text>
+<text x="26" y="385" font-size="15" font-weight="400" fill="#445e76" text-anchor="start">Unadapted and adapted MLX 8-bit bases   ·   Same requests within each row   ·   Higher is better</text>
+</g>
+</svg>

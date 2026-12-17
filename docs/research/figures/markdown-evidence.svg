@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 411" width="880" height="411" role="img" aria-labelledby="title desc">
+<title id="title">Fewer guesses, fewer exact formatting matches</title>
+<desc id="desc">Development replay compares R5 and R8 on the same 600 requests. Lower unsupported offers are better.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="880" height="411" rx="16" fill="#f4f7fb"/>
+<text x="26" y="31" font-size="14" font-weight="700" fill="#256283" text-anchor="start">MARKDOWN    /    7B</text>
+<text x="26" y="66" font-size="25" font-weight="700" fill="#112a42" text-anchor="start">Fewer guesses, fewer exact formatting matches</text>
+<text x="26" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">Measure</text>
+<rect x="345" y="91" width="13" height="13" rx="3" fill="#4164bd"/>
+<text x="366" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">R5   /   Step 78</text>
+<rect x="610" y="91" width="13" height="13" rx="3" fill="#0a8076"/>
+<text x="631" y="104" font-size="16" font-weight="700" fill="#263d52" text-anchor="start">R8   /   B104</text>
+<rect x="19" y="119" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="150" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">Supported exact</text>
+<text x="309" y="150" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/192</text>
+<rect x="345" y="138" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="138" width="119.25" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="151" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">144</text>
+<rect x="610" y="138" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="138" width="152.38" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="151" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">184</text>
+<rect x="19" y="176" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="207" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">Unsupported offers ↓</text>
+<text x="309" y="207" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/192</text>
+<rect x="345" y="195" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="195" width="154.86" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="208" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">187</text>
+<rect x="610" y="195" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="195" width="44.72" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="208" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">54</text>
+<rect x="19" y="233" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="264" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">Formatting exact</text>
+<text x="309" y="264" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/132</text>
+<rect x="345" y="252" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="252" width="108.41" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="265" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">90</text>
+<rect x="610" y="252" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="252" width="96.36" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="265" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">80</text>
+<rect x="19" y="290" width="842" height="51" rx="5" fill="#ffffff"/>
+<text x="30" y="321" font-size="17" font-weight="600" fill="#263d52" text-anchor="start">Useful writing</text>
+<text x="309" y="321" font-size="16" font-weight="400" fill="#587088" text-anchor="end">/72</text>
+<rect x="345" y="309" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="345" y="309" width="101.58" height="13" rx="2" fill="#4164bd"/>
+<text x="565" y="322" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">46</text>
+<rect x="610" y="309" width="159" height="13" rx="3" fill="#e4ebf2"/>
+<rect x="610" y="309" width="110.42" height="13" rx="2" fill="#0a8076"/>
+<text x="830" y="322" font-size="18" font-weight="700" fill="#102b42" text-anchor="end">50</text>
+<text x="26" y="385" font-size="15" font-weight="400" fill="#445e76" text-anchor="start">MLX 8-bit base with adapters   ·   Lower is better for unwanted offers   ·   Writing graded by a blinded AI reviewer</text>
+</g>
+</svg>
