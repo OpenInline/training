@@ -2,7 +2,7 @@
 
 **16 December 2026 · 50 completed fits through G07, J4 and R5 · [Later studies](#later-studies)** · [Training hardware](../hardware.md) · [Dataset inventory](corpus-v2.md) · [Deployment benchmarks](../go-deployment.md)
 
-The current [Go releases](../go-v0.2.0.md) use G07 at 1.5B step 320 and 7B step 240. For Markdown, [v0.2.0](../markdown-v0.2.0.md) uses R8 T78 at 1.5B and B104 at 7B. The earlier R5 release used [1.5B step 52](../markdown-1.5b.md) and [7B step 78](../markdown-7b.md). Keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. These early references struggle to distinguish missing facts from answerable ones. See [R6–R8](markdown-practice.md) for later gains and the cost in useful suggestions.
+[Go v0.3.0](../go-v0.3.0.md) uses G08 wide step 320 at both sizes. [Go v0.2.0](../go-v0.2.0.md) used G07 at 1.5B step 320 and 7B step 240. For Markdown, [v0.2.0](../markdown-v0.2.0.md) uses R8 T78 at 1.5B and B104 at 7B. The earlier R5 release used [1.5B step 52](../markdown-1.5b.md) and [7B step 78](../markdown-7b.md). Keep R4 Paired 78 as the reference for supported facts, MD9 for literal reuse and R3 Mixed for studying excessive silence. These early references struggle to distinguish missing facts from answerable ones. See [R6–R8](markdown-practice.md) for later gains and the cost in useful suggestions.
 
 ## Reading the tables
 

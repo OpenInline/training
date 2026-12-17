@@ -2,7 +2,7 @@
 
 [Dataset card](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) · [Source terms](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/blob/main/LICENSE.md) · [Training setup](../TRAINING.md)
 
-The [pinned snapshot](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) supplies **natural insertions only**. It contains no evaluation splits, immediate stops or authored factual decisions. [Go FIM v0.2.0](go-v0.2.0.md) uses a [mixture](../DATASETS.md#go-g07) of this Go shard and G06. A direct Go import alone produces a different training set.
+The [pinned snapshot](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) supplies **natural insertions only**. It contains no evaluation splits, immediate stops or authored factual decisions. [Go FIM v0.3.0](go-v0.3.0.md) and [v0.2.0](go-v0.2.0.md) use the same [mixture](../DATASETS.md#go-g08) of this Go shard and G06. A direct Go import alone produces a different training set.
 
 For Markdown FIM v0.2.0, [rebuild the R8 inputs](markdown-v0.2.0.md#rebuild-the-training-inputs) with both Markdown Decisions and Markdown Practice. For the earlier experiments with explicit stops, follow the [R4-public guide](r4-public.md). It adds Markdown Decisions to the five natural Markdown shards and supplies a shared validation split. Both the [1.5B](markdown-1.5b.md#training-and-reproducibility) and [7B](markdown-7b.md#training-and-reproducibility) Markdown releases used these natural sources in a later R5 mixture.
 

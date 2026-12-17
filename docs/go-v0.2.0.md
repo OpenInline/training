@@ -1,5 +1,7 @@
 # Go FIM v0.2.0
 
+This page preserves the G07 release. For G08 downloads and the per-format comparison, see [Go FIM v0.3.0](go-v0.3.0.md).
+
 Choose **1.5B** for the smaller download or **7B** for the highest exact match rate in this comparison. Both use G07. Use a PEFT LoRA to switch specializations on the matching unmodified Qwen2.5-Coder Base. A standalone checkpoint already includes the update. Applying the adapter twice changes the model.
 
 | Size | Switchable | Standalone | Apple silicon | llama.cpp |

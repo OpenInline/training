@@ -2,11 +2,11 @@
 
 **For a smaller adapter, try attention in every layer. For the highest observed source match, include the feed-forward projections too.** Both changes improved on the 1.5B control with two initializations. The extra gain from the feed-forward projections is less certain.
 
-[Released G07 checkpoints](../go-v0.2.0.md) · [Public G07 recipe](../go-g07.md) · [Experiment registry](experiments.md)
+[G08 downloads and format results](../go-v0.3.0.md) · [Released G07 checkpoints](../go-v0.2.0.md) · [Public G07 recipe](../go-g07.md) · [Experiment registry](experiments.md)
 
 ## Keep the data fixed
 
-We reused the G07 mixture, its 20,000 examples, 305,884 supervised positions including EOS, learning rates and order. Each fit started from BF16 Qwen2.5-Coder Base and ran 320 updates. The first control reproduced all four released 1.5B study checkpoints byte for byte. The replication changed only the initialization seed within each configuration. Changing matrix shapes changes the initialization even with a shared seed.
+We reused the G07 mixture, its 20,000 examples, 305,884 supervised positions including EOS, learning rates and order. Each fit started from BF16 Qwen2.5-Coder Base and ran 320 updates. The first control reproduced all four 1.5B G07 study checkpoints byte for byte. The replication changed only the initialization seed within each configuration. Changing matrix shapes changes the initialization even with a shared seed.
 
 We scored greedy, serial completions on an MLX 8-bit base with separate adapters and the pinned G07 editor replay. The 534 natural selection cases and 1,536 natural validation cases come from different owners. Both panels had already been opened. We compare the fixed endpoint here, including when an earlier checkpoint scored better on selection. The counts measure exact visible insertions. Another valid edit can differ from the original.
 
@@ -52,4 +52,4 @@ After the 1.5B replication, we trained one new 7B model with the wide configurat
 
 At matched step 240 the wider adapter added 21 exact suggestions. The screen selected step 320. Against the released G07 checkpoint it gained 54 and lost 32 correct insertions, a 1.43 percentage point improvement (95% owner bootstrap interval +0.08 to +2.69). Excluding similar-source requests left a gain of 1.38 points with the interval reaching zero. The last three checkpoints finished within one exact match of each other.
 
-On 21 intact continuation cases, immediate stops fell from 18 to 16 and one unwanted offer reached the editor. The later checkpoint still suggested text on all 72 missing-evidence requests. On the constructed grounding questions it matched 52 answers, down from 56 for G07 and 66 for base. A parseable completion can still refer to the wrong value. These comparisons support a closer review of step 320 while [Go v0.2.0](../go-v0.2.0.md) remains the published reference.
+On 21 intact continuation cases, immediate stops fell from 18 to 16 and one unwanted offer reached the editor. The later checkpoint still suggested text on all 72 missing-evidence requests. On the constructed grounding questions it matched 52 answers, down from 56 for G07 and 66 for base. A parseable completion can still refer to the wrong value. The [v0.3.0 release](../go-v0.3.0.md) uses step 320 at both sizes, with initialization 1702 at 1.5B and 702 at 7B. Review the [4-bit comparisons](../go-v0.3.0.md#format-comparison) before upgrading from [v0.2.0](../go-v0.2.0.md).
