@@ -2,7 +2,13 @@
 
 [Research findings](findings.md) · [Later schedules](#later-studies) · [Training hardware](../getting-started/hardware.md) · [Dataset inventory](../datasets/corpus-v2.md) · [Deployment benchmarks](go/deployment.md)
 
-[Go 1.5B v0.4.0](../models/go/v0.4.0.md) uses G09-C at main step 320. [Go v0.3.0](../models/go/v0.3.0.md) uses G08 wide step 320 at both sizes and remains current for 7B. [Go v0.2.0](../models/go/v0.2.0.md) used G07 at 1.5B step 320 and 7B step 240. For Markdown, [v0.2.0](../models/markdown/v0.2.0.md) uses R8 T78 at 1.5B and B104 at 7B. The earlier R5 release used [1.5B step 52](../models/markdown/v0.1.0-rc1-1.5b.md) and [7B step 78](../models/markdown/v0.1.0-rc1-7b.md). For historical comparisons, R4 Paired 78 was the supported-fact reference, MD9 tested literal reuse and R3 Mixed illustrated excessive silence. These early references struggle to distinguish missing facts from answerable ones. See [R6–R8](markdown/practice-and-rehearsal.md) for later gains and the cost in useful suggestions.
+| Language | Current release | Selected checkpoint |
+|---|---|---|
+| Go | [1.5B v0.4.0](../models/go/v0.4.0.md) · [7B v0.3.0](../models/go/v0.3.0.md) | G09-C main step 320 at 1.5B, G08 wide step 320 at 7B |
+| Java | [v0.2.0](../models/java/v0.2.0.md) | [J5 wide with practice](java/evidence-practice.md#why-step-240), step 240 at both sizes |
+| Markdown | [v0.2.0](../models/markdown/v0.2.0.md) | R8 T78 at 1.5B, B104 at 7B |
+
+The [Go](../models/go/README.md), [Java](../models/java/README.md) and [Markdown](../models/markdown/README.md) histories retain the earlier versions. The [later schedules](#later-studies) include J5 and the other studies behind the current releases.
 
 ## Reading the tables
 
@@ -37,7 +43,7 @@ The [pilot](../archive/go-pilot.md) compared A–D after fusion and 8-bit conver
 
 ## Java · 7 completed fits
 
-The [Java studies](java/completion-boundaries.md) used public Java training excerpts with source-backed edits. All figures below refer to editor-visible matches unless marked raw. J1 and J2 have separate confirmation panels. The J3 and J4 results below are development comparisons. The J1 repair continued from an adapter. J3-B and J4-A paused at 160. None of those three adds a completed fit from Base.
+The [J1–J4 studies](java/completion-boundaries.md) used public Java training excerpts with source-backed edits. The [later schedules](#later-studies) include J5. All figures below refer to editor-visible matches unless marked raw. J1 and J2 have separate confirmation panels. The J3 and J4 results below are development comparisons. The J1 repair continued from an adapter. J3-B and J4-A paused at 160. None of those three adds a completed fit from Base.
 
 | Fit | Base | Data or intervention | Rows | Rank / layers | Steps | Outcome and decision |
 |---|---|---|---:|---:|---:|---|
@@ -123,6 +129,9 @@ A stage can start from an earlier adapter and feed several experiments. This led
 | R8 half rehearsal | 7B | B after W | 9,064 | 104 |
 | G08 | 1.5B | Control, depth and wide at two initializations, double rank and two distillation runs at one | 20,000 | 320 |
 | G08 | 7B | Wide, initialization 702 | 20,000 | 320 |
+| [J5 architecture](java/evidence-practice.md#what-changed) | 1.5B | Control, depth and wide at initialization 702 | 20,000 | 320 |
+| J5 practice comparison | 1.5B | Practice at 702, original wide and practice at 1702. Reused the 702 wide control above. | 20,000 | 320 |
+| J5 practice | 7B | Wide with practice at initialization 702 | 20,000 | 320 |
 | G09 first stage | 1.5B | Ordinary at two initializations, specialist parent shared by A, B and D | 2,500 | 40 |
 | G09 main | 1.5B | C at two initializations, A at one | 20,000 | 320 |
 | G09 midpoint | 1.5B | B and D stopped after half the schedule | 10,030 | 160 |

@@ -12,7 +12,7 @@ All three languages have **1.5B and 7B** releases. Choose a LoRA to switch langu
 |---|---|---|
 | [Go](docs/models/go/README.md) | [1.5B v0.4.0](docs/models/go/v0.4.0.md) · [7B v0.3.0](docs/models/go/v0.3.0.md) | Pin by size. Prefer 8-bit when it fits and review suggested settings. |
 | [Markdown](docs/models/markdown/README.md) | [v0.2.0](docs/models/markdown/v0.2.0.md) | Choose 7B for drafting. Both sizes guess fewer missing facts but leave more formatting gaps blank. |
-| [Java](docs/models/java/README.md) | [v0.1.0](docs/models/java/v0.1.0.md) | Both sizes recover more source text than base. Review comparisons and null checks carefully. |
+| [Java](docs/models/java/README.md) | [v0.2.0](docs/models/java/v0.2.0.md) | Both sizes recover more values from context. Check defaults and return statements. |
 
 [Compare formats](docs/models/README.md) · [Browse Hugging Face](https://huggingface.co/OpenInline) · [Use the extension](https://github.com/OpenInline/OpenInline)
 
