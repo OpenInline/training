@@ -16,6 +16,8 @@
 | CE | Cross-entropy, the token prediction loss. |
 | Update | One optimizer step after accumulating microbatch gradients. |
 | Presentation | One visit to a training example. Rehearsal can visit an example again. |
+| [OQS](../evaluation/oqs.md) | OpenInline Quality Score. A weighted sum of success rates on a fixed suite, from 0 to 100. |
+| [OQS-250](../evaluation/oqs.md#measure-time-and-silence) | The same score with credit only for correct editor decisions within 250 ms. |
 | Panel | A set of requests scored together. Related requests may share a source or fictional brief. |
 
 ## Reading identifiers
@@ -23,7 +25,8 @@
 **G** denotes a Go study and **J** a Java study. Early Markdown runs used several names including M06 and MD7. **R** identifies a later Markdown study. A letter after the study usually identifies a particular training variant.
 
 - **G08 wide** trained both attention and feed-forward projections across all 28 blocks.
-- **G09-C** is the ordinary Go practice arm. [OQS](../research/go/ordinary-practice.md#how-we-measured-improvement) combines task success rates. OQS-250 also requires an on-time editor decision.
+- **G09-C** is the ordinary Go practice arm. [Compare it with G08](../research/go/ordinary-practice.md#matched-results).
+- **J5 wide** adapts attention and feed-forward projections in all 28 Java model blocks.
 - **J4-B step 160** identifies the B variant of Java study 4 after 160 updates.
 - **R8 T78** means 78 updates of the 1.5B second stage after the 192-update warm-up. **B104** uses all 104 second-stage updates at 7B.
 

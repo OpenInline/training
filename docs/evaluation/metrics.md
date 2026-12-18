@@ -2,6 +2,10 @@
 
 [Evaluation workflows](README.md) · [Worked example](../research/markdown/abstention.md) · [Uncertainty](checkpoint-selection.md#estimate-uncertainty-at-the-right-level)
 
+## Comparing whole builds
+
+Use [OQS and OQS-250](oqs.md) for fixed, weighted suites. The guide gives the task denominators, a worked calculation, the deadline rule and paired uncertainty. Report the individual task counts as well. A natural-edit exact rate, a package replay total and an OQS score answer different questions.
+
 ## Answerable gaps
 
 For an exact-match comparison, count each supported prompt once. **Exact visible matches + wrong visible insertions + false silences = supported prompts.** An alternative wording can miss the reference and still be useful. Report reviewed alternatives separately.

@@ -4,6 +4,8 @@
 
 These findings come from development comparisons using Qwen2.5-Coder Base. They help choose an experiment or a build. They do not estimate how often a developer accepts a suggestion. The [chart data](figures/comparisons.csv) includes denominators and a source for every row.
 
+For a practical comparison of architecture, ordinary warm-ups and specialist practice, see [what to try in the next fit](lessons.md).
+
 ## Go · Where should the adapter spend its parameters?
 
 ![Exact matches out of 1,536 natural Go edits. Base, G06, G07 and G08 scored 454, 538, 574 and 617 at 1.5B and 594, 665, 710 and 732 at 7B.](figures/go-releases.svg)

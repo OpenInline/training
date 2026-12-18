@@ -14,6 +14,21 @@ The [Markdown practice studies](../research/markdown/practice-and-rehearsal.md) 
 
 For 7B the later regular stage took 23.7 minutes after practice. Adding 16 rehearsal rows per update took about 92 seconds more. These measurements cover the second stage alone. The data, attention implementation and validation schedules differ from the Apple silicon experiments, so these runs do not measure relative hardware speed.
 
+### Java J5 on one RTX 5090
+
+Both runs behind [Java v0.2.0](../models/java/README.md) used 20,000 examples, 320 updates, BF16 base weights, FP32 adapters, scaled dot-product attention and activation checkpointing. The timers include training and validation through the indicated step. They exclude setup, transfers, editor comparisons and packaging. Step 240 was the released checkpoint in both completed fits.
+
+| Base and seed | Through step 240 | Through step 320 | Peak allocated | Peak reserved | Minimum free | Allocation retries |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.5B · 1702 | 36m 57s | 49m 12s | 5.3 GiB | 18.6 GiB | 11.8 GiB | 0 |
+| 7B · 702 | 1h 12m 23s | 1h 36m 30s | 19.6 GiB | 27.9 GiB | 2.7 GiB | 4 |
+
+**Allocated** counts memory occupied by tensors. **Reserved** includes allocations the PyTorch allocator keeps for reuse. **Free** is the device reading available at the time of a sample. The peaks and minimum can occur at different times. Do not add the columns or infer that the largest upcoming batch will fit.
+
+A [CUDA allocator retry](https://github.com/pytorch/pytorch/blob/main/torch/cuda/memory.py) records a failed allocation followed by a cache flush and another attempt. It is distinct from an out-of-memory error. The 7B fit exceeded our zero-retry target. Two retries had occurred by the initial validation and two more coincided with new maximum batch widths at steps 34 and 234. We checked the update sequence, validation records and selected tensors before accepting the run. Neither run reported an out-of-memory error.
+
+For a new schedule, preflight the longest sequences and the batches with the most supervised tokens. Preserve the live allocation counters and verify the optimizer history if a retry occurs. A short preflight alone cannot establish the full run's memory behavior.
+
 ## What runs at which precision?
 
 The steps below describe the Apple silicon workflow.

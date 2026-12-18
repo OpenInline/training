@@ -86,6 +86,8 @@ Supply UTF-8 JSONL with one cursor per line and exactly three fields. Keep expec
 - A positive `eos_margin` favors stopping. It is the first-step log probability of EOS minus that of the strongest non-EOS token. A tie can go either way. Only first token `151643` confirms immediate EOS. Nonempty raw text with empty visible text is a suppressed suggestion. Empty chunks can occur while decoding multi-byte characters, so preserve their order.
 - Verify that checkpoint hashes correspond to the intended fit. The tool verifies the declared base and revision, selected layers, dimensions and finite FP32 factors. It checks the step against standard `step-NNNN` directory names. File identity alone cannot prove training provenance.
 
+When investigating an unexpected stop, compare saved token IDs with the [first-space checks](release-validation.md#check-the-first-space). The original stream is evidence of what the editor received. Preserve it even if a separate full decode produces better text.
+
 ## Optional MLX 8-bit backend
 
 **Validated on one 7B configuration.** On a Mac Studio M5 Ultra with MLX 0.32.5 and MLX LM 0.32.3.dev8+g0d4d3d04f, we repeated the [R3 Mixed](../research/markdown/completion-quality.md) selection panel with the base and four static checkpoints. All 2,160 responses matched the archived token IDs, chunks, termination, first-step EOS probability and margin. Replaying both streams through OpenInline 0.7.0 gave identical visible insertions. The original comparison used the same MLX runtime with a different adapter loader. This checks reproducibility on that setup. Other conversions and runtime versions need their own checks.

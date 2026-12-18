@@ -1,5 +1,6 @@
-"""Offline checks for the repository's inline Markdown links and pipe tables."""
+"""Offline checks for documentation, release pins and published comparisons."""
 
+import csv
 import re
 import tempfile
 import unittest
@@ -96,3 +97,102 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn("missing heading", errors[0])
             self.assertIn("missing local target", errors[1])
             self.assertIn("table cells", errors[2])
+
+
+def records(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+class ReleaseDocsTests(unittest.TestCase):
+    def test_versioned_downloads(self):
+        models = ROOT / "docs/models"
+        pins = {}
+        for row in records(models / "adapters.csv"):
+            key = (row["language"].lower(), row["size"], row["version"])
+            self.assertNotIn(key, pins)
+            self.assertRegex(row["adapter_sha256"], r"^[0-9a-f]{64}$")
+            pins[key] = row["adapter_sha256"]
+
+        pages = list(models.glob("*/v*.md"))
+        self.assertTrue(pages)
+        for page in pages:
+            with self.subTest(page=page.name):
+                text = page.read_text(encoding="utf-8")
+                version = re.sub(r"-(1\.5b|7b)$", "", page.stem)
+                language = page.parent.name
+                sizes = [
+                    size
+                    for lang, size, tag in pins
+                    if lang == language
+                    and tag == version
+                    and (version == page.stem or page.stem.endswith("-" + size.lower()))
+                ]
+                self.assertTrue(sizes)
+                for size in sizes:
+                    stem = f"OpenInline/Qwen2.5-Coder-{size}-{language.title()}-FIM"
+                    for build in ("LoRA", "BF16", "MLX-8bit", "MLX-4bit", "GGUF"):
+                        url = f"https://huggingface.co/{stem}-{build}/tree/{version}"
+                        self.assertIn(f"]({url})", text)
+                    digest = pins[language, size, version]
+                    if len(sizes) == 1:
+                        self.assertIn(digest, text)
+                    else:
+                        lines = [line for line in text.splitlines() if digest in line]
+                        self.assertEqual(len(lines), 1)
+                        self.assertIn(size, lines[0].split("|")[1])
+                self.assertIn(f"--revision {version} ", text)
+                self.assertIn("shasum -a 256 -c SHA256SUMS", text)
+
+    def test_java_score_components(self):
+        components = {
+            "functional": (160, 35), "natural": (512, 25),
+            "prefix": (432, 7.5), "suffix": (432, 7.5),
+            "partial_edit": (96, 7.5), "suffix_edit": (96, 7.5),
+            "missing_stop": (432, 5), "intact_stop": (96, 5),
+        }
+        rows = records(ROOT / "docs/research/figures/java-evidence.csv")
+        expected = {(s, v) for s in ("1.5B", "7B") for v in ("v0.1.0", "v0.2.0")}
+        self.assertCountEqual(((r["size"], r["version"]) for r in rows), expected)
+        for row in rows:
+            with self.subTest(size=row["size"], version=row["version"]):
+                score = 0
+                for field, (total, weight) in components.items():
+                    count = int(row[field])
+                    self.assertTrue(0 <= count <= total)
+                    score += weight * count / total
+                self.assertEqual(f"{score:.2f}", row["oqs"])
+
+    def test_go_paired_comparison(self):
+        research = ROOT / "docs/research"
+        guide = (research / "go/ordinary-practice.md").read_text(encoding="utf-8")
+        rows = records(research / "figures/go-practice.csv")
+        self.assertCountEqual(
+            ((r["size"], r["seed"]) for r in rows),
+            [("1.5B", "1702"), ("1.5B", "702"), ("7B", "702")],
+        )
+        for row in rows:
+            with self.subTest(size=row["size"], seed=row["seed"]):
+                change = float(row["change"])
+                self.assertLessEqual(float(row["lower"]), change)
+                self.assertGreaterEqual(float(row["upper"]), change)
+                interval = f"{change:+.2f} [{row['lower']}, {row['upper']}]"
+                expected = (
+                    f"| {row['size']} · {row['seed']} | {row['reference']} | "
+                    f"{row['candidate']} | {interval.replace('-', '−')} |"
+                )
+                self.assertIn(expected, guide)
+
+    def test_markdown_schedule_comparison(self):
+        research = ROOT / "docs/research"
+        source = (research / "markdown/practice-and-rehearsal.md").read_text(encoding="utf-8")
+        lesson = (research / "lessons.md").read_text(encoding="utf-8")
+        for label, summary in [
+            ("7B regular Y", "Regular training"),
+            ("7B practice then regular X", "Practice, then regular training"),
+            ("7B practice then regular with rehearsal Z", "Practice, then regular training with rehearsal"),
+        ]:
+            with self.subTest(schedule=label):
+                line, = [s for s in source.splitlines() if s.startswith(f"| {label} |")]
+                _, exact, offers, guesses, _, useful = map(str.strip, line.strip("|").split("|"))
+                self.assertIn(f"| {summary} | {exact} | {offers} | {guesses} | {useful} |", lesson)

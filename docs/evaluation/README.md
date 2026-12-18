@@ -8,6 +8,7 @@ For an inline editor the key question is what actually reaches the cursor. Keep 
 
 | Question | Use | Requirements |
 |---|---|---|
+| How do I interpret a published weighted score? | [OQS and the 250 ms deadline](oqs.md) | Matched suite and deployment conditions. Aggregate example included. |
 | What does a running server insert? | [HTTP benchmarks](benchmarks.md) | Local streaming server, pinned OpenInline 0.6.0 build, Node.js 22 and Go for Go checks |
 | Did the model itself stop? | [Instrumented inference](instrumented-inference.md) | Local BF16 base on CPU or explicit MLX 8-bit route, pinned OpenInline 0.7.0 build |
 | How do two Markdown objectives compare? | [R4-public development panel](../training/recipes/markdown-r4.md#5-compare-on-the-public-development-panel) | Verified study, labeled panel and matching captures |
