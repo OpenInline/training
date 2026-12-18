@@ -34,7 +34,7 @@ export OPENINLINE_MODEL="/path/to/Qwen2.5-Coder-7B"
 make verify-7b
 ```
 
-Use a separate folder for each base. Before reusing a 7B snapshot, check that it contains only the four expected weight shards and their index. An extra `model.safetensors` can take precedence over the verified shards at load time. Keep adapter files in a separate directory.
+Use a separate folder for each base and keep adapters elsewhere. Verification rejects extra SafeTensors files or indexes, PyTorch model binaries and adapter configuration in the base directory. For example, a loose `model.safetensors` can take precedence over the four verified 7B shards. If verification lists unexpected files, point `OPENINLINE_MODEL` at a clean snapshot. The downloader leaves conflicting files untouched. Cache metadata and symlinks to verified files are fine.
 
 Switch the variable when changing size or run `unset OPENINLINE_MODEL` to return to the managed copies.
 

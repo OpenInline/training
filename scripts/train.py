@@ -11,7 +11,17 @@ from pathlib import Path
 os.environ["HF_HUB_OFFLINE"] = "1"
 
 import torch
-from common import ROOT, check, model_dir, model_spec, pins, sources, verify_model
+from common import (
+    ROOT,
+    check,
+    check_base_layout,
+    model_dir,
+    model_files,
+    model_spec,
+    pins,
+    sources,
+    verify_model,
+)
 from peft import LoraConfig, TaskType, get_peft_model
 from pilot import (
     PROJECTIONS,
@@ -68,6 +78,7 @@ def attach(base, settings, size="1.5b"):
 def model_plan(adapter, size="1.5b"):
     # Meta tensors carry only shapes. The safetensors header is checked independently.
     folder = model_dir(size)
+    check_base_layout(folder, model_files(model_spec(size)))
     config = Qwen2Config.from_json_file(str(folder / "config.json"))
     with torch.device("meta"):
         base = Qwen2ForCausalLM(config).to(dtype=torch.bfloat16)
@@ -192,8 +203,10 @@ def load_adapter(config, report):
     device = run["device"]
     size = report.get("size", "1.5b")
     torch.manual_seed(report.get("initialization_seed", run["seed"]))
+    folder = model_dir(size)
+    check_base_layout(folder, model_files(model_spec(size)))
     base = Qwen2ForCausalLM.from_pretrained(
-        model_dir(size),
+        folder,
         dtype=torch.bfloat16,
         local_files_only=True,
         use_safetensors=True,

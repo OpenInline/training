@@ -15,6 +15,7 @@ from common import (
     MANIFESTS,
     SOURCES,
     check,
+    check_base_layout,
     checked,
     file_hash,
     model_dir,
@@ -108,7 +109,10 @@ def download_model(size="1.5b"):
     if "OPENINLINE_MODEL" not in os.environ:
         verify_manifests()
         spec = model_spec(size)
-        fetch(spec, model_dir(size), model_files(spec), reuse=SOURCES / "qwen")
+        folder, files = model_dir(size), model_files(spec)
+        if folder.is_dir():
+            check_base_layout(folder, files)
+        fetch(spec, folder, files, reuse=SOURCES / "qwen")
     # Explicit model directories are user-managed. Never repair or populate them.
     verify_model(size)
 

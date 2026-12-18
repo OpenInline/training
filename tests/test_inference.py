@@ -161,7 +161,7 @@ class EvidenceTests(unittest.TestCase):
 
         tok = Mock()
         tok.encode.return_value.ids = [151659, 42, 151661, 151660]
-        info = {"size": "7b", "versions": {"synthetic": "1"}}
+        info = {"size": "7b", "files": {}, "versions": {"synthetic": "1"}}
         with (
             tempfile.TemporaryDirectory() as tmp,
             patch.object(inference, "editor", mock_editor),

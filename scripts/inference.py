@@ -90,7 +90,7 @@ def capture(args, cases, data_hash):
     runner = (
         runtime.mlx_runner(base, args.adapter, settings)
         if args.mlx_base
-        else runtime.torch_runner(base, args.adapter, tokenizer)
+        else runtime.torch_runner(base, args.adapter, tokenizer, model["files"])
     )
     observations = {}
     for key, (ids, limit) in prepared.items():
