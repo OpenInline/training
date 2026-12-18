@@ -10,8 +10,8 @@
 | Train my first adapter | [Installation](getting-started/installation.md) | [Verify inputs and run preflight](getting-started/first-training-run.md) |
 | Reproduce a result | [Check public coverage](reference/reproducibility.md) | [Estimate time and memory](getting-started/hardware.md) |
 | Build a dataset | [Choose sources](datasets/README.md) | [Provenance](datasets/provenance.md) · [Licensing](datasets/licensing.md) |
-| Compare checkpoints | [Choose an evaluation workflow](evaluation/README.md) | [Metrics](evaluation/metrics.md) · [Selection](evaluation/checkpoint-selection.md) |
-| Understand a training decision | [Key findings](research/findings.md) | [Research by question](research/README.md) · [All studies](research/experiments.md) |
+| Compare checkpoints | [Choose an evaluation workflow](evaluation/README.md) | [Metrics](evaluation/metrics.md) · [OQS](evaluation/oqs.md) · [Selection](evaluation/checkpoint-selection.md) |
+| Understand a training decision | [Lessons across languages](research/lessons.md) · [Key findings](research/findings.md) | [Research by question](research/README.md) · [All studies](research/experiments.md) |
 
 ## Guides by task
 
@@ -22,6 +22,8 @@
 **Go.** [Historical G06](training/recipes/go-g06.md) · [G07 training](training/recipes/go-g07.md) · [G08 data and schedule](training/recipes/go-g08.md) · [G09-C warm-up](training/recipes/go-g09.md)
 
 **Markdown.** [Early 10,200-row recipe](training/recipes/markdown-10k.md) · [R4-public training](training/recipes/markdown-r4.md) · [R8 input reconstruction](training/recipes/markdown-r8.md)
+
+**Java.** [Release history and format comparisons](models/java/README.md) · [Why completion boundaries matter](research/java/completion-boundaries.md)
 
 **Validation.** [HTTP replay](evaluation/benchmarks.md) · [Instrumented inference](evaluation/instrumented-inference.md) · [Release checks](evaluation/release-validation.md)
 

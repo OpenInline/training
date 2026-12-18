@@ -31,3 +31,7 @@ Use synthetic fixtures. Keep weights, access tokens, generated answers, raw trai
 ## Update a release guide
 
 Keep the current choice on the language landing page. Put tagged downloads, checksums, comparisons and warnings in the versioned release page. Update the [coverage table](docs/reference/reproducibility.md) when public inputs or tooling change. See [release validation](docs/evaluation/release-validation.md) for the checks behind a release.
+
+Add one row per model size and tag to the [adapter checksum index](docs/models/adapters.csv). Take the digest of `adapter_model.safetensors` from a verified download and compare it with the tagged manifest. Use the same digest and tag in the guide. Keep download examples under `outputs/`.
+
+Run `make test-docs PYTHON=python3.12` to check guide links, version pins, adapter hashes and selected comparison tables offline. These tests check repository consistency. Verify the live tags and downloads separately before publishing.

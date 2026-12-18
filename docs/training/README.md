@@ -34,6 +34,8 @@ export OPENINLINE_MODEL="/path/to/Qwen2.5-Coder-7B"
 make verify-7b
 ```
 
+Use a separate folder for each base. Before reusing a 7B snapshot, check that it contains only the four expected weight shards and their index. An extra `model.safetensors` can take precedence over the verified shards at load time. Keep adapter files in a separate directory.
+
 Switch the variable when changing size or run `unset OPENINLINE_MODEL` to return to the managed copies.
 
 ## 3. Run preflight

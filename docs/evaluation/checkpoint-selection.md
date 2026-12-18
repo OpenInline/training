@@ -19,6 +19,13 @@ The detailed selectors below belong to R3 and R4. For later decisions, compare [
 
 **R4 secondary selector.** On selection require 317 exact, 456 visible, 230 intact stops and natural CE at most 1.95. Rank eligible steps by weaker triple class, distinct successful briefs, total triples, weaker selective stop class, supported exact, four correct and earlier step. Report no choice when all fail. These exploratory floors are distinct from the original selector and the halfway review. The [two-start analysis](../research/markdown/r4/README.md) compares fixed endpoints at 104 and a sensitivity check at 78 using 20,000 resamples of 60 briefs. The former confirmation panel is historical development data.
 
+## When the score and the checkpoint disagree
+
+- **[Java J5](../models/java/README.md).** On 1.5B at step 240, initialization 702 led 1702 by 0.18 OQS points. But the lower bounds of their supported coverage changes versus the previous release were −3.27 and −2.47 percentage points, respectively. We chose 1702 because its interval stayed within the three-point tolerance. At 7B the final step had lower validation loss, but step 240 matched 236 of 432 suffix facts versus 222 at step 320.
+- **[Go G09-C](../research/go/ordinary-practice.md#matched-results).** Keep the fixed endpoint visible. At 7B the best exploratory step gained 0.63 points over G08 and the planned endpoint gained 0.38. Both paired intervals included zero. We retained G08 even though the 1.5B candidate advanced.
+
+Check [OQS safeguards](oqs.md#compare-two-builds) before choosing between checkpoints. The maximum on a reused panel is vulnerable to selection bias.
+
 ## Separate selection from evaluation
 
 [Teacher coverage](../research/teacher-assisted-selection.md) counts training examples for which an independent source check succeeded. A gain in that count can come from using more teachers on the same prompts. Evaluate the fitted adapter on different source groups before attributing any benefit to mining. The [Java checkpoint comparison](../research/java/completion-boundaries.md) shows why syntax, early stops and repetition can change in different directions.

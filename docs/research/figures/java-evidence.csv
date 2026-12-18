@@ -1,0 +1,5 @@
+size,version,functional,natural,prefix,suffix,partial_edit,suffix_edit,missing_stop,intact_stop,oqs
+1.5B,v0.1.0,131,173,85,68,49,45,7,84,51.56
+1.5B,v0.2.0,137,174,147,126,49,46,15,87,55.33
+7B,v0.1.0,146,216,249,145,55,58,4,88,62.78
+7B,v0.2.0,150,217,329,236,56,60,10,92,67.19

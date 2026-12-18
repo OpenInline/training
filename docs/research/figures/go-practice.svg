@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 354" role="img" aria-labelledby="title desc">
+<title id="title">Go practice compared with the same-seed G08 baseline</title>
+<desc id="desc">Paired 95 percent intervals include zero for the second 1.5B initialization and for 7B. The first 1.5B initialization gained 2.16 points.</desc>
+<rect width="880" height="354" rx="16" fill="#f5f8fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="26" y="32" font-size="15" font-weight="700" fill="#265e80" text-anchor="start">GO    /    MAIN STEP 320</text>
+<text x="26" y="68" font-size="26" font-weight="700" fill="#142f46" text-anchor="start">The gain from extra practice varied by size and seed</text>
+<text x="26" y="110" font-size="17" font-weight="700" fill="#142f46" text-anchor="start">Size</text>
+<text x="103" y="110" font-size="17" font-weight="700" fill="#142f46" text-anchor="start">Seed</text>
+<text x="690" y="110" font-size="16" font-weight="700" fill="#142f46" text-anchor="start">Change [95% interval]</text>
+<path d="M225 121 L225 274" stroke="#cedbe6" stroke-width="1" fill="none"/>
+<text x="225.0" y="110" font-size="16" font-weight="600" fill="#476076" text-anchor="middle">−1</text>
+<path d="M310 121 L310 274" stroke="#476076" stroke-width="1.7" fill="none"/>
+<text x="310.0" y="110" font-size="16" font-weight="600" fill="#476076" text-anchor="middle">0</text>
+<path d="M395 121 L395 274" stroke="#cedbe6" stroke-width="1" fill="none"/>
+<text x="395.0" y="110" font-size="16" font-weight="600" fill="#476076" text-anchor="middle">1</text>
+<path d="M480 121 L480 274" stroke="#cedbe6" stroke-width="1" fill="none"/>
+<text x="480.0" y="110" font-size="16" font-weight="600" fill="#476076" text-anchor="middle">2</text>
+<path d="M565 121 L565 274" stroke="#cedbe6" stroke-width="1" fill="none"/>
+<text x="565.0" y="110" font-size="16" font-weight="600" fill="#476076" text-anchor="middle">3</text>
+<path d="M650 121 L650 274" stroke="#cedbe6" stroke-width="1" fill="none"/>
+<text x="650.0" y="110" font-size="16" font-weight="600" fill="#476076" text-anchor="middle">4</text>
+<text x="26" y="153" font-size="17" font-weight="700" fill="#142f46" text-anchor="start">1.5B</text>
+<text x="103" y="153" font-size="17" font-weight="400" fill="#142f46" text-anchor="start">1702</text>
+<path d="M349.95 147 L650 147" stroke="#007568" stroke-width="3" fill="none"/>
+<path d="M349.95 139 L349.95 155" stroke="#007568" stroke-width="2.5" fill="none"/>
+<path d="M650 139 L650 155" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="493.6" cy="147" r="7" fill="#007568"/>
+<text x="690" y="153" font-size="16" font-weight="600" fill="#007568" text-anchor="start">+2.16 [0.47, 4.00]</text>
+<text x="26" y="204" font-size="17" font-weight="700" fill="#142f46" text-anchor="start">1.5B</text>
+<text x="103" y="204" font-size="17" font-weight="400" fill="#142f46" text-anchor="start">702</text>
+<path d="M242.85 198 L550.55 198" stroke="#485fb0" stroke-width="3" fill="none"/>
+<path d="M242.85 190 L242.85 206" stroke="#485fb0" stroke-width="2.5" fill="none"/>
+<path d="M550.55 190 L550.55 206" stroke="#485fb0" stroke-width="2.5" fill="none"/>
+<circle cx="389.9" cy="198" r="7" fill="#485fb0"/>
+<text x="690" y="204" font-size="16" font-weight="600" fill="#485fb0" text-anchor="start">+0.94 [−0.79, 2.83]</text>
+<text x="26" y="255" font-size="17" font-weight="700" fill="#142f46" text-anchor="start">7B</text>
+<text x="103" y="255" font-size="17" font-weight="400" fill="#142f46" text-anchor="start">702</text>
+<path d="M235.2 249 L457.05 249" stroke="#485fb0" stroke-width="3" fill="none"/>
+<path d="M235.2 241 L235.2 257" stroke="#485fb0" stroke-width="2.5" fill="none"/>
+<path d="M457.05 241 L457.05 257" stroke="#485fb0" stroke-width="2.5" fill="none"/>
+<circle cx="342.3" cy="249" r="7" fill="#485fb0"/>
+<text x="690" y="255" font-size="16" font-weight="600" fill="#485fb0" text-anchor="start">+0.38 [−0.88, 1.73]</text>
+<path d="M26 287 L852 287" stroke="#cedbe6" stroke-width="1" fill="none"/>
+<text x="26" y="316" font-size="16" font-weight="400" fill="#476076" text-anchor="start">OQS points relative to G08. Each line shows a paired 95% interval over prompt groups.</text>
+<text x="26" y="338" font-size="16" font-weight="400" fill="#476076" text-anchor="start">Zero means equal scores. Positive values favor G09-C.</text>
+</g>
+</svg>

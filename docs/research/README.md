@@ -6,6 +6,7 @@ The Go studies compare correctness and response time. The Java studies track whe
 
 | Question | Where to start |
 |---|---|
+| Which change should we try first? | [Lessons from Go, Java and Markdown](lessons.md) |
 | What have we trained and why? | [Experiment registry](experiments.md) |
 | What did the Java adapters learn about stopping? | [Java completion studies](java/completion-boundaries.md) |
 | Which cases did different teachers recover? | [Teacher-assisted selection](teacher-assisted-selection.md) |
