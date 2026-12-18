@@ -13,7 +13,7 @@ The Go studies compare correctness and response time. The Java studies track whe
 | Where should a Go adapter spend its parameters? | [G08 layer coverage and distillation](go/adapter-architecture.md) |
 | How long did each type of fit take? | [Training hardware and memory](../getting-started/hardware.md) |
 | Which Markdown model should I use for drafting? | [R8 model selection and downloads](../models/markdown/v0.2.0.md) |
-| Which Go model should I use? | [G08 builds](../models/go/v0.3.0.md) · [Previous G07 release](../models/go/v0.2.0.md) |
+| Which Go model should I use? | [Current releases by size](../models/go/README.md) · [Why G09-C shipped at 1.5B only](go/ordinary-practice.md) |
 | Which G06 model fits a typing pause? | [Official oMLX benchmarks](go/deployment.md) |
 | Which parts of the seven-language collection have been trained? | [Corpus v2 inventory and evidence](../datasets/corpus-v2.md) |
 | Which comparisons changed our decisions? | [From MD9 to R3](markdown/completion-quality.md) |

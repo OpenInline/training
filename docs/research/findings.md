@@ -12,6 +12,8 @@ The [G07 comparison](../models/go/v0.2.0.md#validation-after-selection) changed 
 
 **Try depth before increasing rank.** At 1.5B, adapting attention throughout the model improved exact matches by 1.79 percentage points on average across two initializations. Adding the MLP projections brought the total gain to 2.47 points over the same control. The extra gain beyond depth alone was uncertain. Doubling rank on the shallow adapter yielded a net gain of seven exact matches at one seed. [Architecture and paired uncertainty](go/adapter-architecture.md#15b-at-step-320)
 
+**Extra practice helped most at 1.5B.** On a different, weighted development suite, [G09-C](go/ordinary-practice.md) gained 2.16 points at the released initialization. The gain was smaller at a second initialization and at 7B. The chart above ends at G08 because the new evaluation used different cases and fused weights.
+
 **Retest each deployment.** Both 7B 4-bit builds lost matches on the smaller mixed panel even as the separate adapter improved on natural edits. The mixed panel puts more weight on identifiers and factual lookups. [Matched 4-bit results](../models/go/v0.3.0.md#comparing-4-bit-models-with-the-base)
 
 ## Markdown · Can the model answer without guessing?

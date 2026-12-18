@@ -14,6 +14,7 @@ Run from the repository root. The Makefile uses `.venv/bin/python` unless you ov
 | Prepare Go G06 | `make download-data download-validation` then `make prepare-go verify-go` |
 | Prepare early Markdown | `make download-markdown` then `make prepare-markdown verify-markdown` |
 | Import one public language | `make download-fim prepare-fim verify-fim FIM_CONFIG=rust` |
+| Verify the [G09-C warm-up](../training/recipes/go-g09.md) after preparing G07 | `.venv/bin/python scripts/g09.py` |
 | Check the default Go plan | `.venv/bin/python scripts/experiment.py go --size 1.5b` |
 | Check the default Markdown plan | `.venv/bin/python scripts/experiment.py markdown --size 7b` |
 
@@ -22,7 +23,7 @@ Run multi-target preparation commands serially. Use a fresh FIM output for a new
 ## Commands with similar names
 
 - `make prepare`, `make verify` and `make preflight` refer to the [6,000-example pilot](../archive/go-pilot.md). `make pilot` downloads, prepares and verifies its data.
-- `scripts/experiment.py go` selects G06 by default. [G07](../training/recipes/go-g07.md) requires its mixed data and `--g07`. This route cannot train G08.
+- `scripts/experiment.py go` selects G06 by default. [G07](../training/recipes/go-g07.md) requires its mixed data and `--g07`. This route cannot train G08 or G09-C.
 - `scripts/experiment.py markdown` selects the 10,200-row recipe. [R4-public](../training/recipes/markdown-r4.md) uses `scripts/research.py` and a separate order. [R8](../training/recipes/markdown-r8.md) supplies arrays for two stages.
 - `OPENINLINE_MODEL` selects an existing BF16 base. With it set, the model download targets verify that directory. Unset it to return to managed downloads.
 - `--execute` enables a fit in the training scripts or a capture in the instrumented inference tool. The [HTTP benchmark](../evaluation/benchmarks.md#capture-and-score) instead sends requests with its `capture` subcommand.

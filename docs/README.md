@@ -19,7 +19,7 @@
 
 **Data.** [Natural gaps](datasets/openinline-fim.md) · [Markdown Decisions](datasets/markdown-decisions.md) · [Markdown Practice](datasets/markdown-practice.md)
 
-**Go.** [Historical G06](training/recipes/go-g06.md) · [G07 training](training/recipes/go-g07.md) · [G08 data and schedule](training/recipes/go-g08.md)
+**Go.** [Historical G06](training/recipes/go-g06.md) · [G07 training](training/recipes/go-g07.md) · [G08 data and schedule](training/recipes/go-g08.md) · [G09-C warm-up](training/recipes/go-g09.md)
 
 **Markdown.** [Early 10,200-row recipe](training/recipes/markdown-10k.md) · [R4-public training](training/recipes/markdown-r4.md) · [R8 input reconstruction](training/recipes/markdown-r8.md)
 

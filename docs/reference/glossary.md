@@ -23,6 +23,7 @@
 **G** denotes a Go study and **J** a Java study. Early Markdown runs used several names including M06 and MD7. **R** identifies a later Markdown study. A letter after the study usually identifies a particular training variant.
 
 - **G08 wide** trained both attention and feed-forward projections across all 28 blocks.
+- **G09-C** is the ordinary Go practice arm. [OQS](../research/go/ordinary-practice.md#how-we-measured-improvement) combines task success rates. OQS-250 also requires an on-time editor decision.
 - **J4-B step 160** identifies the B variant of Java study 4 after 160 updates.
 - **R8 T78** means 78 updates of the 1.5B second stage after the 192-update warm-up. **B104** uses all 104 second-stage updates at 7B.
 

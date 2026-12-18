@@ -4,6 +4,12 @@
 
 For the original Go and Markdown recipes, [manifest pins](../../manifests) identify inputs and [expected digests](../../manifests/expected.json) cover ordered UTF-8 JSONL, including whitespace. The verification commands reconstruct files offline. Set `OPENINLINE_DATA` before using Make to move generated data outside the default `data/` tree. The manual R4 and R8 walkthroughs choose their own working directories.
 
+## Go G09
+
+[Go 1.5B v0.4.0](../models/go/v0.4.0.md) adds 2,500 previously unused OpenInline FIM training gaps before the [G08 main stage](#go-g08). The additional rows include 1,472 MIT, 1,009 Apache-2.0, 15 BSD-3-Clause and four BSD-2-Clause records. Across both stages, 20,563 OpenInline FIM gaps and 1,937 Go Fix SFT gaps span 3,784 projects. The additional rows introduce 110 projects. The same public datasets suffice.
+
+The [ordered IDs](../../manifests/go-g09-warm.tsv) identify the first stage without copying training text. The [verification recipe](../training/recipes/go-g09.md) checks the input hashes, split, order and normalized prompt separation. Keep the source credits for both stages. Each 1.5B package contains the updated notices.
+
 ## Go G08
 
 [Go FIM v0.3.0](../models/go/v0.3.0.md) reuses the [G07 mixture](#go-g07) and optimizer groups. Both selected checkpoints consumed all 20,000 rows through update 320. The 7B package therefore covers 4,984 more training examples than its predecessor. Use the [existing preparation and verification commands](../training/recipes/go-g07.md#build-the-mixed-study). No additional dataset is required.
