@@ -4,7 +4,7 @@
 
 Use this workflow to distinguish an immediate end-of-sequence token (EOS) from a suggestion hidden by the editor. It runs one local Qwen2.5-Coder Base model at a time, without a server or oMLX patches. The default backend is **PyTorch on CPU with BF16 weights**. An experimental MLX 8-bit path requires an explicit local model directory.
 
-The tool records the generated token IDs, original decoder chunks, first-token EOS probability, strongest non-EOS alternative and its log probability. It also records the insertion after the pinned OpenInline processor consumes those chunks. Generation continues until EOS or the token cap, even when the editor stops displaying more text. This measures quality. It does not simulate interactive latency.
+The tool records the generated token IDs, original decoder chunks, first-token EOS probability, strongest non-EOS alternative and its log probability. It also records the insertion after the pinned OpenInline processor runs. New MLX captures [check the stream against full decoding](#mlx-decoder-check) before editor processing. Generation continues until EOS or the token cap, even when the editor stops displaying more text. This measures quality. It does not simulate interactive latency.
 
 ## Prepare the editor
 
@@ -86,11 +86,23 @@ Supply UTF-8 JSONL with one cursor per line and exactly three fields. Keep expec
 - A positive `eos_margin` favors stopping. It is the first-step log probability of EOS minus that of the strongest non-EOS token. A tie can go either way. Only first token `151643` confirms immediate EOS. Nonempty raw text with empty visible text is a suppressed suggestion. Empty chunks can occur while decoding multi-byte characters, so preserve their order.
 - Verify that checkpoint hashes correspond to the intended fit. The tool verifies the declared base and revision, selected layers, dimensions and finite FP32 factors. It checks the step against standard `step-NNNN` directory names. File identity alone cannot prove training provenance.
 
-When investigating an unexpected stop, compare saved token IDs with the [first-space checks](release-validation.md#check-the-first-space). The original stream is evidence of what the editor received. Preserve it even if a separate full decode produces better text.
+### MLX decoder check
+
+New MLX plans pin `mlx-leading-space-v1`. The trace preserves the native `chunks` and their concatenation in `raw`. During capture the pinned tokenizer also decodes all generated IDs except a terminal EOS, keeping the last token at the length cap. The trace records this as `full_decode`. Check `decoder_status` per request and `decoder_counts` in the receipt.
+
+| Status | Effect on the editor and scorer |
+| --- | --- |
+| `matched` | Pass the native stream through unchanged. |
+| `leading_space_restored` | Full decoding equals one ASCII space followed by the native text. Restore it in the first nonempty chunk or, for a space alone, the final flush. |
+| `mismatch` | Save the diagnostic trace without editor results and exit with an error. Replay refuses to score the capture. |
+
+For example, token 220 followed by EOS can produce two empty native chunks. Full decoding yields one space. The scorer receives the space as `raw` and the editor can suppress it. Only first-token EOS counts as immediate stopping. See the [first-space checks](release-validation.md#check-the-first-space).
+
+Offline replay checks the recorded relationship and reconstructs the editor input without loading a tokenizer. Older plans replay the original chunks. Compare checkpoints under the same decoder policy and keep historical scores separate.
 
 ## Optional MLX 8-bit backend
 
-**Validated on one 7B configuration.** On a Mac Studio M5 Ultra with MLX 0.32.5 and MLX LM 0.32.3.dev8+g0d4d3d04f, we repeated the [R3 Mixed](../research/markdown/completion-quality.md) selection panel with the base and four static checkpoints. All 2,160 responses matched the archived token IDs, chunks, termination, first-step EOS probability and margin. Replaying both streams through OpenInline 0.7.0 gave identical visible insertions. The original comparison used the same MLX runtime with a different adapter loader. This checks reproducibility on that setup. Other conversions and runtime versions need their own checks.
+**Historical validation on one 7B configuration.** Before the decoder check, we repeated the [R3 Mixed](../research/markdown/completion-quality.md) selection panel on a Mac Studio M5 Ultra with MLX 0.32.5 and MLX LM 0.32.3.dev8+g0d4d3d04f. The base and four static checkpoints matched all 2,160 archived responses on token IDs, chunks, termination, first-step EOS probability and margin. Replaying both streams through OpenInline 0.7.0 gave identical visible insertions. The original comparison used the same MLX runtime with a different adapter loader. Other conversions and runtime versions need their own checks.
 
 In an isolated Apple silicon environment with compatible `mlx` and `mlx-lm` packages plus the training dependencies, add `--mlx-base /path/to/local-q8` to preflight and capture. With `--execute` this path can use the GPU. The CPU default never imports MLX. No backend silently substitutes for another.
 

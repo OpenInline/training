@@ -65,6 +65,22 @@ class PlanTests(unittest.TestCase):
     "Install requirements-train.txt for adapter tests",
 )
 class AdapterTests(unittest.TestCase):
+    def test_loose_7b_weights_block_planning_and_loading(self):
+        import train
+
+        cfg = read_config(CONFIG)
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(train, "model_dir", return_value=Path(tmp)),
+            patch.object(train.Qwen2ForCausalLM, "from_pretrained") as load,
+        ):
+            (Path(tmp) / "model.safetensors").write_bytes(b"unexpected")
+            with self.assertRaisesRegex(ValueError, "Unexpected base model files"):
+                train.model_plan(cfg["adapter"], "7b")
+            with self.assertRaisesRegex(ValueError, "Unexpected base model files"):
+                train.load_adapter(cfg, {"size": "7b"})
+            load.assert_not_called()
+
     def test_no_implicit_execution(self):
         import train
 

@@ -43,6 +43,76 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "request IDs"):
             stream.replay(None, cases, {}, VOCAB)
 
+    def test_mlx_decoding_preserves_native_chunks_and_flush_boundaries(self):
+        for ids, chunks, expected in (
+            ([EOS], [""], [""]),
+            ([856, EOS], ["x", ""], [" x", ""]),
+            ([856, EOS], [" x", ""], [" x", ""]),
+            ([220, EOS], ["", ""], ["", " "]),
+            ([220], [""], [" "]),
+            ([262, 353, EOS], ["  ", " *", ""], ["   ", " *", ""]),
+            ([1, 2, 3], ["", "é", "!"], ["", " é", "!"]),
+            ([1, EOS], ["\tx", ""], ["\tx", ""]),
+            ([1, EOS], ["\nx", ""], ["\nx", ""]),
+        ):
+            with self.subTest(ids=ids, chunks=chunks):
+                tokenizer = Mock()
+                tokenizer.decode.return_value = "".join(expected)
+                stats = (-0.2, 1, -3.0) if ids[0] == EOS else (-3.0, ids[0], -0.2)
+                row = stream.observe(
+                    zip(ids, chunks, [stats] + [None] * (len(ids) - 1), strict=True),
+                    len(ids),
+                    VOCAB,
+                    mlx_tokenizer=tokenizer,
+                )
+                tokenizer.decode.assert_called_once_with(
+                    ids[:-1] if ids[-1] == EOS else ids, skip_special_tokens=False
+                )
+                self.assertEqual(stream.editor_chunks(row), expected)
+                self.assertEqual(stream.response(row, "")["raw"], "".join(expected))
+                self.assertEqual(row["chunks"], chunks)
+                self.assertEqual(row["raw"], "".join(chunks))
+                self.assertEqual(
+                    row["decoder_status"],
+                    "matched" if chunks == expected else "leading_space_restored",
+                )
+
+    def test_mlx_space_suppression_is_distinct_from_immediate_eos(self):
+        tokenizer = Mock()
+        tokenizer.decode.side_effect = [" ", ""]
+        rows = {
+            "space": stream.observe(
+                [(220, "", (-3.0, 220, -0.2)), (EOS, "", None)],
+                24, VOCAB, mlx_tokenizer=tokenizer,
+            ),
+            "stop": stream.observe(
+                [(EOS, "", (-0.2, 220, -3.0))], 24, VOCAB, mlx_tokenizer=tokenizer
+            ),
+        }
+        cases = {key: ({"language": "markdown"}, key) for key in rows}
+        suppressed = [{"key": key, "visible": ""} for key in rows]
+        with patch.object(stream, "editor", return_value=suppressed) as editor:
+            results = stream.replay(None, cases, rows, VOCAB, stream.MLX_DECODER)
+        jobs = editor.call_args.args[1]
+        self.assertEqual([job["chunks"] for job in jobs], [["", " "], [""]])
+        self.assertEqual(results["space"]["first_token_id"], 220)
+        self.assertEqual(results["space"]["raw"], " ")
+        self.assertEqual(results["stop"]["first_token_id"], EOS)
+        self.assertEqual(results["stop"]["raw"], "")
+
+    def test_mlx_evidence_requires_matching_policy(self):
+        row = answer() | {"full_decode": " x", "decoder_status": "leading_space_restored"}
+        stream.validate(row, 24, VOCAB, stream.MLX_DECODER)
+        with self.assertRaisesRegex(ValueError, "Unexpected decoder"):
+            stream.validate(row, 24, VOCAB)
+        for invalid in (
+            answer(),
+            row | {"full_decode": "  x"},
+            row | {"decoder_status": "matched"},
+        ):
+            with self.assertRaisesRegex(ValueError, "decoder evidence"):
+                stream.validate(invalid, 24, VOCAB, stream.MLX_DECODER)
+
     def test_reject_broken_evidence(self):
         for change in [
             {"raw": "other"},
@@ -144,7 +214,8 @@ class EvidenceTests(unittest.TestCase):
                     )
             requests.assert_not_called()
 
-    def test_pinned_round_trip_and_scoring(self):
+    @contextlib.contextmanager
+    def capture_fixture(self, backend):
         def mock_editor(folder, rows):
             prompts = [r["left"] + "·" + r["right"] for r in rows]
             if "chunks" not in rows[0]:
@@ -161,7 +232,12 @@ class EvidenceTests(unittest.TestCase):
 
         tok = Mock()
         tok.encode.return_value.ids = [151659, 42, 151661, 151660]
-        info = {"size": "7b", "versions": {"synthetic": "1"}}
+        info = {
+            "size": "7b",
+            "files": {},
+            "versions": {"synthetic": "1"},
+            "backend": backend,
+        }
         with (
             tempfile.TemporaryDirectory() as tmp,
             patch.object(inference, "editor", mock_editor),
@@ -174,7 +250,6 @@ class EvidenceTests(unittest.TestCase):
             tokenizer.from_file.return_value = tok
             folder = Path(tmp) / "demo"
             pin = invoke("example", "--output-dir", folder)
-            trace, output = folder / "trace.json", folder / "step.json"
             common = ["--requests", folder / "requests.jsonl"]
             capture = [
                 "capture",
@@ -190,6 +265,20 @@ class EvidenceTests(unittest.TestCase):
                 "--panel-sha256",
                 pin,
             ]
+            if backend == "mlx-q8":
+                capture.extend(["--mlx-base", tmp])
+
+            def replay_args(path):
+                return [
+                    "replay", *common, "--trace", path, "--trace-sha256", file_hash(path)
+                ]
+
+            yield invoke, folder, capture, replay_args, runner, mlx, tok, pin
+
+    def test_pinned_round_trip_and_scoring(self):
+        with self.capture_fixture("torch-cpu-bf16") as fixture:
+            invoke, folder, capture, replay_args, runner, mlx, _, pin = fixture
+            trace, output = folder / "trace.json", folder / "step.json"
             plan = json.loads(invoke(*capture))["plan_sha256"]
             with self.assertRaisesRegex(ValueError, "Plan changed"):
                 invoke(*capture, "--execute", "--expected", "bad", "--output", trace)
@@ -199,14 +288,8 @@ class EvidenceTests(unittest.TestCase):
                 invoke(*capture, "--execute", "--expected", plan, "--output", trace)
             )
             mlx.assert_not_called()
-            replay = [
-                "replay",
-                *common,
-                "--trace",
-                trace,
-                "--trace-sha256",
-                receipt["trace_sha256"],
-            ]
+            self.assertEqual(file_hash(trace), receipt["trace_sha256"])
+            replay = replay_args(trace)
             self.assertEqual(json.loads(invoke(*replay))["count"], 12)
             invoke(*replay, "--output", output)
             summary = report(folder / "panel.json", pin, [output])
@@ -222,6 +305,46 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Trace SHA"):
                 invoke(*replay)
             self.assertNotEqual(file_hash(trace), receipt["trace_sha256"])
+
+    def test_mlx_round_trip_and_mismatch_quarantine(self):
+        with self.capture_fixture("mlx-q8") as fixture:
+            invoke, folder, capture, replay_args, runner, mlx, tok, _ = fixture
+            preflight = json.loads(invoke(*capture))
+            policy = preflight["plan"]["shared"]["policy"]
+            self.assertEqual(policy["decoder"], stream.MLX_DECODER)
+            capture.extend(["--execute", "--expected", preflight["plan_sha256"]])
+            mlx.return_value = lambda ids, limit: iter(
+                [(856, "x", (-3.0, 856, -0.2)), (EOS, "", None)]
+            )
+            tok.decode.return_value = " x"
+            trace = folder / "mlx.json"
+            receipt = json.loads(invoke(*capture, "--output", trace))
+            self.assertEqual(receipt["decoder_counts"], {"leading_space_restored": 12})
+            runner.assert_not_called()
+            replay = replay_args(trace)
+            tok.decode.side_effect = AssertionError("No decoding during offline replay")
+            result = folder / "mlx-score.json"
+            self.assertEqual(
+                json.loads(invoke(*replay, "--output", result))["decoder_counts"],
+                receipt["decoder_counts"],
+            )
+            for reply in json.loads(result.read_bytes())["responses"].values():
+                self.assertEqual((reply["raw"], reply["visible"]), (" x", " x"))
+
+            tok.decode.side_effect = None
+            tok.decode.return_value = "\tx"
+            diagnostic = folder / "mismatch.json"
+            with self.assertRaisesRegex(ValueError, "MLX decoder mismatch"):
+                invoke(*capture, "--output", diagnostic)
+            rows = json.loads(diagnostic.read_bytes())["observations"].values()
+            for row in rows:
+                self.assertEqual(row["decoder_status"], "mismatch")
+                self.assertEqual(row["chunks"], ["x", ""])
+                self.assertNotIn("visible", row)
+            replay = replay_args(diagnostic)
+            with self.assertRaisesRegex(ValueError, "MLX decoder mismatch"):
+                invoke(*replay, "--output", folder / "invalid.json")
+            self.assertFalse((folder / "invalid.json").exists())
 
 
 @unittest.skipUnless(

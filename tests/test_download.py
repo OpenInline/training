@@ -136,6 +136,51 @@ class DownloadTests(unittest.TestCase):
             verify_model()
         self.run_hf.assert_not_called()
 
+    def test_sharded_snapshot_rejects_loose_weights_without_mutation(self):
+        folder = self.root / "snapshot"
+        folder.mkdir()
+        (folder / ".cache").mkdir()
+        (folder / "README.md").write_text("model card")
+        blob = self.root / "blob"
+        blob.write_bytes(b"verified")
+        names = ["model.safetensors.index.json"] + [
+            f"model-{i:05d}-of-00004.safetensors" for i in range(1, 5)
+        ]
+        for name in names:
+            (folder / name).symlink_to(blob)
+        spec = {"repo_id": "fixture/7B", "files": dict.fromkeys(names, sha(b"verified"))}
+        with (
+            patch.dict(os.environ, OPENINLINE_MODEL=str(folder)),
+            patch("common.model_spec", return_value=spec),
+        ):
+            verify_model("7b")
+            loose = folder / "model.safetensors"
+            loose.write_bytes(b"unverified")
+            with self.assertRaisesRegex(ValueError, "Unexpected .*model.safetensors"):
+                download_model("7b")
+            self.assertEqual(loose.read_bytes(), b"unverified")
+        self.run_hf.assert_not_called()
+
+    def test_conflicts_stop_managed_repair_before_download(self):
+        folder = self.root / "models" / self.qwen["repo_id"].split("/")[-1]
+        folder.mkdir(parents=True)
+        with patch.dict(os.environ, {}, clear=True), patch("common.ROOT", self.root):
+            for name in (
+                "extra.safetensors", "model.safetensors.index.json",
+                "Adapter_Config.json", "adapter_config.json", "pytorch_model.bin",
+                "adapter_model.bin", "adapter_model.safetensors",
+            ):
+                with self.subTest(name=name):
+                    conflict = folder / name
+                    conflict.write_bytes(b"keep")
+                    with self.assertRaisesRegex(ValueError, "Unexpected base model files") as err:
+                        download_model()
+                    self.assertIn(name, str(err.exception))
+                    self.assertEqual(list(folder.iterdir()), [conflict])
+                    self.assertEqual(conflict.read_bytes(), b"keep")
+                    conflict.unlink()
+        self.run_hf.assert_not_called()
+
     def test_empty_override_does_not_trigger_a_download(self):
         with patch.dict(os.environ, OPENINLINE_MODEL=""):
             with self.assertRaisesRegex(ValueError, "OPENINLINE_MODEL is empty"):

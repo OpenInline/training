@@ -7,12 +7,14 @@ from importlib.metadata import PackageNotFoundError, version
 from check_adapter import check_config
 from common import (
     check,
+    check_base_layout,
     checked,
     file_hash,
     model_dir,
     model_files,
     model_spec,
     unique_fields,
+    verify_base_files,
     verify_manifests,
 )
 from decisions import EOS
@@ -97,13 +99,7 @@ def base_identity(size, mlx_base):
         check(shards and shards == expected, "Unexpected MLX shard set")
     else:
         files = model_files(spec)
-        for name, digest in files.items():
-            checked(folder / name, digest)
-        check(
-            {p.name for p in folder.glob("*.safetensors")}
-            == {n for n in files if n.endswith(".safetensors")},
-            "Unexpected BF16 model shards",
-        )
+        verify_base_files(folder, files)
     return folder, files
 
 
@@ -238,10 +234,11 @@ def torch_stream(model, tokenizer, ids, limit, eos=EOS):
         inputs = torch.tensor([[token]], device="cpu", dtype=torch.long)
 
 
-def torch_runner(base, adapter, tokenizer):
+def torch_runner(base, adapter, tokenizer, files):
     import torch
     from transformers import Qwen2ForCausalLM
 
+    check_base_layout(base, files)
     model = Qwen2ForCausalLM.from_pretrained(
         base,
         dtype=torch.bfloat16,

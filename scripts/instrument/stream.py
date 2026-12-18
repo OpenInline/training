@@ -23,6 +23,7 @@ LANGUAGES = {
     "typescriptreact",
 }
 VOCAB = {"7b": 152064, "1.5b": 151936}
+MLX_DECODER = "mlx-leading-space-v1"
 
 
 def serialize(obj):
@@ -94,7 +95,26 @@ def tokenize(tokenizer, prompt, limit):
     return ids
 
 
-def observe(stream, limit, vocab):
+def decoder_status(raw, full):
+    if raw == full:
+        return "matched"
+    if full == " " + raw:
+        return "leading_space_restored"
+    return "mismatch"
+
+
+def editor_chunks(row):
+    """Keep buffered chunks in place and use the last flush for a lone space."""
+    check(row.get("decoder_status") != "mismatch", "MLX decoder mismatch")
+    chunks = row["chunks"]
+    if row.get("decoder_status") == "leading_space_restored":
+        chunks = chunks.copy()
+        first = next((i for i, text in enumerate(chunks) if text), len(chunks) - 1)
+        chunks[first] = " " + chunks[first]
+    return chunks
+
+
+def observe(stream, limit, vocab, *, mlx_tokenizer=None):
     """Each item carries token ID, decoder delta and optional first-step scores."""
     ids, chunks = [], []
     for token, chunk, stats in stream:
@@ -118,11 +138,17 @@ def observe(stream, limit, vocab):
         "best_other_logprob": best,
         "eos_margin": logp - best,
     }
-    validate(row, limit, vocab)
+    if mlx_tokenizer is not None:
+        # Exclude only the terminal EOS. At the length cap the last token is text.
+        tokens = ids[:-1] if ids[-1] == EOS else ids
+        full = mlx_tokenizer.decode(tokens, skip_special_tokens=False)
+        row["full_decode"] = full
+        row["decoder_status"] = decoder_status(row["raw"], full)
+    validate(row, limit, vocab, MLX_DECODER if mlx_tokenizer is not None else None)
     return row
 
 
-def validate(row, limit, vocab):
+def validate(row, limit, vocab, decoder=None):
     ids, chunks = row["token_ids"], row["chunks"]
     check(
         isinstance(ids, list)
@@ -164,25 +190,41 @@ def validate(row, limit, vocab):
         and row["eos_margin"] == eos - best,
         "Inconsistent first-step evidence",
     )
+    if decoder == MLX_DECODER:
+        full = row.get("full_decode")
+        check(
+            isinstance(full, str)
+            and row.get("decoder_status") == decoder_status(row["raw"], full),
+            "Inconsistent MLX decoder evidence",
+        )
+        if row["decoder_status"] == "mismatch":
+            # Keep the evidence for diagnosis. Replay must never score it.
+            return
+    else:
+        check(
+            decoder is None and "decoder_status" not in row and "full_decode" not in row,
+            "Unexpected decoder policy or evidence",
+        )
     validate_reply(response(row, ""))
 
 
 def response(row, visible):
+    check(row.get("decoder_status") != "mismatch", "MLX decoder mismatch")
     return {
         "first_token_id": row["first_token_id"],
-        "raw": row["raw"],
+        "raw": row.get("full_decode", row["raw"]),
         "visible": visible,
         "eos_margin": row["eos_margin"],
     }
 
 
-def replay(folder, cases, observations, vocab):
+def replay(folder, cases, observations, vocab, decoder=None):
     check(cases.keys() == observations.keys(), "Capture and request IDs differ")
     jobs = []
     for key, (gap, _) in cases.items():
         trace = observations[key]
-        validate(trace, budget(gap), vocab)
-        jobs.append({**gap, "chunks": trace["chunks"]})
+        validate(trace, budget(gap), vocab, decoder)
+        jobs.append({**gap, "chunks": editor_chunks(trace)})
     results = {}
     for key, output in zip(cases, editor(folder, jobs), strict=True):
         check(output["key"] == key, "Editor prompt changed")

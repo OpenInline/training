@@ -4,7 +4,16 @@ import argparse
 import json
 from pathlib import Path
 
-from common import SIZES, check, file_hash, model_dir, model_spec, verify_model
+from common import (
+    SIZES,
+    check,
+    check_base_layout,
+    file_hash,
+    model_dir,
+    model_files,
+    model_spec,
+    verify_model,
+)
 
 
 def check_config(cfg, spec, settings, depth=28):
@@ -83,6 +92,7 @@ def verify(folder, size, config, load=False):
                 f"Invalid factor {name}",
             )
         if load:
+            check_base_layout(base, model_files(model_spec(size)))
             model = Qwen2ForCausalLM.from_pretrained(
                 base, local_files_only=True, use_safetensors=True, dtype=torch.bfloat16
             )

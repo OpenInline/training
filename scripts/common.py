@@ -76,13 +76,41 @@ def model_files(spec):
     return spec["files"] | spec.get("model_files", {})
 
 
+def check_base_layout(folder, files):
+    """Reject alternate loader inputs, including case variants on macOS."""
+    # Transformers prefers loose weights to the shard index and can follow
+    # adapter_config.json to a different base. Leave unrelated cache files alone.
+    extras = []
+    for path in folder.iterdir():
+        name = path.name.casefold()
+        if path.name not in files and (
+            name == "adapter_config.json"
+            or name.endswith((".safetensors", ".safetensors.index.json"))
+            or (
+                name.startswith(("pytorch_model", "adapter_model"))
+                and name.endswith((".bin", ".bin.index.json"))
+            )
+        ):
+            extras.append(path.name)
+    check(
+        not extras,
+        f"Unexpected base model files in {folder}: {', '.join(sorted(extras))}",
+    )
+
+
+def verify_base_files(folder, files):
+    check(folder.is_dir(), f"Missing model directory: {folder}")
+    check_base_layout(folder, files)
+    for name, digest in files.items():
+        checked(folder / name, digest)
+
+
 def verify_model(size="1.5b"):
     verify_manifests()
     folder = model_dir(size)
-    check(folder.is_dir(), f"Missing model directory: {folder}")
-    for name, digest in model_files(model_spec(size)).items():
-        checked(folder / name, digest)
-    print("Verified", model_spec(size)["repo_id"], "Base", folder)
+    spec = model_spec(size)
+    verify_base_files(folder, model_files(spec))
+    print("Verified", spec["repo_id"], "Base", folder)
 
 
 def pins():
