@@ -30,6 +30,8 @@ The [G07 comparison](../models/go/v0.2.0.md#validation-after-selection) changed 
 
 **Check both sides of a boundary.** Stopping after `null` can prevent an extra condition or cut a required one short. Pair terminal and continuing cases. Score the whole insertion and inspect changed operands. The [Java studies](java/completion-boundaries.md) show why parse checks alone miss these errors. [Release details](../models/java/v0.1.0.md)
 
+On a separate development suite, the [1.5B J5 model](java/evidence-practice.md) matched 126 of 432 answers with evidence after the cursor, up from 68 with J4-B. It stopped just 15 times on 432 missing-information cases. Evaluate both the changed answer and the decision to stop.
+
 ## Which shortcuts did we test?
 
 | Question | Observation | What remains open |

@@ -16,6 +16,7 @@ OpenInline FIM has 283,282 rows in its default configuration and 287,211 across 
 
 - **Go 1.5B v0.4.0** adds [2,500 public training gaps](provenance.md#go-g09) before the same main stage as v0.3.0.
 - **Go v0.2.0 and v0.3.0** share the [same mixture](provenance.md#go-g07). The direct Go shard alone omits the shortest targets. G08 needs no supplemental dataset.
+- **Java v0.2.0** used 13,425 source-derived edits and 1,575 [original exercises](../research/java/evidence-practice.md#what-did-the-practice-add) through step 240. The public dataset excludes these exercises.
 - **Java v0.1.0** used [custom edits](../research/java/completion-boundaries.md#how-the-training-set-changed) from Java source gaps. The public import cannot reconstruct the selected spans.
 - **Markdown v0.2.0** uses all three public packages. [Rebuild the ordered inputs](../training/recipes/markdown-r8.md) to preserve revisits and update boundaries.
 

@@ -2,11 +2,12 @@
 
 [Key findings](findings.md) · [What you can reproduce](../reference/reproducibility.md) · [Glossary](../reference/glossary.md)
 
-The Go studies compare correctness and response time. The Java studies track whether a completion ends in the right place. The Markdown studies ask when to fill a gap, leave intact text alone or stop because a fact is missing.
+The Go studies compare correctness and response time. The Java studies track where a completion ends and how it uses facts in the file. The Markdown studies ask when to fill a gap, leave intact text alone or stop because a fact is missing.
 
 | Question | Where to start |
 |---|---|
 | What have we trained and why? | [Experiment registry](experiments.md) |
+| Does Java practice help when the answer comes after the cursor? | [J5 evidence practice](java/evidence-practice.md) |
 | What did the Java adapters learn about stopping? | [Java completion studies](java/completion-boundaries.md) |
 | Which cases did different teachers recover? | [Teacher-assisted selection](teacher-assisted-selection.md) |
 | Did lookup practice improve Markdown completions? | [R6 through R8](markdown/practice-and-rehearsal.md) |
@@ -23,7 +24,7 @@ The Go studies compare correctness and response time. The Java studies track whe
 | Does extra stop supervision preserve correct answers? | [R4 results and CSVs](markdown/r4/README.md) |
 | How do we choose checkpoints and compare models? | [Evaluation protocol](../evaluation/checkpoint-selection.md) |
 
-**Scope.** The [early Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../archive/early-experiments.md#markdown) provide a runnable starting point. This notebook covers the seven-language data expansion, the R4 objective study, the R5 writing releases, the Java J4-B release and subsequent Go and Markdown experiments. It reports aggregate development results. R4-public combines [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) and [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions). R8 adds [Markdown Practice](../training/recipes/markdown-r8.md). Both R5 and R8 weights are available on Hugging Face. The revised R5 examples, training order and raw captures remain local. Markdown drafting remains optional. The held test remains sealed.
+**Scope.** The [early Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../archive/early-experiments.md#markdown) provide a runnable starting point. This notebook covers the seven-language data expansion, the R4 objective study, the R5 writing releases, both Java releases and subsequent Go and Markdown experiments. It reports aggregate development results. R4-public combines [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) and [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions). R8 adds [Markdown Practice](../training/recipes/markdown-r8.md). Both R5 and R8 weights are available on Hugging Face. The revised R5 examples, training order and raw captures remain local. Markdown drafting remains optional. The held test remains sealed.
 
 ## Related work
 

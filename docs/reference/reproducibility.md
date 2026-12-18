@@ -14,6 +14,7 @@ A reader may be able to recover the exact input order without being able to repe
 | [Markdown R4-public](../training/recipes/markdown-r4.md) | Both revised studies and shared order | Yes, Paired and ten | 1,080 development prompts. Original R4 data and scores differ. |
 | [Markdown R5](../models/markdown/v0.1.0-rc1-7b.md#training-and-reproducibility) | Natural inputs. Revised prompts and order remain private. | No exact recipe | Some writing prompts are public. Original review and diagnostics are separate. |
 | [Markdown R8](../training/recipes/markdown-r8.md) | Both stages, validation and update boundaries | Separate two-stage trainer | Aggregate results. Release panels remain private. |
+| [Java J5](../models/java/v0.2.0.md) | Public source gaps. Selected edits, original exercises and order remain private. | [Design and settings](../research/java/evidence-practice.md), no exact recipe | Aggregate comparisons and per-format results. |
 | [Java J4-B](../models/java/v0.1.0.md) | Source gaps. Selected edits and order remain private. | No exact recipe | Aggregate comparisons. Original panels remain private. |
 
 ## What to record

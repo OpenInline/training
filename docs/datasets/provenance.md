@@ -34,9 +34,22 @@ The 1.5B checkpoint used all 20,000 gaps. The 7B checkpoint used 13,533 OpenInli
 
 The [dataset design notes](../research/markdown/dataset-design.md) explain the separate natural writing, factual completion and stop examples used after the early 10,200-row recipe. They cover source families, paired variants, contamination checks and the [R4 results](../research/markdown/r4/README.md). Keep archived manifests intact when experimenting. New source material needs its own provenance and redistribution review.
 
-The [R6–R8 studies](../research/markdown/practice-and-rehearsal.md#reconstructing-the-data) use a different training schedule. The later practice and rehearsal stages revisit some examples deliberately. The [Java mixtures](../research/java/completion-boundaries.md) also use selected public gaps with additional source-derived edits. The [R8 recipe](../training/recipes/markdown-r8.md) recovers the two-stage inputs. The Java edits and order remain private.
+The [R6–R8 studies](../research/markdown/practice-and-rehearsal.md#reconstructing-the-data) use a different training schedule. The later practice and rehearsal stages revisit some examples deliberately. The [R8 recipe](../training/recipes/markdown-r8.md) recovers the two-stage inputs.
 
 The earlier v0.1.0-rc1 [1.5B](../models/markdown/v0.1.0-rc1-1.5b.md#training-and-reproducibility) and [7B](../models/markdown/v0.1.0-rc1-7b.md#training-and-reproducibility) releases used R5, a revision of R4-public Paired. Of the same 8,232 scheduled examples, the released checkpoints saw 4,120 and 6,174 respectively. The [1.5B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) cover sources through step 52 and the [7B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Markdown-FIM-LoRA/blob/v0.1.0-rc1/TRAINING-CREDITS.txt) through step 78.
+
+## Java J5
+
+The [J4-B selection](../research/java/completion-boundaries.md#how-the-training-set-changed) used Java gaps from [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) and edits derived from the same source text. For [J5](../research/java/evidence-practice.md#what-did-the-practice-add) we kept the specialist examples and replaced 2,100 ordinary examples with original exercises. The source-derived targets came from the files. The additional exercises came from independently written generators.
+
+| Training scope | Source-derived | Original exercises | Total |
+|---|---:|---:|---:|
+| Full schedule, 320 updates | 17,900 | 2,100 | 20,000 |
+| Both released checkpoints, 240 updates each | 13,425 | 1,575 | 15,000 |
+
+Each released adapter saw the same 207,090 supervised positions, including end tokens. The 1,575 exercises included 1,350 answers and 225 immediate stops for missing or contradictory information. We verified the input tokens, supervision positions and labels against both runs.
+
+The [training credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Java-FIM-LoRA/blob/v0.2.0/TRAINING-CREDITS.txt) cover 12,328 distinct source credits from 1,571 projects. Multiple edits can share a credit. Source works retain their original terms. The exercise set, selected edits and exact order remain private. Importing the Java shard alone produces a different training set.
 
 ## Historical Go G06
 
