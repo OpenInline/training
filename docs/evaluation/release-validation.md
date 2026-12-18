@@ -43,7 +43,7 @@ For a gap after `return a +`, compare the token IDs, full decode, streamed text 
 
 In a saved Java replay, 1,967 of 17,584 streams omitted an initial space relative to full decoding. Preserving it changed 104 visible insertions and recovered 65 exact matches, all on continuations. These are repeated prompts across related builds. We kept the original grades. This diagnostic applies to the tested decoder and does not establish how another endpoint handles whitespace.
 
-Keep the original stream and record discrepancies separately. A space token followed by EOS is different from immediate EOS. The current [instrumented path](instrumented-inference.md) rejects a non-EOS first token paired with empty raw text. Investigate that failure before counting stops. Never add a space to every suggestion.
+Keep the original stream and record discrepancies separately. A space token followed by EOS is different from immediate EOS. The [instrumented MLX check](instrumented-inference.md#mlx-decoder-check) restores one leading ASCII space only when the token IDs confirm it. Other decoder discrepancies block scoring. Record the policy alongside the results. Never infer a missing space from streamed text alone.
 
 ## Record the release
 

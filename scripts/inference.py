@@ -4,12 +4,14 @@ import argparse
 import json
 import os
 import re
+from collections import Counter
 from pathlib import Path
 
 from common import SIZES, check, file_hash, sha
 from decisions import EOS, placements, read
 from instrument.stream import (
     EDITOR,
+    MLX_DECODER,
     VOCAB,
     budget,
     editor,
@@ -72,6 +74,8 @@ def capture(args, cases, data_hash):
             ]
         },
     }
+    if args.mlx_base:
+        shared["policy"]["decoder"] = MLX_DECODER
     plan = {"shared": shared, "adapter": adapter, "step": args.step}
     pin = digest(plan)
     if not args.execute:
@@ -94,15 +98,29 @@ def capture(args, cases, data_hash):
     )
     observations = {}
     for key, (ids, limit) in prepared.items():
-        observations[key] = observe(runner(ids, limit), limit, VOCAB[args.size])
-    replies = replay(args.editor, cases, observations, VOCAB[args.size])
-    for key, r in observations.items():
-        r["visible"] = replies[key]["visible"]
+        observations[key] = observe(
+            runner(ids, limit),
+            limit,
+            VOCAB[args.size],
+            mlx_tokenizer=tokenizer if args.mlx_base else None,
+        )
+    receipt = {"count": len(cases), "step": args.step}
+    decoder = shared["policy"].get("decoder")
+    counts = Counter()
+    if decoder:
+        counts.update(r["decoder_status"] for r in observations.values())
+        receipt["decoder_counts"] = counts
+    if not counts["mismatch"]:
+        replies = replay(args.editor, cases, observations, VOCAB[args.size], decoder)
+        for key, r in observations.items():
+            r["visible"] = replies[key]["visible"]
     checksum = publish(
         args.output, {"plan": plan, "plan_sha256": pin, "observations": observations}
     )
-    print(
-        json.dumps({"trace_sha256": checksum, "count": len(cases), "step": args.step})
+    print(json.dumps({"trace_sha256": checksum, **receipt}))
+    check(
+        not counts["mismatch"],
+        "MLX decoder mismatch. Diagnostic trace saved without editor results.",
     )
 
 
@@ -124,12 +142,20 @@ def replay_trace(args, cases, data_hash):
         "Inconsistent route",
     )
     rows = trace["observations"]
-    responses = replay(args.editor, cases, rows, VOCAB[shared["model"]["size"]])
+    decoder = shared["policy"].get("decoder")
+    check(
+        decoder is None
+        or (decoder == MLX_DECODER and shared["model"]["backend"] == "mlx-q8"),
+        "Unexpected decoder policy",
+    )
+    responses = replay(args.editor, cases, rows, VOCAB[shared["model"]["size"]], decoder)
     check(
         all(rows[k]["visible"] == r["visible"] for k, r in responses.items()),
         "Editor replay changed",
     )
     receipt = {"trace_sha256": checksum, "count": len(rows), "step": plan["step"]}
+    if decoder:
+        receipt["decoder_counts"] = Counter(r["decoder_status"] for r in rows.values())
     if args.output:
         check(
             shared["panel_sha256"]
