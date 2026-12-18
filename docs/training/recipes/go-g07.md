@@ -1,6 +1,6 @@
 # Go G07 · Reproduce the v0.2.0 recipe
 
-For [Go v0.3.0](go-g08.md), use the mixed study preparation and schedule check below. The G07 training and checkpoint selection commands reproduce the earlier adapter configuration.
+For [Go v0.3.0](go-g08.md) and [1.5B v0.4.0](go-g09.md), use the mixed study preparation and schedule check below. The G07 training and checkpoint selection commands reproduce the earlier adapter configuration.
 
 Both [1.5B](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Go-FIM-LoRA/tree/v0.2.0) and [7B](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Go-FIM-LoRA/tree/v0.2.0) use G07. You can rebuild the ordered training data, loss validation, attribution and optimizer schedule from public inputs. The editor panels used for checkpoint selection and confirmation remain private. A new fit can differ numerically from the published weights.
 

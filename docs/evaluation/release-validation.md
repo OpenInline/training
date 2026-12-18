@@ -11,7 +11,7 @@ This is a guide to interpreting release evidence and planning equivalent checks.
 3. **Check the adapter.** Verify architecture, dimensions and finite values against the matching base. For a supported recipe, use [the PEFT check](../training/README.md#5-check-the-selected-adapter).
 4. **Compare recall with base.** Use the same prompts and decoding limits for both routes. Discount text visible in the prompt. Examine long matches, adapter-only matches, altered identifiers and excluded-source probes separately. Keep raw examples private.
 
-The [Go v0.3.0 checks](../models/go/v0.3.0.md#distribution-checks) and [Markdown v0.2.0 checks](../models/markdown/v0.2.0.md#licensing-and-distribution-checks) describe their sample sizes and thresholds. Passing a bounded probe cannot rule out memorization.
+The [Go 1.5B v0.4.0 checks](../models/go/v0.4.0.md#distribution-checks), [Go v0.3.0 checks](../models/go/v0.3.0.md#distribution-checks) and [Markdown v0.2.0 checks](../models/markdown/v0.2.0.md#licensing-and-distribution-checks) describe their sample sizes and thresholds. Passing a bounded probe cannot rule out memorization.
 
 ## Compare what users will load
 

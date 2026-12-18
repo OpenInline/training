@@ -1,6 +1,6 @@
 # Go pilot source review
 
-[Original pilot](go-pilot.md) · [Current provenance guide](../datasets/provenance.md#go-g08)
+[Original pilot](go-pilot.md) · [Current provenance guide](../datasets/provenance.md#go-g09)
 
 The pilot contains 6,000 gaps from 5,393 Go Fix source pairs in 1,214 repositories. No repository contributes more than ten gaps. The only training source is the fixed Go code in the [pinned Go Fix SFT revision](https://huggingface.co/datasets/sumpterc/go-fix-sft/tree/2437eac046ed6318d9b42d332b54ca516bdb5959). The input code, instruction fields, chat templates, earlier model outputs, CodeSearchNet, Exercism and benchmark answers are excluded.
 

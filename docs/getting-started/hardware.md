@@ -30,6 +30,8 @@ The timer below is the last validation entry in each fit log, rounded to the nea
 
 | Fit | Base | Rows | Supervised tokens | Updates | Trainable parameters | Fit timer |
 |---|---|---:|---:|---:|---:|---:|
+| [Go G09-C](../research/go/ordinary-practice.md) | 1.5B | 22,500 | 331,242 | 40 + 320 | 18,464,768 | 1h 41m 41s |
+| [Go G09-C](../research/go/ordinary-practice.md) | 7B | 22,500 | 331,242 | 40 + 320 | 40,370,176 | 2h 49m 01s |
 | [Go G08](../models/go/v0.3.0.md) | 1.5B | 20,000 | 305,884 | 320 | 18,464,768 | 1h 01m 30s |
 | [Go G08](../models/go/v0.3.0.md) | 7B | 20,000 | 305,884 | 320 | 40,370,176 | 2h 38m 26s |
 | [Go G07](../models/go/v0.2.0.md) | 1.5B | 20,000 | 305,884 | 320 | 1,867,776 | 32m 10s |
@@ -43,6 +45,8 @@ The timer below is the last validation entry in each fit log, rounded to the nea
 | Markdown R3 Mixed | 7B | 6,000 | 50,893 | 92 | 40,370,176 | 25m 04s |
 | Markdown R3 A | 7B | 6,000 | 50,893 | 92 | 4,325,376 | 15m 24s |
 | Markdown R3 B | 7B | 6,000 | 50,893 | 92 | 40,370,176 | 25m 06s |
+
+G09-C sums the two stage timers and excludes pauses. The published 1.5B run shared the Studio with another fit. A serial run with a second initialization took 1h 06m 05s. The 7B transfer ran alone.
 
 G08 and G07 validated every 80 updates. Both G07 timers cover all 320 updates, including the final 80 after the selected 7B checkpoint. We subtracted 3,173 seconds of deliberate suspension from the 7B timer. Including setup, the two training phases took 33m 04s at 1.5B and 1h 30m 14s at 7B, excluding suspensions and the midpoint evaluation.
 

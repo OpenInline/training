@@ -12,7 +12,7 @@ A natural gap is an insertion removed from an existing source file. The three na
 
 | Language | Natural train | Natural validation | Natural held test | Optional train | Corpus v2 training evidence |
 |---|---:|---:|---:|---:|---|
-| Go | 65,346 | 2,070 | 4,510 | 10,000 | G07 and G08 mixture, 1.5B and 7B |
+| Go | 65,346 | 2,070 | 4,510 | 10,000 | G07 and G08 mixture, plus [G09 practice](provenance.md#go-g09) at both sizes |
 | Rust | 50,134 | 2,411 | 3,482 | 1,510 | No fit |
 | Python | 40,081 | 2,136 | 3,550 | 3,328 | No fit |
 | Java | 47,316 | 1,973 | 3,274 | 5,029 | [J1 through J4](../research/java/completion-boundaries.md), custom mixtures |
@@ -38,7 +38,7 @@ Of the original 48 training selections, **one has a completed fit**. A selection
 
 ### Go release mixture
 
-G07 used 18,063 public Go examples and 1,937 retained G06 gaps. It is a [separate selection](provenance.md#go-g07) outside the original 48. The [G08 capacity study](../research/go/adapter-architecture.md) kept the same examples and training order. Neither study tests the standalone Go `20k` subset.
+G07 used 18,063 public Go examples and 1,937 retained G06 gaps. It is a [separate selection](provenance.md#go-g07) outside the original 48. The [G08 capacity study](../research/go/adapter-architecture.md) kept the same examples and training order. [G09-C](../research/go/ordinary-practice.md) added 2,500 ordinary gaps before this stage. These studies do not test the standalone Go `20k` subset.
 
 ### Java research mixtures
 

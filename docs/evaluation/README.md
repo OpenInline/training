@@ -24,7 +24,7 @@ Keep the [two benchmark bridges](../../benchmarks/README.md) in their original d
 
 ## Historical boundaries
 
-The public HTTP and instrumented tools intentionally pin different editor builds. Newer [Java](../models/java/v0.1.0.md) and [Markdown](../models/markdown/v0.2.0.md) comparisons used OpenInline 0.10.1. [Go G08](../models/go/v0.3.0.md#format-comparison) also checked the new captures through 0.11.0. Replaying a different editor version can change visible whitespace and suppression. Check [public coverage](../reference/reproducibility.md) before attempting a replication.
+The public HTTP and instrumented tools intentionally pin different editor builds. Newer [Java](../models/java/v0.1.0.md) and [Markdown](../models/markdown/v0.2.0.md) comparisons used OpenInline 0.10.1. [Go G08](../models/go/v0.3.0.md#format-comparison) and [G09-C](../models/go/v0.4.0.md#format-comparison) also checked the new captures through 0.11.0. Replaying a different editor version can change visible whitespace and suppression. Check [public coverage](../reference/reproducibility.md) before attempting a replication.
 
 ---
 

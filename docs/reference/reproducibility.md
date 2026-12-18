@@ -9,6 +9,7 @@ A reader may be able to recover the exact input order without being able to repe
 | [Go G06](../training/recipes/go-g06.md) | Ordered 20,000 rows and validation | Yes. Historical 7B validation cadence differs. | Older HTTP panels. Additional release probes are separate. |
 | [Go G07](../training/recipes/go-g07.md) | Mixed rows, validation and optimizer groups | Yes, including midpoint resume | Loss validation and scoring helpers. Editor panels remain private. |
 | [Go G08](../training/recipes/go-g08.md) | Same inputs and groups as G07 | Settings documented. Separate full-depth driver. | Reused editor panels remain private. |
+| [Go G09-C](../training/recipes/go-g09.md) | Verify the added 2,500 gaps in order and the unchanged main schedule | Two-stage settings documented. No G09-C execution driver. | Development and release panels remain private. |
 | [Early Markdown](../training/recipes/markdown-10k.md) | 10,200 rows and validation | Yes, single stage | Public HTTP, challenge and paired suites. Review alternatives separately. |
 | [Markdown R4-public](../training/recipes/markdown-r4.md) | Both revised studies and shared order | Yes, Paired and ten | 1,080 development prompts. Original R4 data and scores differ. |
 | [Markdown R5](../models/markdown/v0.1.0-rc1-7b.md#training-and-reproducibility) | Natural inputs. Revised prompts and order remain private. | No exact recipe | Some writing prompts are public. Original review and diagnostics are separate. |
