@@ -16,6 +16,7 @@ A reader may be able to recover the exact input order without being able to repe
 | [Markdown R8](../training/recipes/markdown-r8.md) | Both stages, validation and update boundaries | Separate two-stage trainer | Aggregate results. Release panels remain private. |
 | [Java J5](../models/java/v0.2.0.md) | Public source gaps. Selected edits, original exercises and order remain private. | [Design and settings](../research/java/evidence-practice.md), no exact recipe | Aggregate comparisons and per-format results. |
 | [Java J4-B](../models/java/v0.1.0.md) | Source gaps. Selected edits and order remain private. | No exact recipe | Aggregate comparisons. Original panels remain private. |
+| [Rust RS2-B](../models/rust/v0.1.0.md) | Public source gaps. Original exercises and order remain private. | [Stage sizes and selected steps](../research/experiments.md#later-studies), no exact recipe | Aggregate development, qualification and format comparisons. |
 
 ## What to record
 

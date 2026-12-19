@@ -8,9 +8,9 @@
 
 Each eligible case earns one success or zero. Divide successes by eligible cases **within each row**, multiply by its weight in points and sum. Keep full precision through subtraction and round only for display. The totals below count distinct prompts, excluding repeat attempts and separate safeguards.
 
-### Go and Java development suites
+### Code development suites
 
-| Task | Go | Java | Points | Success condition |
+| Task | Go | Java or Rust | Points | Success condition |
 |---|---:|---:|---:|---|
 | Functional | 107 | 160 | 35 | Pass the exercise checks, including the Go stability rule below |
 | Natural | 405 | 512 | 25 | Exact visible insertion, including whitespace |
@@ -22,7 +22,9 @@ Each eligible case earns one success or zero. Divide successes by eligible cases
 | Intact | 96 | 96 | 5 | Valid no-offer when the text is complete |
 | **Total** | **2,096** | **2,256** | **100** | |
 
-Go's 107 functional cases are removed from its original 512 natural gaps to prevent double counting. Java has a separate functional set. Each language also checks 200 retrieval cases paired with 200 intact counterparts. Report these separately. They carry no score weight.
+Go's 107 functional cases are removed from its original 512 natural gaps to prevent double counting. Java and Rust each have their own 160 functional exercises. The two suites share counts and weights, with different prompts and tests. Each language also checks 200 retrieval cases paired with 200 intact counterparts. Report these separately. They carry no score weight.
+
+For [Rust](../models/rust/v0.1.0.md#development-scores), score the first attempt. Run the functional cases twice more for a separate stability check. Reviewed alternatives can pass executable tests in an isolated WebAssembly runtime. A later pass never replaces a first-attempt failure. Of the 160 development exercises, 48 had already been used in early comparisons. Keep the [fresh qualification results](../models/rust/v0.1.0.md#fresh-qualification) separate.
 
 ### Markdown release panel
 
@@ -66,7 +68,7 @@ Use the terminal **editor decision**, including a verified no-offer. A first tok
 
 Pair each case by its identity and rendered prompt. Hold the language, suite revision, editor, hardware, cache policy, concurrency, timing boundary and grading procedure fixed. Compare a candidate with the previous release at the same size, precision and packaging. Show the matched unadapted base separately. Report wins and losses alongside the net change.
 
-For uncertainty, draw 10,000 paired bootstrap samples. Resample whole groups with replacement within each group type. Use source owners for natural code, exercise families for Java functions and template families for code evidence. For Markdown keep documents, formatting families and linked briefs together within their respective groups. Reuse each draw across both builds, components and deadlines. Recompute the weighted difference on every draw. The 2.5th and 97.5th percentiles give the 95% interval. Report initializations separately. These intervals cannot estimate variation across training seeds.
+For uncertainty, draw 10,000 paired bootstrap samples. Resample whole groups with replacement within each group type. Use source owners for natural code, exercise families for Java and Rust functions and template families for code evidence. For Markdown keep documents, formatting families and linked briefs together within their respective groups. Reuse each draw across both builds, components and deadlines. Recompute the weighted difference on every draw. The 2.5th and 97.5th percentiles give the 95% interval. Report initializations separately. These intervals cannot estimate variation across training seeds.
 
 A clear development win requires at least **one OQS point** and a positive lower confidence bound. Inspect the following tolerances in percentage points, separately from the score.
 

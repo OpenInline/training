@@ -7,6 +7,7 @@
 | Go | [1.5B v0.4.0](../models/go/v0.4.0.md) · [7B v0.3.0](../models/go/v0.3.0.md) | G09-C main step 320 at 1.5B, G08 wide step 320 at 7B |
 | Java | [v0.2.0](../models/java/v0.2.0.md) | [J5 wide with practice](java/evidence-practice.md#why-step-240), step 240 at both sizes |
 | Markdown | [v0.2.0](../models/markdown/v0.2.0.md) | R8 T78 at 1.5B, B104 at 7B |
+| Rust | [v0.1.0](../models/rust/v0.1.0.md) | RS2-B main step 320 at 1.5B, [step 160 at 7B](../models/rust/v0.1.0.md#why-step-160-at-7b) |
 
 The [Go](../models/go/README.md), [Java](../models/java/README.md) and [Markdown](../models/markdown/README.md) histories retain the earlier versions. The [later schedules](#later-studies) include J5 and the other studies behind the current releases.
 
@@ -137,6 +138,10 @@ A stage can start from an earlier adapter and feed several experiments. This led
 | G09 midpoint | 1.5B | B and D stopped after half the schedule | 10,030 | 160 |
 | G09-C first stage | 7B | Ordinary, initialization 702 | 2,500 | 40 |
 | G09-C main | 7B | Full continuation, kept G08 for release | 20,000 | 320 |
+| RS2-B warm-up | 1.5B and 7B | Shared parent per size, including 1,000 original exercises | 2,500 | 40 |
+| RS2-B main | 1.5B and 7B | Full schedule at each size, including 2,100 original exercises | 20,000 | 320 |
+
+The [Rust release](../models/rust/v0.1.0.md) used the full main stage at 1.5B. At 7B the selected step 160 used 10,014 main examples, including 1,050 original exercises. The table counts the complete schedules behind these releases.
 
 [Extra Go practice](go/ordinary-practice.md) compares ordinary and specialist examples, the two 1.5B initializations and the 7B transfer.
 

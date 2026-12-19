@@ -51,6 +51,17 @@ Each released adapter saw the same 207,090 supervised positions, including end t
 
 The [training credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Java-FIM-LoRA/blob/v0.2.0/TRAINING-CREDITS.txt) cover 12,328 distinct source credits from 1,571 projects. Multiple edits can share a credit. Source works retain their original terms. The exercise set, selected edits and exact order remain private. Importing the Java shard alone produces a different training set.
 
+## Rust RS2-B
+
+[Both Rust releases](../models/rust/v0.1.0.md) start with 1,500 public gaps and 1,000 original exercises. The main schedule mixes 17,900 public gaps and 2,100 exercises. Each row below includes warm-up and only the main updates through the selected checkpoint.
+
+| Size and credits | Main step | Crate gaps | GitHub gaps | Exercises | Total | Source projects |
+|---|---:|---:|---:|---:|---:|---:|
+| [1.5B](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-Rust-FIM-LoRA/blob/v0.1.0/TRAINING-CREDITS.txt) | 320 | 15,352 | 4,048 | 3,100 | 22,500 | 3,171 |
+| [7B](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Rust-FIM-LoRA/blob/v0.1.0/TRAINING-CREDITS.txt) | 160 | 8,234 | 2,230 | 2,050 | 12,514 | 2,854 |
+
+The two sizes share examples. A single credited source can supply multiple gaps. The [public Rust shard](openinline-fim.md#prepare-a-rust-experiment) excludes the original exercises and the training order.
+
 ## Historical Go G06
 
 The [Go 1.5B v0.1.0 release](../models/go/v0.1.0-1.5b.md) uses G06. Review of the [earlier G04 selection](https://github.com/OpenInline/training/blob/3669bb2fb2bde3f649c61d3a9c322238a3e95353/manifests/go-train.tsv) identified 73 files across 53 projects with provenance, generated-code or license signals. We removed all 100 affected gaps and excluded their near-duplicate clusters. The replacements use different functions on 100 retained files across 91 projects outside those 53. Each preserves the original gap kind and repository license label.

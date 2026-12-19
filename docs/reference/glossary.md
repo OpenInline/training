@@ -22,12 +22,13 @@
 
 ## Reading identifiers
 
-**G** denotes a Go study and **J** a Java study. Early Markdown runs used several names including M06 and MD7. **R** identifies a later Markdown study. A letter after the study usually identifies a particular training variant.
+**G** denotes a Go study, **J** a Java study and **RS** a Rust study. Early Markdown runs used several names including M06 and MD7. **R** identifies a later Markdown study. A letter after the study usually identifies a particular training variant.
 
 - **G08 wide** trained both attention and feed-forward projections across all 28 blocks.
 - **G09-C** is the ordinary Go practice arm. [Compare it with G08](../research/go/ordinary-practice.md#matched-results).
 - **J5 wide** adapts attention and feed-forward projections in all 28 Java model blocks.
 - **J4-B step 160** identifies the B variant of Java study 4 after 160 updates.
+- **[RS2-B step 160](../models/rust/v0.1.0.md#why-step-160-at-7b)** counts 160 main updates after 40 warm-up updates in the 7B Rust run.
 - **R8 T78** means 78 updates of the 1.5B second stage after the 192-update warm-up. **B104** uses all 104 second-stage updates at 7B.
 
 Study IDs identify experiments. Version tags identify downloadable artifacts. The same version number can refer to different experiments across languages.
