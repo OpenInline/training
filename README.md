@@ -6,13 +6,14 @@ Train and evaluate local models that complete text at the cursor. [OpenInline](h
 
 ## Choose a model
 
-All three languages have **1.5B and 7B** releases. Choose a LoRA to switch languages on a shared base or a standalone BF16, MLX or GGUF build to load directly.
+Each language has **1.5B and 7B** releases. Choose a LoRA to switch languages on a shared base or a standalone BF16, MLX or GGUF build to load directly.
 
 | Language | Release | Before you choose |
 |---|---|---|
 | [Go](docs/models/go/README.md) | [1.5B v0.4.0](docs/models/go/v0.4.0.md) · [7B v0.3.0](docs/models/go/v0.3.0.md) | Pin by size. Prefer 8-bit when it fits and review suggested settings. |
 | [Markdown](docs/models/markdown/README.md) | [v0.2.0](docs/models/markdown/v0.2.0.md) | Choose 7B for drafting. Both sizes guess fewer missing facts but leave more formatting gaps blank. |
 | [Java](docs/models/java/README.md) | [v0.2.0](docs/models/java/v0.2.0.md) | Both sizes recover more values from context. Check defaults and return statements. |
+| [Rust](docs/models/rust/README.md) | [v0.1.0](docs/models/rust/v0.1.0.md) | Prefer 7B for functional edits. Review inferred values and error propagation. |
 
 [Compare formats](docs/models/README.md) · [Browse Hugging Face](https://huggingface.co/OpenInline) · [Use the extension](https://github.com/OpenInline/OpenInline)
 

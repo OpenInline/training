@@ -47,7 +47,7 @@ Save the printed SHA-256 of `import.json` outside the import folder. Install the
     --config configs/go-20k.toml
 ```
 
-Training requires explicit `--execute` and a new `--output` directory. Only single direct language configurations support `--development`. They add the `answer` label expected by the study reader. The trainer checks split digests, prompt disjointness, token budgets and the base. Re-run verification from the pinned files before a fit. The historical Markdown `--study` path uses a different pin and supports authored stops. This standalone Rust import has no completed fit in the [experiment registry](../research/experiments.md). Go and Java results use different selections.
+Training requires explicit `--execute` and a new `--output` directory. Only single direct language configurations support `--development`. They add the `answer` label expected by the study reader. The trainer checks split digests, prompt disjointness, token budgets and the base. Re-run verification from the pinned files before a fit. The historical Markdown `--study` path uses a different pin and supports authored stops. This standalone import uses a different split from [Rust v0.1.0](../models/rust/v0.1.0.md#training-and-source-recall). That release also used original exercises and a private order. Go and Java results likewise use custom selections.
 
 ---
 

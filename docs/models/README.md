@@ -1,6 +1,6 @@
 # Choose a model
 
-[Go](go/README.md) · [Markdown](markdown/README.md) · [Java](java/README.md) · [Reproducing a release](../reference/reproducibility.md)
+[Go](go/README.md) · [Markdown](markdown/README.md) · [Java](java/README.md) · [Rust](rust/README.md) · [Reproducing a release](../reference/reproducibility.md)
 
 Start with the language and your runtime. **1.5B** uses less memory. **7B** generally recovered more source text in our code comparisons. Local latency depends on the device, context length and serving software. Check the language guide for exceptions before choosing a quantization.
 
