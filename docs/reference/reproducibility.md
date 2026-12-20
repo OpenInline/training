@@ -17,6 +17,9 @@ A reader may be able to recover the exact input order without being able to repe
 | [Java J5](../models/java/v0.2.0.md) | Public source gaps. Selected edits, original exercises and order remain private. | [Design and settings](../research/java/evidence-practice.md), no exact recipe | Aggregate comparisons and per-format results. |
 | [Java J4-B](../models/java/v0.1.0.md) | Source gaps. Selected edits and order remain private. | No exact recipe | Aggregate comparisons. Original panels remain private. |
 | [Rust RS2-B](../models/rust/v0.1.0.md) | Public source gaps. Original exercises and order remain private. | [Stage sizes and selected steps](../research/experiments.md#later-studies), no exact recipe | Aggregate development, qualification and format comparisons. |
+| [TypeScript TS2](../models/typescript/v0.1.0.md) | Public gaps, private exercises and ordering | No exact fit. See [counts and credits](../datasets/provenance.md#typescript-ts2). | [Development and fresh comparisons](../models/typescript/v0.1.0.md#development-scores) |
+
+The [Python and Rust follow-ups](../research/python-and-rust.md) report aggregate development results. Their targeted exercises and evaluation cases remain private. The [JavaScript and JSX transfer study](../models/typescript/v0.1.0.md#javascript-and-jsx) used the TypeScript weights without another fit.
 
 ## What to record
 

@@ -2,7 +2,7 @@
 
 **Corpus snapshot · 16 December 2026** · [Public recipes](README.md) · [Markdown results](../research/markdown/practice-and-rehearsal.md) · [Evaluation methods](../evaluation/checkpoint-selection.md)
 
-**Go, Java, Markdown and Rust have releases based on this collection.** [G08](../models/go/v0.3.0.md) and [G07](../models/go/v0.2.0.md) used a mixture of public Go rows and G06 examples. Markdown used the original `decisions-6k` selection and later variants. Java used custom selections of public FIM rows. Rust combined public source gaps with original exercises. The inventory reports published training evidence for each language.
+**Go, Java, Markdown, Rust and TypeScript have releases based on this collection.** [G08](../models/go/v0.3.0.md) and [G07](../models/go/v0.2.0.md) used a mixture of public Go rows and G06 examples. Markdown used the original `decisions-6k` selection and later variants. Java used custom selections of public FIM rows. Rust and TypeScript combined public source gaps with original exercises. The inventory distinguishes development studies from published models.
 
 The [public dataset](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) is a filtered training edition with 283,282 default and 287,211 total examples. The larger inventory below describes the local parent collection. Its optional tasks and evaluation panels are excluded from the release. The [first training run](../getting-started/first-training-run.md) uses separate historical Go and Markdown inputs.
 
@@ -14,10 +14,10 @@ A natural gap is an insertion removed from an existing source file. The three na
 |---|---:|---:|---:|---:|---|
 | Go | 65,346 | 2,070 | 4,510 | 10,000 | G07 and G08 mixture, plus [G09 practice](provenance.md#go-g09) at both sizes |
 | Rust | 50,134 | 2,411 | 3,482 | 1,510 | [RS2-B](../models/rust/v0.1.0.md), custom mixture at both sizes |
-| Python | 40,081 | 2,136 | 3,550 | 3,328 | No fit |
+| Python | 40,081 | 2,136 | 3,550 | 3,328 | [PY1–PY3](../research/python-and-rust.md#python), development only |
 | Java | 47,316 | 1,973 | 3,274 | 5,029 | [J1 through J4](../research/java/completion-boundaries.md) and [J5](../research/java/evidence-practice.md), custom mixtures |
-| JavaScript and JSX | 36,737 | 2,369 | 4,921 | 3,397 | No fit |
-| TypeScript and TSX | 57,772 | 2,343 | 5,585 | 7,389 | No published fit |
+| JavaScript and JSX | 36,737 | 2,369 | 4,921 | 3,397 | [Transfer from TS2](../models/typescript/v0.1.0.md#javascript-and-jsx), no dedicated fit |
+| TypeScript and TSX | 57,772 | 2,343 | 5,585 | 7,389 | [TS2](../models/typescript/v0.1.0.md), custom mixture at both sizes |
 | Markdown | 23,726 | 1,248 | 2,798 | 1,295 | Selected mixtures only |
 | **Total** | **321,112** | **14,550** | **28,120** | **31,948** | |
 

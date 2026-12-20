@@ -10,7 +10,7 @@ Each eligible case earns one success or zero. Divide successes by eligible cases
 
 ### Code development suites
 
-| Task | Go | Java or Rust | Points | Success condition |
+| Task | Go | Java, Rust or TypeScript | Points | Success condition |
 |---|---:|---:|---:|---|
 | Functional | 107 | 160 | 35 | Pass the exercise checks, including the Go stability rule below |
 | Natural | 405 | 512 | 25 | Exact visible insertion, including whitespace |
@@ -22,9 +22,11 @@ Each eligible case earns one success or zero. Divide successes by eligible cases
 | Intact | 96 | 96 | 5 | Valid no-offer when the text is complete |
 | **Total** | **2,096** | **2,256** | **100** | |
 
-Go's 107 functional cases are removed from its original 512 natural gaps to prevent double counting. Java and Rust each have their own 160 functional exercises. The two suites share counts and weights, with different prompts and tests. Each language also checks 200 retrieval cases paired with 200 intact counterparts. Report these separately. They carry no score weight.
+Go's 107 functional cases are removed from its original 512 natural gaps to prevent double counting. Java, Rust and TypeScript each have their own 160 functional exercises. These three suites share counts and weights, with different prompts and tests. Each language also checks 200 retrieval cases paired with 200 intact counterparts. Report these separately. They carry no score weight.
 
 For [Rust](../models/rust/v0.1.0.md#development-scores), score the first attempt. Run the functional cases twice more for a separate stability check. Reviewed alternatives can pass executable tests in an isolated WebAssembly runtime. A later pass never replaces a first-attempt failure. Of the 160 development exercises, 48 had already been used in early comparisons. Keep the [fresh qualification results](../models/rust/v0.1.0.md#fresh-qualification) separate.
+
+[TypeScript and TSX](../models/typescript/v0.1.0.md#development-scores) use the first visible decision. Two more functional attempts measure stability separately. The fresh qualification and [JavaScript transfer](../models/typescript/v0.1.0.md#javascript-and-jsx) panels have separate estimates. The [Python study](../research/python-and-rust.md#python) used a different development score.
 
 ### Markdown release panel
 

@@ -108,8 +108,10 @@ class ReleaseDocsTests(unittest.TestCase):
     def test_versioned_downloads(self):
         models = ROOT / "docs/models"
         pins = {}
+        names = {}
         for row in records(models / "adapters.csv"):
             key = (row["language"].lower(), row["size"], row["version"])
+            self.assertEqual(names.setdefault(key[0], row["language"]), row["language"])
             self.assertNotIn(key, pins)
             self.assertRegex(row["adapter_sha256"], r"^[0-9a-f]{64}$")
             pins[key] = row["adapter_sha256"]
@@ -130,7 +132,7 @@ class ReleaseDocsTests(unittest.TestCase):
                 ]
                 self.assertTrue(sizes)
                 for size in sizes:
-                    stem = f"OpenInline/Qwen2.5-Coder-{size}-{language.title()}-FIM"
+                    stem = f"OpenInline/Qwen2.5-Coder-{size}-{names[language]}-FIM"
                     for build in ("LoRA", "BF16", "MLX-8bit", "MLX-4bit", "GGUF"):
                         url = f"https://huggingface.co/{stem}-{build}/tree/{version}"
                         self.assertIn(f"]({url})", text)

@@ -22,7 +22,7 @@
 
 ## Reading identifiers
 
-**G** denotes a Go study, **J** a Java study and **RS** a Rust study. Early Markdown runs used several names including M06 and MD7. **R** identifies a later Markdown study. A letter after the study usually identifies a particular training variant.
+**G** denotes a Go study, **J** a Java study, **RS** a Rust study, **TS** a TypeScript study and **PY** a Python study. Early Markdown runs used several names including M06 and MD7. **R** identifies a later Markdown study. A letter after the study usually identifies a particular training variant.
 
 - **G08 wide** trained both attention and feed-forward projections across all 28 blocks.
 - **G09-C** is the ordinary Go practice arm. [Compare it with G08](../research/go/ordinary-practice.md#matched-results).
