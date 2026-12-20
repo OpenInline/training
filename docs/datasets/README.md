@@ -19,6 +19,7 @@ OpenInline FIM has 283,282 rows in its default configuration and 287,211 across 
 - **Java v0.2.0** used 13,425 source-derived edits and 1,575 [original exercises](../research/java/evidence-practice.md#what-did-the-practice-add) through step 240. The public dataset excludes these exercises.
 - **Java v0.1.0** used [custom edits](../research/java/completion-boundaries.md#how-the-training-set-changed) from Java source gaps. The public import cannot reconstruct the selected spans.
 - **Rust v0.1.0** combined public Rust gaps with [original exercises](../models/rust/v0.1.0.md#training-and-source-recall). These account for 3,100 of 22,500 examples through the 1.5B checkpoint and 2,050 of 12,514 at 7B. The exercises and order remain private.
+- **TypeScript v0.1.0** uses 7,000 public gaps and 480 [original exercises](provenance.md#typescript-ts2) through step 80 at both sizes.
 - **Markdown v0.2.0** uses all three public packages. [Rebuild the ordered inputs](../training/recipes/markdown-r8.md) to preserve revisits and update boundaries.
 
 The [local research collection](corpus-v2.md) contains 321,112 natural training gaps plus 31,948 optional tasks. The published FIM edition is a filtered selection. The local held tests and optional task sets are excluded. The earlier [Go G06](../training/recipes/go-g06.md) and [10,200-row Markdown](../training/recipes/markdown-10k.md) recipes use separate sources.

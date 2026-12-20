@@ -34,6 +34,18 @@ The [G07 comparison](../models/go/v0.2.0.md#validation-after-selection) changed 
 
 On a separate development suite, the [1.5B J5 model](java/evidence-practice.md) matched 126 of 432 answers with evidence after the cursor, up from 68 with J4-B. It stopped just 15 times on 432 missing-information cases. Evaluate both the changed answer and the decision to stop.
 
+## Python and Rust · Does the model know which value applies?
+
+On Python, the model often repeated the revised value but missed the instruction to invert a Boolean. On Rust, added practice improved factual matches by 94 and 84 across two seeds. Both runs lost 16 correct explicit overrides. A model that learns the common fallback can look better on average while missing a less frequent instruction that changes the answer.
+
+[Python and Rust comparisons](python-and-rust.md) · [Rust release qualification](../models/rust/v0.1.0.md#fresh-qualification)
+
+## TypeScript · Does the improvement carry over to JavaScript?
+
+Both sizes passed 14 more plain JavaScript functions out of 120. But when a fact appeared after the cursor, the 7B model recovered only 69 of 288 plain JavaScript answers, down from 117 for base. Separate those cases from JSX and ordinary source completions before deciding where to use the adapter.
+
+[JavaScript and JSX transfer](../models/typescript/v0.1.0.md#javascript-and-jsx) · [Why TS2 shipped at step 80](../models/typescript/v0.1.0.md#why-step-80)
+
 ## Which shortcuts did we test?
 
 | Question | Observation | What remains open |

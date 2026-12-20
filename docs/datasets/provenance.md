@@ -62,6 +62,12 @@ The [training credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-Java-F
 
 The two sizes share examples. A single credited source can supply multiple gaps. The [public Rust shard](openinline-fim.md#prepare-a-rust-experiment) excludes the original exercises and the training order.
 
+## TypeScript TS2
+
+Both [TypeScript releases](../models/typescript/v0.1.0.md) used the same 7,480 presentations and 110,959 supervised positions including EOS. The [public snapshot](https://huggingface.co/datasets/OpenInline/OpenInline-FIM/tree/86f00b1089089f98441ad9105dd3a1475f1926dc) supplies 7,000 gaps from 1,843 projects. The remaining 480 original exercises and the exact ordering are private. JavaScript and JSX were evaluated separately for transfer.
+
+The 6,803 credits include sources under MIT, Apache 2.0, BSD and ISC terms. Review the [1.5B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-1.5B-TypeScript-FIM-LoRA/blob/v0.1.0/TRAINING-CREDITS.txt) or [7B credits](https://huggingface.co/OpenInline/Qwen2.5-Coder-7B-TypeScript-FIM-LoRA/blob/v0.1.0/TRAINING-CREDITS.txt) for source attribution and file notices.
+
 ## Historical Go G06
 
 The [Go 1.5B v0.1.0 release](../models/go/v0.1.0-1.5b.md) uses G06. Review of the [earlier G04 selection](https://github.com/OpenInline/training/blob/3669bb2fb2bde3f649c61d3a9c322238a3e95353/manifests/go-train.tsv) identified 73 files across 53 projects with provenance, generated-code or license signals. We removed all 100 affected gaps and excluded their near-duplicate clusters. The replacements use different functions on 100 retained files across 91 projects outside those 53. Each preserves the original gap kind and repository license label.

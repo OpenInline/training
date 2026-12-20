@@ -2,13 +2,15 @@
 
 [Key findings](findings.md) · [What you can reproduce](../reference/reproducibility.md) · [Glossary](../reference/glossary.md)
 
-The Go studies compare correctness and response time. The Java studies track where a completion ends and how it uses facts in the file. The Rust comparison asks which gains held up on fresh exercises. The Markdown studies ask when to fill a gap, leave intact text alone or stop because a fact is missing.
+The Go studies compare correctness and response time. The Java studies track where a completion ends and how it uses facts in the file. The Rust and Python studies test whether using a supplied fact also helps when information is missing. The TypeScript study checks transfer to JavaScript and JSX. The Markdown studies ask when to fill a gap, leave intact text alone or stop because a fact is missing.
 
 | Question | Where to start |
 |---|---|
 | Which change should we try first? | [Lessons from Go, Java and Markdown](lessons.md) |
 | What have we trained and why? | [Experiment registry](experiments.md) |
 | Did better Rust completions translate into more working functions? | [Rust qualification by size](../models/rust/v0.1.0.md#fresh-qualification) |
+| Does a TypeScript adapter help JavaScript and JSX? | [Transfer by size](../models/typescript/v0.1.0.md#javascript-and-jsx) |
+| What improved when we varied which facts were available? | [Python and Rust development studies](python-and-rust.md) |
 | Does Java practice help when the answer comes after the cursor? | [J5 evidence practice](java/evidence-practice.md) |
 | What did the Java adapters learn about stopping? | [Java completion studies](java/completion-boundaries.md) |
 | Which cases did different teachers recover? | [Teacher-assisted selection](teacher-assisted-selection.md) |
@@ -26,7 +28,7 @@ The Go studies compare correctness and response time. The Java studies track whe
 | Does extra stop supervision preserve correct answers? | [R4 results and CSVs](markdown/r4/README.md) |
 | How do we choose checkpoints and compare models? | [Evaluation protocol](../evaluation/checkpoint-selection.md) |
 
-**Scope.** The [early Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../archive/early-experiments.md#markdown) provide a runnable starting point. This notebook covers the seven-language data expansion, the R4 objective study, the R5 writing releases, both Java releases and subsequent Go, Markdown and Rust experiments. It reports aggregate results. R4-public combines [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) and [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions). R8 adds [Markdown Practice](../training/recipes/markdown-r8.md). Both R5 and R8 weights are available on Hugging Face. The revised R5 examples, training order and raw captures remain local. Markdown drafting remains optional. The held test remains sealed.
+**Scope.** The [early Markdown recipe](../../configs/markdown-10k.toml) and [earlier results](../archive/early-experiments.md#markdown) provide a runnable starting point. This notebook covers the seven-language data expansion, the R4 objective study, the R5 writing releases, both Java releases and later Go, Markdown, Rust, Python and TypeScript studies. It reports aggregate results. R4-public combines [OpenInline FIM](https://huggingface.co/datasets/OpenInline/OpenInline-FIM) and [Markdown Decisions](https://huggingface.co/datasets/OpenInline/Markdown-Decisions). R8 adds [Markdown Practice](../training/recipes/markdown-r8.md). Both R5 and R8 weights are available on Hugging Face. The revised R5 examples, training order and raw captures remain local. Markdown drafting remains optional. The held test remains sealed.
 
 ## Related work
 

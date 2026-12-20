@@ -14,6 +14,7 @@ Each language has **1.5B and 7B** releases. Choose a LoRA to switch languages on
 | [Markdown](docs/models/markdown/README.md) | [v0.2.0](docs/models/markdown/v0.2.0.md) | Choose 7B for drafting. Both sizes guess fewer missing facts but leave more formatting gaps blank. |
 | [Java](docs/models/java/README.md) | [v0.2.0](docs/models/java/v0.2.0.md) | Both sizes recover more values from context. Check defaults and return statements. |
 | [Rust](docs/models/rust/README.md) | [v0.1.0](docs/models/rust/v0.1.0.md) | Prefer 7B for functional edits. Review inferred values and error propagation. |
+| [TypeScript and TSX](docs/models/typescript/README.md) | [v0.1.0](docs/models/typescript/v0.1.0.md) | Also tested on [JavaScript and JSX](docs/models/typescript/v0.1.0.md#javascript-and-jsx). Check inferred values and JSX behavior. |
 
 [Compare formats](docs/models/README.md) · [Browse Hugging Face](https://huggingface.co/OpenInline) · [Use the extension](https://github.com/OpenInline/OpenInline)
 

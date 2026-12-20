@@ -6,7 +6,7 @@
 
 | I want to… | First step | Then |
 |---|---|---|
-| Use a released model | [Choose a format](models/README.md) | [Go](models/go/README.md) · [Markdown](models/markdown/README.md) · [Java](models/java/README.md) · [Rust](models/rust/README.md) |
+| Use a released model | [Choose a format](models/README.md) | [Go](models/go/README.md) · [Markdown](models/markdown/README.md) · [Java](models/java/README.md) · [Rust](models/rust/README.md) · [TypeScript](models/typescript/README.md) |
 | Train my first adapter | [Installation](getting-started/installation.md) | [Verify inputs and run preflight](getting-started/first-training-run.md) |
 | Reproduce a result | [Check public coverage](reference/reproducibility.md) | [Estimate time and memory](getting-started/hardware.md) |
 | Build a dataset | [Choose sources](datasets/README.md) | [Provenance](datasets/provenance.md) · [Licensing](datasets/licensing.md) |
@@ -25,7 +25,11 @@
 
 **Java.** [Release history and format comparisons](models/java/README.md) · [Why completion boundaries matter](research/java/completion-boundaries.md)
 
-**Rust.** [Choose a size](models/rust/README.md) · [How the selected checkpoints performed on new tasks](models/rust/v0.1.0.md#fresh-qualification)
+**Python.** [What improved with targeted 1.5B practice](research/python-and-rust.md#python) · Development results only
+
+**Rust.** [Choose a size](models/rust/README.md) · [RS3 and RS4 development](research/python-and-rust.md#rust) · [How the selected checkpoints performed on new tasks](models/rust/v0.1.0.md#fresh-qualification)
+
+**TypeScript and TSX.** [Choose a size](models/typescript/README.md) · [JavaScript and JSX transfer](models/typescript/v0.1.0.md#javascript-and-jsx)
 
 **Validation.** [HTTP replay](evaluation/benchmarks.md) · [Instrumented inference](evaluation/instrumented-inference.md) · [Release checks](evaluation/release-validation.md)
 
