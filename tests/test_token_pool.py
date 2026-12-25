@@ -221,12 +221,22 @@ class PoolTests(unittest.TestCase):
         self.assertEqual(result["primary"], result["replay"])
         self.assertEqual(result["primary"]["targets"], rows[0]["targets"])
         one = next(records(events))
-        for event in (one, dict(one, dataset="wrong"), dict(one, row="wrong"), dict(one, step=0)):
+        for event in (one, dict(one, receipt_sha256="wrong"), dict(one, row="wrong"), dict(one, step=0)):
             events.write_bytes(encode(one) + encode(event))
             with self.assertRaises(ValueError):
                 exposure(report, rows, events)
         events.write_bytes(b"")
         self.assertEqual(exposure(report, rows, events)["primary"]["events"], 0)
+
+    def test_exposure_is_bound_to_decisions_even_when_rows_match(self):
+        self.change(self.decisions, edition="fixture-v2")
+        new = self.path / "new-edition"
+        build(*self.args, new)
+        report, rows = verify(*self.args, new)
+        self.assertEqual(report["files"], self.summary["draw"]["files"])
+        self.assertNotEqual(report["permissions"], self.summary["draw"]["permissions"])
+        with self.assertRaisesRegex(ValueError, "invalid exposure event"):
+            exposure(report, rows, self.path / "example-events.jsonl")
 
     def test_replay_linkage_is_order_independent(self):
         report, rows = verify(*self.args, self.out)

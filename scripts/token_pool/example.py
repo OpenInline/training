@@ -1,7 +1,7 @@
 """Self-contained fixtures. Only the invented sources below receive example permissions."""
 from pathlib import Path
 
-from .catalog import encode, index, records, write_new
+from .catalog import digest, encode, index, records, write_new
 from .dataset import build, exposure, verify
 
 
@@ -43,10 +43,11 @@ def demo(out):
     args = (root, pool, inputs_dir / "decisions.json", inputs_dir / "recipe.json", out / "dataset")
     build(*args)
     report, rows = verify(*args)
+    receipt_sha256 = digest((out / "dataset/receipt.json").read_bytes())
     events = out / "example-events.jsonl"
     # Illustrate repeated use of one row. No model is run by this module.
     with events.open("xb") as f:
         for phase in ("primary", "replay"):
             f.write(encode(dict(run="fixture", step=1, slot=0, phase=phase, row=rows[0]["id"],
-                                dataset=report["files"]["rows.jsonl"])))
+                                receipt_sha256=receipt_sha256)))
     return dict(inventory=inv, draw=report, simulated=exposure(report, rows, events))

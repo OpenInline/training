@@ -2,11 +2,19 @@
 from collections import Counter
 from itertools import groupby
 from pathlib import Path
+from typing import NamedTuple
 
 from .catalog import BYTE, digest, encode, load_catalog, read, records, require, source_bytes, write_new
 
 DECISIONS = set("edition catalog whole exercises held withdrawn_owners".split())
 RECIPE = set("seed context max_targets max_owner_targets".split())
+
+
+class _ReviewedPool(NamedTuple):
+    catalog: dict[str, dict]
+    candidates: list[tuple[str, list[int] | None, str]]
+    report: dict
+    states: dict[str, str]
 
 
 def _identities(items):
@@ -75,12 +83,12 @@ def _permissions(pool, path, tokenizer):
     report = dict(catalog=pin, edition=decisions["edition"], decisions=digest(encode(decisions)),
                   observations=counts, observation_tokens=tokens, eligible_requests=len(candidates),
                   blocked_requests=len(requests) - len(candidates))
-    return catalog, candidates, report, states
+    return _ReviewedPool(catalog, candidates, report, states)
 
 
 def status(pool, decisions, *, tokenizer=BYTE):
     """Summarize declared permissions without loading bodies or constructing training rows."""
-    return _permissions(pool, decisions, tokenizer)[2]
+    return _permissions(pool, decisions, tokenizer).report
 
 
 def _row(data, ids, key, bounds, role, tokenizer):
@@ -135,8 +143,8 @@ def _select(prepared, catalog, r, omitted):
     selected, owners = [], Counter()
     total = 0
     for row in prepared:
-        owner, cost = catalog[row["parent"]]["owner"], row["targets"]
         source = catalog[row["parent"]]
+        owner, cost = source["owner"], row["targets"]
         if (("languages" in r and source["language"] not in r["languages"]) or
                 ("kinds" in r and source["kind"] not in r["kinds"])):
             omitted["subset"] += 1
@@ -225,11 +233,13 @@ def exposure(report, rows, events):
     require(len(by_id) == len(rows) == report["rows"]
             and digest(b"".join(map(encode, rows))) == report["files"]["rows.jsonl"],
             "events require the complete verified draw")
+    # Identical rows can be selected under different permissions or recipes.
+    receipt_sha256 = digest(encode(report))
     seen, used = {}, set()
     totals = {phase: Counter(events=0, targets=0, answer_labels=0) for phase in ("primary", "replay")}
     for event in records(events):
-        require(isinstance(event, dict) and set(event) == {"dataset", "run", "step", "slot", "phase", "row"}
-                and event["dataset"] == report["files"]["rows.jsonl"]
+        require(isinstance(event, dict) and set(event) == {"receipt_sha256", "run", "step", "slot", "phase", "row"}
+                and event["receipt_sha256"] == receipt_sha256
                 and isinstance(event["run"], str) and event["run"].strip()
                 and type(event["step"]) is int and event["step"] > 0
                 and type(event["slot"]) is int and event["slot"] >= 0
@@ -248,5 +258,5 @@ def exposure(report, rows, events):
             original = seen.get((run, step, slot, "primary"))
             require(original is None or original == row_id, "replay changed the selected row")
             unmatched += original is None
-    return dict(dataset=report["files"]["rows.jsonl"], distinct_rows=len(used),
+    return dict(receipt_sha256=receipt_sha256, distinct_rows=len(used),
                 replays_without_primary=unmatched, **totals)

@@ -130,6 +130,19 @@ Ordinary sequences predict each next token, including the final EOS. Infill keep
 
 ### 5. Record observed use
 
-Use a trusted worker log. Each event has `dataset` (the ordered rows digest), `row` (row ID), `run`, one-based `step`, zero-based `slot` and `phase` (`primary` or `replay`). The CLI verifies the draw first, rejects unknown rows, mismatched datasets and repeated run/step/slot/phase keys, then counts actual events by phase. A replay at a known run, step and slot must match the primary row. Replays lacking a corresponding primary in the log are counted separately. The checker cannot detect an event that was never logged. Match the log to a separate completion receipt before claiming complete coverage. Preserve historical usage records separately if access to a source later changes.
+To measure consumption, record one JSON object per worker event. The fixture's `example-events.jsonl` contains two simulated events for the same row.
+
+| Field | Value |
+|---|---|
+| `receipt_sha256` | Lowercase SHA-256 of the exact bytes of `receipt.json`, including its final line feed |
+| `row` | Row ID from `rows.jsonl` |
+| `run` | Stable identifier for this run |
+| `step` | One-based update number |
+| `slot` | Zero-based position within the update |
+| `phase` | `primary` or `replay` |
+
+The full receipt ties a log to the recipe and decision edition even when another draw contains identical rows. Keep the original log with its receipt. Never relabel an old event for a new edition.
+
+The CLI verifies the draw, rejects unknown rows, mismatched receipts and duplicate run/step/slot/phase combinations, then counts events by phase. A replay must match its primary row if the log includes both. The report counts replays missing their primary separately. Compare the log with a separate completion record to detect missing events before claiming complete coverage.
 
 For production-scale studies, the [Go methods](../research/go/scratch/methods.md) also describe the checks on actual editor rendering, matched controls, scheduling and evaluation. The generic demonstration omits the private source and function indexes, automated collection, language-specific parsing, duplicate-family analysis and deployment machinery.

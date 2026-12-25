@@ -33,16 +33,24 @@ def load_sqlite(root, pool, decisions, cache, *, seed=17, tokenizer=BYTE):
         db.execute("PRAGMA foreign_keys = ON")
         db.executescript(schema.decode("utf-8"))
         with db:
-            db.execute("INSERT INTO snapshot VALUES(1,?,?,?,?,?,?)", _identity(permissions, tokenizer, seed))
+            db.execute("""
+                INSERT INTO snapshot (singleton, catalog, decisions, edition, tokenizer, vocab, seed)
+                VALUES (1, ?, ?, ?, ?, ?, ?)
+            """, _identity(permissions, tokenizer, seed))
             db.executemany("""
-                INSERT INTO sources VALUES(:id,:sha256,:owner,:origin,:revision,:path,:language,
-                    :kind,:license,:credit,:split,:bytes,:tokens,:token_sha256,:state)
+                INSERT INTO sources (id, sha256, owner, origin, revision, path, language,
+                    kind, license, credit, split, bytes, tokens, token_sha256, state)
+                VALUES (:id, :sha256, :owner, :origin, :revision, :path, :language,
+                    :kind, :license, :credit, :split, :bytes, :tokens, :token_sha256, :state)
             """, (dict(meta, id=k, state=states[k]) for k, meta in catalog.items()))
             for row in _prepare(root, catalog, requests, tokenizer):
-                db.execute("INSERT INTO candidates VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                           (row["id"], row["parent"], row["kind"], row["role"],
-                            *(row["bounds"] or [None] * 4), row["length"], row["targets"],
-                            row["answer_labels"], _priority(seed, row["id"])))
+                db.execute("""
+                    INSERT INTO candidates (id, parent, kind, role, lo, a, z, hi,
+                        length, targets, answer_labels, priority)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (row["id"], row["parent"], row["kind"], row["role"],
+                      *(row["bounds"] or [None] * 4), row["length"], row["targets"],
+                      row["answer_labels"], _priority(seed, row["id"])))
             require(db.execute("SELECT count(*) FROM candidates").fetchone()[0] == len(requests),
                     "incomplete candidate load")
             require(db.execute("PRAGMA foreign_key_check").fetchone() is None, "invalid parent")
