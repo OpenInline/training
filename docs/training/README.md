@@ -1,6 +1,6 @@
 # Train and verify a single-stage adapter
 
-This walkthrough trains **Go G06** or **early Markdown** from scratch at either size. Start with the [verified data](../getting-started/first-training-run.md). Check the [reproducibility matrix](../reference/reproducibility.md) first if your goal is a particular release.
+This walkthrough fits a new LoRA adapter to a pretrained Qwen2.5-Coder Base checkpoint using **Go G06** or **early Markdown** at either size. Start with the [verified data](../getting-started/first-training-run.md). Check the [reproducibility matrix](../reference/reproducibility.md) first if your goal is a particular release.
 
 | Other goals | Guide |
 |---|---|

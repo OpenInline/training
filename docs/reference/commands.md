@@ -6,6 +6,7 @@ Run from the repository root. The Makefile uses `.venv/bin/python` unless you ov
 
 | Task | Command |
 |---|---|
+| All standard-library checks | `make test-offline PYTHON=python3.12` |
 | Offline docs check | `make test-docs PYTHON=python3.12` |
 | Offline decision checks | `make test-decisions PYTHON=python3.12` |
 | Tests with installed dependencies | `make test` |

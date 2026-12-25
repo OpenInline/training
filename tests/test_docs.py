@@ -82,6 +82,24 @@ class DocumentationTests(unittest.TestCase):
         errors = [message for path in files for message in problems(ROOT, path)]
         self.assertFalse(errors, "\n".join(errors))
 
+    def test_documented_entry_points(self):
+        # Check literal paths and commands without executing examples or downloading anything.
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        targets = {name for line in makefile.splitlines()
+                   if re.match(r"^[a-z][a-z0-9 -]*:", line)
+                   for name in line.split(":", 1)[0].split()}
+        for doc in [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md")]:
+            text = doc.read_text(encoding="utf-8")
+            for command in re.findall(r"(?:^|`)make ((?:[a-z][a-z0-9-]*\b *)+)", text, re.M):
+                for target in command.split():
+                    self.assertIn(target, targets, f"{doc}: unknown make target {target}")
+            for path in re.findall(r"(?<![\w/])scripts/[\w./-]+\.py\b", text):
+                self.assertTrue((ROOT / path).is_file(), f"{doc}: missing script {path}")
+            for name in re.findall(r"-m (scripts(?:\.\w+)+)", text):
+                module = ROOT.joinpath(*name.split("."))
+                self.assertTrue(module.with_suffix(".py").is_file() or (module / "__main__.py").is_file(),
+                                f"{doc}: missing module entry point {name}")
+
     def test_broken_references_and_tables(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()

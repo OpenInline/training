@@ -1,6 +1,6 @@
 # OpenInline Training
 
-Train and evaluate local models that complete text at the cursor. [OpenInline](https://github.com/OpenInline/OpenInline) sends the text before and after a gap to a fill-in-the-middle (FIM) model. This repository contains the tools, data recipes and experiments behind our adapters for **Qwen2.5-Coder Base**.
+Train and evaluate local models that complete text at the cursor. [OpenInline](https://github.com/OpenInline/OpenInline) sends the text before and after a gap to a fill-in-the-middle (FIM) model. This repository covers LoRA adapters for **Qwen2.5-Coder Base**, small Go decoders trained from scratch and the datasets and tests used to compare them.
 
 [Documentation](docs/README.md) · [First training run](docs/getting-started/first-training-run.md) · [Reproducibility](docs/reference/reproducibility.md) · [Research findings](docs/research/findings.md)
 
@@ -32,13 +32,14 @@ Each language has **1.5B and 7B** releases. Choose a LoRA to switch languages on
 
 ## Quick start
 
-From a fresh checkout with Python 3.12 and Make, check the documentation without installing packages or downloading weights.
+From a fresh checkout with Python 3.12 and Make, run the offline checks and build a small dataset from six invented files. No packages, weights or GPU are required.
 
 ```sh
-make test-docs PYTHON=python3.12
+make test-offline PYTHON=python3.12 &&
+python3.12 -S -m scripts.token_pool demo outputs/pool-example
 ```
 
-To build your own datasets, [inventory reviewed files](docs/datasets/token-pool.md) and [compare draws with SQLite](docs/datasets/token-pool-sqlite.md). Both examples run offline with synthetic data.
+The demo creates three rows with 89 supervised positions. Inspect `outputs/pool-example/dataset/receipt.json` and use a new directory for each run. Follow the [token pool walkthrough](docs/datasets/token-pool.md) to use your own reviewed inputs or [compare draws with SQLite](docs/datasets/token-pool-sqlite.md).
 
 To train an adapter, [install the preparation tools](docs/getting-started/installation.md) and [verify a dataset](docs/getting-started/first-training-run.md). The runnable defaults use earlier Go and Markdown recipes. Check [what you can reproduce](docs/reference/reproducibility.md) before planning a release replication.
 

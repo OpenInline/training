@@ -48,6 +48,14 @@ prepare-go prepare-markdown:
 verify-go verify-markdown:
 	$(PYTHON) scripts/corpus.py $(patsubst verify-%,%,$@) --verify
 
+.PHONY: test-offline
+# Run before pip install. Keep this list limited to standard-library test modules.
+test-offline:
+	$(PYTHON) -B -S -m unittest -v \
+		tests.test_docs tests.test_research tests.test_decisions tests.test_download \
+		tests.test_go_action_outcomes tests.test_go_outcome_checks \
+		tests.test_token_pool tests.test_token_pool_sqlite
+
 .PHONY: test-decisions
 
 test-decisions:
