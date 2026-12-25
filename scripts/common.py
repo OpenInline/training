@@ -8,7 +8,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ROOT / "manifests"
-DATA = Path(os.environ.get("OPENINLINE_DATA", ROOT / "data")).expanduser().resolve()
+
+
+def data_dir():
+    """A blank override would resolve to the current working directory."""
+    path = os.environ.get("OPENINLINE_DATA")
+    if path is None:
+        return (ROOT / "data").resolve()
+    if not path.strip():
+        raise ValueError("OPENINLINE_DATA is empty. Set a directory or unset it.")
+    return Path(path).expanduser().resolve()
+
+
+DATA = data_dir()
 SOURCES = DATA / "sources"
 PILOT = DATA / "go-001"
 

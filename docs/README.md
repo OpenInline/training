@@ -7,6 +7,7 @@
 | I want to… | First step | Then |
 |---|---|---|
 | Use a released model | [Choose a format](models/README.md) | [Go](models/go/README.md) · [Markdown](models/markdown/README.md) · [Java](models/java/README.md) · [Rust](models/rust/README.md) · [TypeScript](models/typescript/README.md) |
+| Try the tools offline | [Build a synthetic token pool](datasets/token-pool.md) | [Compare SQLite draws](datasets/token-pool-sqlite.md) · [Train and replay a tiny CPU model](training/go-scratch.md) |
 | Train my first adapter | [Installation](getting-started/installation.md) | [Verify inputs and run preflight](getting-started/first-training-run.md) |
 | Reproduce a result | [Check public coverage](reference/reproducibility.md) | [Estimate time and memory](getting-started/hardware.md) |
 | Build a dataset | [Choose sources](datasets/README.md) | [Provenance](datasets/provenance.md) · [Licensing](datasets/licensing.md) |

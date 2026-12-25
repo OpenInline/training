@@ -16,6 +16,7 @@ from common import (
     checked,
     sha,
     table,
+    unique_fields,
     verify_manifests,
     verify_sources,
 )
@@ -101,12 +102,21 @@ def gofmt(source):
 def score(suite, items, results, labels):
     captures = {}
     for r in results:
+        # JSON true and 1 compare equal in Python. Pass numbers and latency must be numeric.
+        check(
+            isinstance(r, dict)
+            and type(r.get("id")) in (str, int)
+            and type(r.get("pass")) is int
+            and type(r.get("ms")) in (int, float)
+            and isinstance(r.get("ph"), str),
+            "Bad capture",
+        )
         key = r["id"], r["pass"]
         check(
             key not in captures
-            and isinstance(r["text"], str)
+            and isinstance(r.get("text"), str)
             and not r.get("error")
-            and math.isfinite(r["ms"])
+            and (type(r["ms"]) is int or math.isfinite(r["ms"]))
             and r["ms"] >= 0,
             "Bad capture",
         )
@@ -117,7 +127,8 @@ def score(suite, items, results, labels):
         "Incomplete capture",
     )
     check(
-        not labels or (suite == "markdown" and set(labels) <= {r["id"] for r in items}),
+        isinstance(labels, dict)
+        and (not labels or (suite == "markdown" and labels.keys() <= {r["id"] for r in items})),
         "Unexpected review keys",
     )
     metrics = {}
@@ -152,12 +163,13 @@ def score(suite, items, results, labels):
             counts["earlier"] += match
             tag = sha(text.encode())
             grade = "exact" if ok else "empty" if not text else "pending"
-            vote = labels.get(key)
-            if vote:
+            if key in labels:
+                vote = labels[key]
                 check(
-                    grade == "pending"
-                    and vote["sha256"] == tag
-                    and vote["grade"] in ("alternate", "reject"),
+                    isinstance(vote, dict)
+                    and grade == "pending"
+                    and vote.get("sha256") == tag
+                    and vote.get("grade") in ("alternate", "reject"),
                     "Stale or invalid review",
                 )
                 grade = vote["grade"]
@@ -191,6 +203,11 @@ def score(suite, items, results, labels):
     return summary, pending
 
 
+def read_record(text):
+    """Duplicate keys could silently replace a review or a captured response."""
+    return json.loads(text, object_pairs_hook=unique_fields)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["check", "capture", "score"])
@@ -222,15 +239,15 @@ def main():
             as_json({"model": a.model, "suite": a.suite})
         )
     check(a.folder is not None, "Specify --folder")
-    protocol = json.loads((a.folder / "protocol.json").read_text())
+    protocol = read_record((a.folder / "protocol.json").read_text(encoding="utf-8"))
     check(protocol["suite"] == a.suite, "Wrong suite")
-    with (a.folder / "responses.jsonl").open() as f:
+    with (a.folder / "responses.jsonl").open(encoding="utf-8") as f:
         votes = a.folder / "review.json"
         summary, pending = score(
             a.suite,
             rows,
-            map(json.loads, f),
-            json.loads(votes.read_text()) if votes.exists() else {},
+            map(read_record, f),
+            read_record(votes.read_text(encoding="utf-8")) if votes.exists() else {},
         )
     for name, obj in [("summary", summary), ("pending", pending)]:
         (a.folder / (name + ".json")).write_text(json.dumps(obj, indent=2) + "\n")

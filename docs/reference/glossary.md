@@ -20,6 +20,17 @@
 | [OQS-250](../evaluation/oqs.md#measure-time-and-silence) | The same score with credit only for correct editor decisions within 250 ms. |
 | Panel | A set of requests scored together. Related requests may share a source or fictional brief. |
 
+## Data and accounting
+
+| Term | Meaning in this project |
+|---|---|
+| Observation | One source with its provenance. Identical content can have several observations. |
+| Exercise | A permitted window within a source file. Approval for the window alone does not grant use of the whole file. |
+| Draw | An ordered selection of examples for a recipe. See the [token pool walkthrough](../datasets/token-pool.md). |
+| Target | A position that contributes to the loss after masking. An answer label is a target in the completion, including EOS. |
+| Receipt | A record of inputs, settings and output digests used to verify a draw. |
+| Exposure | A recorded use of an example by a worker. Count primary updates and repeated work during replay separately. |
+
 ## Reading identifiers
 
 **G** denotes a Go study, **J** a Java study, **RS** a Rust study, **TS** a TypeScript study and **PY** a Python study. Early Markdown runs used several names including M06 and MD7. **R** identifies a later Markdown study. A letter after the study usually identifies a particular training variant.

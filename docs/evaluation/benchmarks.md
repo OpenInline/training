@@ -53,7 +53,7 @@ export MODEL_ID="your-local-model-route" &&
 .venv/bin/python scripts/benchmark.py capture paired --model "$MODEL_ID" --folder outputs/bench/pairs
 ```
 
-Use `go-final` only after freezing the candidate. Use the same model order and repeat the measurements if latency affects the decision. A failed request aborts the run. Use a fresh directory when retrying. The scorer rejects missing, duplicate or mismatched cases.
+Use `go-final` only after freezing the candidate. Use the same model order and repeat the measurements if latency affects the decision. A failed request aborts the run. Use a fresh directory when retrying. The scorer rejects missing, duplicate or mismatched cases. Keep the original JSON types when transferring captures. Each pass is an integer and elapsed milliseconds must be a finite, nonnegative number. Duplicate JSON keys and empty review entries fail validation.
 
 | Suite | Contents | Reading the scores |
 |---|---|---|

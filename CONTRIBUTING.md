@@ -4,12 +4,13 @@ Start with the [documentation](docs/README.md) and the [experiment registry](doc
 
 ## Check a change
 
-From the repository root, run the offline documentation and decision checks with Python 3.12.
+From the repository root, run the standard-library checks with Python 3.12.
 
 ```sh
-make test-docs PYTHON=python3.12 &&
-make test-decisions PYTHON=python3.12
+make test-offline PYTHON=python3.12
 ```
+
+This checks documentation, published tables, manifests, simulated downloads, decision scoring, Go outcome comparisons and both token pool builders. It disables site packages, so the optional PyTorch bridge skips even in a training environment. CI runs the documentation and decision checks before installing dependencies, then runs the full suite. Keep both the offline and full suites passing.
 
 For trainer or evaluation changes, [install the training dependencies](docs/training/README.md#1-install-and-check-the-trainer) and run the full suite. Check the JavaScript bridges with Node.js 22.
 

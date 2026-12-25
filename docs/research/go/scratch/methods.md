@@ -13,7 +13,7 @@ The [decoder](../../../../scripts/go_scratch/model.py) and [dimensions](../../..
 | Go100 | 16 | 640 | 10 | 2,048 | 99,635,840 |
 | Go250 | 16 | 1,024 | 16 | 3,328 | 247,497,728 |
 
-From the repository root, use Python 3.12 with the [training dependencies](../../../training/README.md#1-install-and-check-the-trainer) installed. The tests check full dimensions without allocating full weights and exercise a tiny random CPU model. No data download or training is needed.
+From the repository root, use Python 3.12 with the [training dependencies](../../../training/README.md#1-install-and-check-the-trainer) installed. The tests check full dimensions without allocating full weights. They run tiny synthetic CPU updates and replay checks. No dataset or pretrained weights are required.
 
 ```sh
 python -m scripts.go_scratch.shapes

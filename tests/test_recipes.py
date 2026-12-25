@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from benchmark import copies, inputs, score
+from benchmark import copies, inputs, read_record, score
 from check_adapter import check_config
 from common import MANIFESTS, ROOT, model_dir, model_spec, sha, table, verify_manifests
 from corpus import check_go_gap, check_splits, go_exclusions
@@ -186,6 +186,22 @@ class ReplayTests(unittest.TestCase):
             data[0]["ph"] = "wrong"
             with self.assertRaises(ValueError):
                 score(suite, items, data, {})
+
+    def test_capture_types_and_empty_votes(self):
+        item = dict(id=1, source="Ready <gap>", left="Ready ", answer="now", prompt_hash="p")
+        rows = [{"id": 1, "pass": n, "ms": 12.5, "ph": "p", "text": "now"} for n in (1, 2, 3, 0)]
+        for change in ({"id": True}, {"pass": True}, {"pass": 1.0}, {"ms": False},
+                       {"ms": None}, {"ms": float("nan")}, {"ms": float("inf")}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "Bad capture"):
+                score("markdown", [item], [rows[0] | change, *rows[1:]], {})
+        for vote in (None, {}, False, {"grade": "alternate"}):
+            with self.subTest(vote=vote), self.assertRaisesRegex(ValueError, "Stale"):
+                score("markdown", [item], rows, {1: vote})
+
+    def test_duplicate_json_fields(self):
+        for raw in ('{"pass":1,"pass":2}', '{"c":{"grade":"alternate","grade":"reject"}}'):
+            with self.assertRaisesRegex(ValueError, "Duplicate JSON keys"):
+                read_record(raw)
 
     def test_review_binding(self):
         item = {
