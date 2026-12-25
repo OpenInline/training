@@ -25,6 +25,19 @@ class ScratchModelTests(unittest.TestCase):
                     self.assertEqual(len(model.state_dict()), 9 * shape.layers + 2)
                     self.assertEqual(shape.width // shape.heads, 64)
 
+    def test_initialize_ignores_an_outer_device_context(self):
+        shape = Shape(2, 16, 2, 24, vocab=32, context=6)
+        expected = initialize(shape, seed=23)
+        state = torch.get_rng_state()
+        with torch.device("meta"):
+            model = initialize(shape, seed=23)
+            self.assertEqual(torch.empty(0).device.type, "meta")
+        self.assertTrue(torch.equal(state, torch.get_rng_state()))
+        for tensor in (*model.parameters(), *model.buffers()):
+            self.assertEqual(tensor.device.type, "cpu")
+        for name, value in model.state_dict().items():
+            self.assertTrue(torch.equal(value, expected.state_dict()[name]))
+
     def test_causality_tied_output_and_initialization(self):
         self.enterContext(torch.inference_mode())
         state = torch.get_rng_state()

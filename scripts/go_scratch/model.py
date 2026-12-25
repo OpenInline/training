@@ -125,6 +125,6 @@ class Decoder(nn.Module):
 
 def initialize(shape, seed=1702):
     """Initialize on CPU. Do not consume any global CUDA generators."""
-    with torch.random.fork_rng(devices=[]):
+    with torch.device("cpu"), torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(seed)
         return Decoder(shape)
