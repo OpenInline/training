@@ -1,0 +1,10 @@
+arm,control,complete,gap,unwanted,transfer,wins_vs_ft2,losses_vs_ft2
+FT2Quiet,baseline,893,921,69,210,0,0
+Cont,FT2Quiet,914,938,57,202,113,92
+Fresh,Cont,894,920,71,208,116,115
+More,Cont,883,900,56,191,109,119
+Wide,Cont,906,946,80,201,122,109
+Focus,Cont,911,936,56,199,112,94
+Less,Cont,898,936,80,204,112,107
+FLess,Fresh,897,928,72,194,117,113
+FWide,Fresh,893,928,79,190,119,119

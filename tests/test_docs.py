@@ -104,6 +104,102 @@ def records(path):
         return list(csv.DictReader(stream))
 
 
+class ScratchDocsTests(unittest.TestCase):
+    root = ROOT / "docs/research/go/scratch"
+
+    def setUp(self):
+        rows = records(self.root / "checkpoints.csv")
+        self.points = {(r["model"], int(r["step"])): r for r in rows}
+        self.assertEqual(len(self.points), len(rows))
+        self.guide = (self.root / "README.md").read_text(encoding="utf-8")
+
+    def test_size_comparison(self):
+        for r in self.points.values():
+            complete = int(r["main.complete"])
+            self.assertEqual(complete, int(r["Natural.complete"]) + int(r["guard.complete"]))
+            gap, quiet = int(r["main.gap"]), int(r["main.quiet"])
+            self.assertTrue(0 <= complete <= min(gap, quiet) <= max(gap, quiet) <= 1536)
+            self.assertGreaterEqual(complete, gap + quiet - 1536)
+            self.assertTrue(0 <= int(r["external.complete"]) - int(r["external.clean"]) <= 33)
+        sizes = ("Go50", "Go100", "Go250")
+        for step in (8192, 16384, 24576, 27776, 30720, 33792):
+            counts = [self.points[size + "-060", step]["main.complete"] for size in sizes]
+            self.assertIn(f"| {step:,} | " + " | ".join(counts) + " |", self.guide)
+        for size in sizes:
+            r = self.points[size + "-060", 33792]
+            metrics = ("main.complete", "main.gap", "main.quiet", "transfer.complete", "external.complete")
+            row = " | ".join(f"{int(r[k]):,}" for k in metrics)
+            self.assertIn(f"| {size} at 0.00060 | {row} | {float(r['p95_ms']):.2f} |", self.guide)
+
+    def test_scratch_figure(self):
+        import xml.etree.ElementTree as ET
+
+        chart = ET.parse(self.root.parents[1] / "figures/go-scratch.svg")
+        labels = {t.text for t in chart.iter("{http://www.w3.org/2000/svg}text")}
+        rows = records(self.root / "effects.csv")
+        self.assertEqual(len(rows), 5)
+        for r in rows:
+            candidate = self.points[r["candidate"], 33792]
+            reference = self.points[r["reference"], 33792]
+            net = int(candidate["main.complete"]) - int(reference["main.complete"])
+            self.assertEqual(net, int(r["net"]))
+            change = 100 * net / 1536
+            self.assertAlmostEqual(change, float(r["pp"]), places=2)
+            lo, hi = float(r["lo"]), float(r["hi"])
+            self.assertTrue(lo <= change <= hi)
+            self.assertIn(r["label"], labels)
+            expected = f"{change:+.2f}  [{lo:+.2f}, {hi:+.2f}]"
+            self.assertIn(expected.replace("-", "−"), labels)
+
+    def test_screens(self):
+        rows = records(self.root / "calibration.csv")
+        rates = ("0.00030", "0.00045", "0.00060", "0.00075", "0.00080", "0.00100")
+        results = {(r["model"], int(r["step"]), r["peak"]): r["complete"] for r in rows}
+        self.assertEqual(len(results), 22)
+        for model, name, step in (("Go50", "R6", 4608), ("Go100", "R1", 2816), ("Go250", "R1", 2816)):
+            cells = [results.get((model, step, rate), "—") for rate in rates]
+            for rate, cell in zip(rates, cells):
+                self.assertEqual((model, step - 512, rate) in results, cell != "—")
+            self.assertIn(f"| {model} {name} | {step:,} | " + " | ".join(cells) + " |", self.guide)
+
+    def test_calls(self):
+        text = (self.root / "calls.md").read_text(encoding="utf-8")
+        contrasts = {r["model"]: r for r in records(self.root / "contrasts.csv")}
+        for r in contrasts.values():
+            self.assertEqual(int(r["binding.four"]),
+                             int(r["binding.direct.four"]) + int(r["binding.method.four"]))
+        for key, label in [("Go100-060", "R1"), ("Go100-A", "R2-A"), ("Go100-B", "R2-B Calls"),
+                           ("Go100-C", "R2-C"), ("Go100-R3", "R3")]:
+            r = self.points[key, 33792] | contrasts[key]
+            fields = ("main.complete", "natural.pair", "probe.empty", "binding.four", "pooled_long.complete")
+            self.assertIn(f"| {label} | " + " | ".join(r[k] for k in fields) + " |", text)
+        labels = {"R1": "R1", "Go250-Calls": "CUDA Calls", "Studio-Control": "Studio control",
+                  "Studio-Calls": "Studio Calls", "Studio-Combined": "Studio Combined",
+                  "Studio-Drift": "R1 + Studio control average",
+                  "Studio-HalfCalls": "R1 + Studio Calls average"}
+        for check in records(self.root / "robustness.csv"):
+            tag = check["model"]
+            model = "Go250-060" if tag == "R1" else tag
+            r = self.points[model, 33792] | contrasts[model]
+            self.assertEqual(r["natural.pair"], check["pair"])
+            self.assertLessEqual(int(check["both"]), min(int(check["pair"]), int(check["six_controls"])))
+            fields = ("main.complete", "transfer.complete", "external.complete",
+                      "natural.pair", "probe.empty", "probe.trailing")
+            self.assertIn(f"| {labels[tag]} | " + " | ".join(r[k] for k in fields) + " |", text)
+
+    def test_go50_pilots_and_finishes(self):
+        pilots = records(self.root / "pilot.csv")
+        self.assertEqual(len({r["study"] for r in pilots}), 28)
+        for r in pilots:
+            self.assertTrue(0 <= int(r["ordinary"]) <= 255)
+            self.assertTrue(0 <= int(r["switched"]) <= 256)
+        results = records(self.root / "finishes.csv")
+        self.assertEqual(len(results), 9)
+        ft2, = [int(r["complete"]) for r in results if r["arm"] == "FT2Quiet"]
+        for r in results:
+            self.assertEqual(int(r["complete"]) - ft2, int(r["wins_vs_ft2"]) - int(r["losses_vs_ft2"]))
+
+
 class ReleaseDocsTests(unittest.TestCase):
     def test_versioned_downloads(self):
         models = ROOT / "docs/models"

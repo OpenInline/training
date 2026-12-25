@@ -2,9 +2,15 @@
 
 [Research by question](README.md) · [Experiment registry](experiments.md) · [Public reproduction](../reference/reproducibility.md)
 
-These findings come from development comparisons using Qwen2.5-Coder Base. They help choose an experiment or a build. They do not estimate how often a developer accepts a suggestion. The [chart data](figures/comparisons.csv) includes denominators and a source for every row.
+These development comparisons include Qwen2.5-Coder Base adapters and Go models trained from scratch. They help choose an experiment or a build. They do not estimate how often a developer accepts a suggestion. The [chart data](figures/comparisons.csv) includes denominators and a source for every row.
 
 For a practical comparison of architecture, ordinary warm-ups and specialist practice, see [what to try in the next fit](lessons.md).
+
+## Go · Do more correct fills make a better editor?
+
+[Training from scratch](go/scratch/README.md) gave us a way to measure the effect of model size at a fixed data budget. Going from 49M to 100M parameters gained 63 complete sites out of 1,536. Moving to 247M gained 27 more, with an interval that included zero. Each site also required the model to leave two intact cursors alone.
+
+The strongest change on [natural call pairs](go/scratch/calls.md) came from changing the examples. Two Go250 continuations each solved 81 of 128 pairs against zero for both controls. Neither produced a clear overall gain. The adapter results below use a different benchmark.
 
 ## Go · Where should the adapter spend its parameters?
 

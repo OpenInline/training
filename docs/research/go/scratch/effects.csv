@@ -1,0 +1,6 @@
+reference,candidate,label,net,pp,lo,hi
+Go50-060,Go100-060,Go100 vs Go50,63,4.1,2.02,6.19
+Go100-060,Go250-060,Go250 vs Go100,27,1.76,-0.07,3.62
+Go100-060,Go100-075,Go100 higher vs base rate,7,0.46,-1.41,2.38
+Go250-060,Go250-Calls,CUDA Calls vs R1,-16,-1.04,-2.24,0.2
+Studio-Control,Studio-Calls,Studio Calls vs control,7,0.46,-0.83,1.75

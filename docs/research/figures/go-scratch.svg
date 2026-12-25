@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 372" width="900" height="372" role="img" aria-labelledby="title desc">
+<title id="title">Changes in complete Go sites at step 33,792</title>
+<desc id="desc">Points show changes in percentage points. Only the first paired interval lies entirely above zero.</desc>
+<rect width="900" height="372" rx="14" fill="#f4f7fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="24" y="34" font-size="14" font-weight="700" fill="#256283" text-anchor="start">GO   /   1,536 EDITOR SITES</text>
+<text x="24" y="68" font-size="24" font-weight="700" fill="#243c50" text-anchor="start">Which changes improved complete sites?</text>
+<text x="24" y="103" font-size="15" font-weight="700" fill="#243c50" text-anchor="start">Comparison</text>
+<text x="273" y="103" font-size="15" font-weight="700" fill="#243c50" text-anchor="end">Net sites</text>
+<text x="463" y="103" font-size="15" font-weight="700" fill="#243c50" text-anchor="middle">Percentage points</text>
+<text x="872" y="103" font-size="15" font-weight="700" fill="#243c50" text-anchor="end">Change  [95% interval]</text>
+<path d="M328 120 V314" stroke="#dbe4eb" stroke-width="1.5"/>
+<text x="328" y="340" font-size="14" font-weight="400" fill="#243c50" text-anchor="middle">−2</text>
+<path d="M400 120 V314" stroke="#8395a5" stroke-width="1.5"/>
+<text x="400" y="340" font-size="14" font-weight="400" fill="#243c50" text-anchor="middle">0</text>
+<path d="M472 120 V314" stroke="#dbe4eb" stroke-width="1.5"/>
+<text x="472" y="340" font-size="14" font-weight="400" fill="#243c50" text-anchor="middle">2</text>
+<path d="M544 120 V314" stroke="#dbe4eb" stroke-width="1.5"/>
+<text x="544" y="340" font-size="14" font-weight="400" fill="#243c50" text-anchor="middle">4</text>
+<path d="M616 120 V314" stroke="#dbe4eb" stroke-width="1.5"/>
+<text x="616" y="340" font-size="14" font-weight="400" fill="#243c50" text-anchor="middle">6</text>
+<text x="24" y="141" font-size="15" font-weight="400" fill="#243c50" text-anchor="start">Go100 vs Go50</text>
+<text x="273" y="141" font-size="16" font-weight="700" fill="#007260" text-anchor="end">+63</text>
+<path d="M472.72 136 H622.84 M472.72 131 v10 M622.84 131 v10" stroke="#007260" stroke-width="2.5"/>
+<circle cx="547.6" cy="136" r="6.5" fill="#007260"/>
+<text x="872" y="141" font-size="15" font-weight="700" fill="#007260" text-anchor="end">+4.10  [+2.02, +6.19]</text>
+<text x="24" y="182" font-size="15" font-weight="400" fill="#243c50" text-anchor="start">Go250 vs Go100</text>
+<text x="273" y="182" font-size="16" font-weight="700" fill="#355e91" text-anchor="end">+27</text>
+<path d="M397.48 177 H530.32 M397.48 172 v10 M530.32 172 v10" stroke="#355e91" stroke-width="2.5"/>
+<circle cx="463.36" cy="177" r="6.5" fill="#355e91"/>
+<text x="872" y="182" font-size="15" font-weight="700" fill="#355e91" text-anchor="end">+1.76  [−0.07, +3.62]</text>
+<text x="24" y="223" font-size="15" font-weight="400" fill="#243c50" text-anchor="start">Go100 higher vs base rate</text>
+<text x="273" y="223" font-size="16" font-weight="700" fill="#355e91" text-anchor="end">+7</text>
+<path d="M349.24 218 H485.68 M349.24 213 v10 M485.68 213 v10" stroke="#355e91" stroke-width="2.5"/>
+<circle cx="416.56" cy="218" r="6.5" fill="#355e91"/>
+<text x="872" y="223" font-size="15" font-weight="700" fill="#355e91" text-anchor="end">+0.46  [−1.41, +2.38]</text>
+<text x="24" y="264" font-size="15" font-weight="400" fill="#243c50" text-anchor="start">CUDA Calls vs R1</text>
+<text x="273" y="264" font-size="16" font-weight="700" fill="#355e91" text-anchor="end">−16</text>
+<path d="M319.36 259 H407.2 M319.36 254 v10 M407.2 254 v10" stroke="#355e91" stroke-width="2.5"/>
+<circle cx="362.56" cy="259" r="6.5" fill="#355e91"/>
+<text x="872" y="264" font-size="15" font-weight="700" fill="#355e91" text-anchor="end">−1.04  [−2.24, +0.20]</text>
+<text x="24" y="305" font-size="15" font-weight="400" fill="#243c50" text-anchor="start">Studio Calls vs control</text>
+<text x="273" y="305" font-size="16" font-weight="700" fill="#355e91" text-anchor="end">+7</text>
+<path d="M370.12 300 H463.0 M370.12 295 v10 M463.0 295 v10" stroke="#355e91" stroke-width="2.5"/>
+<circle cx="416.56" cy="300" r="6.5" fill="#355e91"/>
+<text x="872" y="305" font-size="15" font-weight="700" fill="#355e91" text-anchor="end">+0.46  [−0.83, +1.75]</text>
+</g></svg>

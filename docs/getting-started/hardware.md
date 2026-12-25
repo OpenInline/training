@@ -8,6 +8,10 @@ For a 6,000-row Markdown experiment on our **Mac Studio M5 Ultra with 256 GB of 
 
 In the [Go G08 study](../research/go/adapter-architecture.md), the 7B fit with attention and MLP adapters across 28 blocks took 2 hours 38 minutes to run 320 updates on the Studio. It used the same 20,000-example G07 schedule. That timing excludes the later serial checkpoint comparisons.
 
+## Small Go decoders
+
+The [Go250 comparison](../research/go/scratch/methods.md#data-engineering-and-recovery) reports matched active compute on Studio and the RTX 5090, including a slowdown after checkpoint restore. It separates update time from checkpointing and transfer.
+
 ## Later CUDA studies
 
 The [Markdown practice studies](../research/markdown/practice-and-rehearsal.md) used a single RTX 5090 for training with frozen BF16 Base weights and FP32 factors. At 1.5B the regular R7 control took 11.1 minutes. Shuffled practice took 5.35 minutes and the regular stage with rehearsal took another 11.89 minutes. These timings include recorded validation, excluding preflight, transfers and evaluation. Sharing a completed warm-up makes a second comparison cheaper.

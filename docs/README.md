@@ -11,6 +11,7 @@
 | Reproduce a result | [Check public coverage](reference/reproducibility.md) | [Estimate time and memory](getting-started/hardware.md) |
 | Build a dataset | [Choose sources](datasets/README.md) | [Provenance](datasets/provenance.md) · [Licensing](datasets/licensing.md) |
 | Compare checkpoints | [Choose an evaluation workflow](evaluation/README.md) | [Metrics](evaluation/metrics.md) · [OQS](evaluation/oqs.md) · [Selection](evaluation/checkpoint-selection.md) |
+| Explore Go models trained from scratch | [Go50 through Go250](research/go/scratch/README.md) | [Call behavior](research/go/scratch/calls.md) · [Offline checks](research/go/scratch/methods.md) |
 | Understand a training decision | [Lessons across languages](research/lessons.md) · [Key findings](research/findings.md) | [Research by question](research/README.md) · [All studies](research/experiments.md) |
 
 ## Guides by task
