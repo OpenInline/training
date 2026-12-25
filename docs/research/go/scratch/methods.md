@@ -20,6 +20,8 @@ python -m scripts.go_scratch.shapes
 python -m unittest discover -s tests -p 'test_go_*.py'
 ```
 
+To see the loss masks, train two updates and restore a checkpoint, follow the [synthetic CPU walkthrough](../../../training/go-scratch.md).
+
 ### Compare two local captures
 
 The [outcome checker](../../../../scripts/go_scratch/outcome_checks.py) takes two JSONL files in its documented capture format. It uses the Python standard library. For a natural site supply one gap and two intact requests. Record the pre-discard response, elapsed time and explicit termination and validity flags. Match the full request lists to a frozen schedule first. A request missing from both files is invisible to a paired comparison.
