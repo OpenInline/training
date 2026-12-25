@@ -4,6 +4,8 @@ Train and evaluate local models that complete text at the cursor. [OpenInline](h
 
 [Documentation](docs/README.md) · [First training run](docs/getting-started/first-training-run.md) · [Reproducibility](docs/reference/reproducibility.md) · [Research findings](docs/research/findings.md)
 
+**Go research.** [Training small models from scratch](docs/research/go/scratch/README.md) compares 49M, 100M and 247M parameters and shows why an accurate insertion can still fail an editor test. [Run the offline checks](docs/research/go/scratch/methods.md) without downloading weights.
+
 ## Choose a model
 
 Each language has **1.5B and 7B** releases. Choose a LoRA to switch languages on a shared base or a standalone BF16, MLX or GGUF build to load directly.

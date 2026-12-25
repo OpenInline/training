@@ -2,6 +2,8 @@
 
 [All models](../README.md) · [1.5B downloads](v0.4.0.md#download-and-verify) · [7B downloads](v0.3.0.md#download-and-verify)
 
+Looking for the small Go models? The [Go50, Go100 and Go250 studies](../../research/go/scratch/README.md) report development experiments. Released adapters and their benchmarks are described here.
+
 **Choose 1.5B v0.4.0** for a smaller download or **7B v0.3.0** for stronger natural completions. Pin the version for your size. A release number identifies a recipe generation, and a size can skip one. [Why 7B stayed on G08](../../research/go/ordinary-practice.md#matched-results)
 
 Prefer MLX 8-bit or GGUF Q8_0 if memory permits. Check identifiers, numeric constants and authentication settings. Both sizes offered text on all 72 missing-information prompts in the format checks.

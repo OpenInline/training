@@ -1,0 +1,8 @@
+model,pair,six_controls,both
+R1,0,0,0
+Studio-Control,0,0,0
+Studio-Calls,81,32,23
+Studio-Combined,78,26,20
+Studio-Drift,0,0,0
+Studio-HalfCalls,28,3,3
+Go250-Calls,81,29,21

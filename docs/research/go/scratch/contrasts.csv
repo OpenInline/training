@@ -1,0 +1,14 @@
+model,natural.pair,natural.edit,natural.format,binding.four,binding.direct.four,binding.method.four,receiver.four,digits.four
+Go100-060,0,101,0,0,0,0,0,0
+Go100-075,0,99,0,0,0,0,0,0
+Go250-060,0,98,0,0,0,0,0,0
+Go100-A,76,99,14,8,8,0,0,0
+Go100-B,79,102,10,11,11,0,0,0
+Go100-C,85,99,28,27,11,16,0,0
+Go100-R3,89,102,26,1,1,0,0,0
+Go250-Calls,81,102,29,42,25,17,0,0
+Studio-Control,0,102,0,0,0,0,0,0
+Studio-Calls,81,100,34,38,38,0,0,0
+Studio-Combined,78,100,26,41,41,0,0,0
+Studio-Drift,0,99,0,0,0,0,0,0
+Studio-HalfCalls,28,100,6,0,0,0,0,0

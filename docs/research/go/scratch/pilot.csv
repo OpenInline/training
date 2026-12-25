@@ -1,0 +1,29 @@
+study,description,step,targets,ordinary,switched
+P1.10,PSM reference,3670,119684424,13,0
+P1.12,Suffix first · seed 1702,3670,119684424,74,0
+P1.19,Suffix first · repeat,3670,119684424,76,2
+P1.13,Alternate suffix order,3670,119684424,24,0
+P1.14R,Matched alternate gaps,4694,153216929,43,16
+P1.14C,Targeted short gaps,4694,153216929,64,60
+P1.14I,Intact examples,4694,153216929,52,52
+P1.14T,Typed line tails,4694,153216929,72,52
+P1.15,Expanded real Go,8790,287428683,40,52
+P1.16R,Longer answers,9814,320969270,39,54
+P1.16M,Shorter answers,9814,320969270,56,59
+P1.18H,Length prediction head,9814,320969270,29,56
+P1.17F,Field practice,10838,354523702,87,63
+P1.17A,Real Go control,10838,354523702,103,60
+P1.20S,Unweighted mix,15830,518099422,68,54
+P1.21W,8× short answers,15830,518099422,77,97
+P1.22L,W with longer cooldown,15830,518099422,90,112
+P1.22G,Real source control,16854,551653854,106,93
+P1.22D,Direct type practice,16854,551653854,90,81
+P1.22K,Shifted type control,16854,551653854,90,88
+P1.22M,Supplied markers masked,16854,551555550,105,88
+P1.23N,Short recovery mix,22230,727197138,93,96
+P1.23L,N with longer cooldown,22230,727197138,99,112
+P1.24X,Extended contexts,28246,923673180,108,106
+P1.24L,X with longer cooldown,28246,923673180,116,116
+P1.24J,Character gaps,28246,923673180,101,86
+P1.24P,Paired line decisions,28246,923673180,116,112
+P1.24W,8× across 48 answers,28246,923673180,113,129

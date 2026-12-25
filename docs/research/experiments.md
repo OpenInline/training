@@ -12,6 +12,18 @@
 
 The [Go](../models/go/README.md), [Java](../models/java/README.md) and [Markdown](../models/markdown/README.md) histories retain the earlier versions. The [later schedules](#later-studies) include J5 and the other studies behind the current releases.
 
+## Go models trained from scratch
+
+These December 19–25, 2026 studies use a separate tokenizer, architecture and editor protocol. They sit outside the adapter counts below. The [checkpoint ledger](go/scratch/checkpoints.csv) distinguishes intermediate saves and weight averages from additional fits.
+
+| Study | Question | Findings |
+|---|---|---|
+| Go50 P0–P13 | How do token order, cursor placement and intact examples affect learning? | [Pilots and transfer](go/scratch/go50.md) |
+| Go50 R1–R5 | Can the model use visible declarations and stop correctly? | [Rebuild and continuation tests](go/scratch/go50.md) · [R4 comparisons](go/scratch/finishes.csv) |
+| Go50 R6, Go100 R1, Go250 R1 | What changes with capacity at fixed exposure? | [Rate screens and full trajectories](go/scratch/README.md) |
+| Go100 R2-A/B/C and R3 | Does changing call practice, order or local evidence help? | [Interventions and cooldown](go/scratch/calls.md) |
+| Go250 follow-ups | Do paired examples transfer to natural calls on two training systems? | [Studio continuations, CUDA retry and weight averages](go/scratch/calls.md) |
+
 ## Reading the tables
 
 The first ledger covers 50 completed fits through G07, J4 and R5. [Later schedules](#later-studies) include shared warm-ups and continuations. Counting them as independent fits would overstate the evidence.
@@ -158,6 +170,8 @@ The [Rust release](../models/rust/v0.1.0.md) used the full main stage at 1.5B. A
 | [RS4](python-and-rust.md#rust) | 1.5B | 160 | E lost explicit overrides in both seeds. F improved missing stops at a cost to coverage. |
 
 ### Related comparisons
+
+[Shared adapter serving](runtime.md) compares static, shared and fused deployments and separates first visible text from decode speed. These measurements added no fits.
 
 [Extra Go practice](go/ordinary-practice.md) compares ordinary and specialist examples, the two 1.5B initializations and the 7B transfer.
 

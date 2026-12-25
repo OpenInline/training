@@ -4,6 +4,8 @@
 
 For an inline editor the key question is what actually reaches the cursor. Keep the generated tokens, server output and visible insertion distinct. An empty suggestion alone cannot tell you why the editor stayed silent.
 
+For a matched gap and two intact cursor positions, see [the offline Go comparison tools](../research/go/scratch/methods.md#compare-two-local-captures). They also show how to count correct insertions lost to silence.
+
 ## Choose a workflow
 
 | Question | Use | Requirements |

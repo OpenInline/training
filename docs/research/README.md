@@ -6,6 +6,9 @@ The Go studies compare correctness and response time. The Java studies track whe
 
 | Question | Where to start |
 |---|---|
+| Can five adapters share one base without changing suggestions? | [Profile routing, memory and latency](runtime.md) |
+| Did a larger Go model complete more sites? | [Matched Go50, Go100 and Go250 runs](go/scratch/README.md) |
+| Why does a model fill an already complete call? | [Paired calls, formatting and stopping](go/scratch/calls.md) |
 | Which change should we try first? | [Lessons from Go, Java and Markdown](lessons.md) |
 | What have we trained and why? | [Experiment registry](experiments.md) |
 | Did better Rust completions translate into more working functions? | [Rust qualification by size](../models/rust/v0.1.0.md#fresh-qualification) |
