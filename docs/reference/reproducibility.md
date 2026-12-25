@@ -6,6 +6,7 @@ A reader may be able to recover the exact input order without being able to repe
 
 | Study | Inputs you can recover | Fit with this repository | Public evaluation |
 |---|---|---|---|
+| [Offline token pool](../datasets/token-pool.md) | Synthetic files, explicit decisions and byte-identical [SQLite and JSONL draws](../datasets/token-pool-sqlite.md) | Optional scratch trainer packing example | Inventory, selection and simulated usage checks |
 | [Go50, Go100 and Go250](../research/go/scratch/README.md) | Aggregate schedules and counts. Original tokenizer, draw and prompts remain private. | [Synthetic CPU trainer and replay](../training/go-scratch.md). Full research runs and weights remain private. | Paired outcome tools, synthetic tests and aggregate score tables |
 | [Go G06](../training/recipes/go-g06.md) | Ordered 20,000 rows and validation | Yes. Historical 7B validation cadence differs. | Older HTTP panels. Additional release probes are separate. |
 | [Go G07](../training/recipes/go-g07.md) | Mixed rows, validation and optimizer groups | Yes, including midpoint resume | Loss validation and scoring helpers. Editor panels remain private. |
