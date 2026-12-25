@@ -24,6 +24,8 @@ The [demo](../../scripts/go_scratch/demo.py) encodes each UTF-8 byte as its valu
 
 The grader compares the model before and after training on a separate expression. It counts a joint success only when the generated answer is exact and both intact requests correctly terminate without text. A reserved output ID, invalid UTF-8, a token cap or a response over 250 ms cannot earn a success. This checks the path from model output to a recorded decision. A random model after two updates can fail every request. Never compare these fixture scores with [development benchmarks](../research/go/scratch/methods.md).
 
+The [offline token pool](../datasets/token-pool.md) can turn local files and approved windows into verified rows for this trainer.
+
 ## Supply your own token IDs
 
 Pass immutable tuples of integer content IDs from five up to the vocabulary size minus one. For an ordinary row, supply a complete sequence without its end token. For infill, tokenize the left side, right side and answer separately. An empty answer deliberately trains a stop. The packer rejects empty sides, embedded markers and oversized rows. The context limit includes all framing and the final end token.
