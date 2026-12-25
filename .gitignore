@@ -27,3 +27,7 @@ __pycache__/
 **/review.json
 **/responses.json
 **/protocol.json
+
+# Local token pool snapshots and SQLite journal files
+*.sqlite
+*.sqlite-*

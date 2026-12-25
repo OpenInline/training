@@ -11,6 +11,8 @@ A source file can be inventoried, approved for a particular exercise, selected i
 | What did we select? | Recipe → ordered rows, credits and receipt | Supervised positions and answer labels |
 | What did a worker consume? | Explicit events joined to a verified draw | Primary and replay positions, counted separately |
 
+For repeated draws, [load the SQLite example](token-pool-sqlite.md) to inspect capacity, compare budgets and reconstruct only selected rows.
+
 ## Try the complete workflow
 
 From the repository root, use Python 3.12. The CLI runs without third-party packages. It never downloads, collects, admits, trains or publishes anything. Use a fresh directory per run.
@@ -88,6 +90,8 @@ The fixture uses this recipe. The example numbers are small so every selected ro
 ```json
 {"seed":17,"context":96,"max_targets":128,"max_owner_targets":64}
 ```
+
+Optionally include nonempty lists of unique strings in `languages` and `kinds` to sample a subset of the source records. For example, `"kinds":["implementation"]` refers to the source kind, independent of the row types `ordinary`, `edit` and `stop`. Duplicate windows on a parent are rejected before sampling.
 
 The [builder](../../scripts/token_pool/dataset.py) reopens authorized parents, checks source and token digests, and encodes each exercise segment separately. It ranks rows by SHA-256 of the canonical pair of seed and row ID. In that order it takes each row that fits the framed context, per-owner and total supervised-position budgets. Oversized rows are skipped whole. Skips appear in the receipt and never change the input inventory or permissions. This greedy selection can leave unused capacity. Repeated selected infill prompts fail the build for review.
 

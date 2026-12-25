@@ -47,6 +47,9 @@ def _permissions(pool, path, tokenizer):
         left, start, end, right = bounds
         require(0 <= left < start <= end < right <= catalog[key]["bytes"], "invalid exercise bounds")
         requests.append((key, bounds, role))
+    # A budget must not conceal a repeated grant for the same source window.
+    windows = [(parent, tuple(bounds)) for parent, bounds, _ in requests if bounds is not None]
+    require(len(set(windows)) == len(windows), "repeated exercise window")
     candidates = []
     origins = {}
     for key, bounds, role in requests:
@@ -56,6 +59,7 @@ def _permissions(pool, path, tokenizer):
         require(origins.setdefault(content, key) == key, "resolve multiple approved aliases before drawing")
         candidates.append((key, bounds, role))
     targeted = {key for key, bounds, _ in candidates if bounds is not None}
+    states = {}
     counts = Counter()
     tokens = Counter()
     for key, r in catalog.items():
@@ -65,12 +69,13 @@ def _permissions(pool, path, tokenizer):
                 reason = "both" if key in targeted else "whole"
             else:
                 reason = "exercise_only" if key in targeted else "candidate"
+        states[key] = reason
         counts[reason] += 1
         tokens[reason] += r["tokens"]
     report = dict(catalog=pin, edition=decisions["edition"], decisions=digest(encode(decisions)),
                   observations=counts, observation_tokens=tokens, eligible_requests=len(candidates),
                   blocked_requests=len(requests) - len(candidates))
-    return catalog, candidates, report
+    return catalog, candidates, report, states
 
 
 def status(pool, decisions, *, tokenizer=BYTE):
@@ -95,44 +100,69 @@ def _row(data, ids, key, bounds, role, tokenizer):
     return dict(row, id=digest(encode(row)))
 
 
-def _render(root, pool, decisions, recipe, tokenizer):
-    catalog, candidates, permissions = _permissions(pool, decisions, tokenizer)
-    r = read(recipe)
-    require(isinstance(r, dict) and r.keys() == RECIPE and type(r["seed"]) is int and
-            all(type(r[k]) is int and r[k] > 0 for k in RECIPE - {"seed"}), "invalid recipe")
-    # Sort by stable identity rather than file enumeration or the order of the grants.
-    # Read and tokenize a parent only once even if it has multiple reviewed coordinates.
-    prepared = []
+def recipe_spec(path):
+    r = read(path)
+    require(isinstance(r, dict) and RECIPE <= r.keys() <= RECIPE | {"languages", "kinds"}
+            and type(r["seed"]) is int and all(type(r[k]) is int and r[k] > 0 for k in RECIPE - {"seed"}),
+            "invalid recipe")
+    for key in ("languages", "kinds"):
+        if key in r:
+            require(_identities(r[key]), "empty recipe selection")
+    return r
+
+
+def _prepare(root, catalog, candidates, tokenizer, *, wanted=None):
+    """Rehash every authorized parent. Only tokenize requested windows on an indexed draw."""
     by_parent = sorted(candidates, key=lambda entry: entry[0])
     for key, requests in groupby(by_parent, key=lambda entry: entry[0]):
         meta = catalog[key]
         data = source_bytes(root, meta["path"])
-        require(digest(data) == meta["sha256"], "source drift")
+        require(len(data) == meta["bytes"] and digest(data) == meta["sha256"], "source drift")
+        if wanted is not None and key not in wanted:
+            continue
         ids = tokenizer.ids(data)
-        require(digest(encode(ids)) == meta["token_sha256"], "changed source tokens")
+        require(len(ids) == meta["tokens"] and digest(encode(ids)) == meta["token_sha256"], "changed source tokens")
         for _, bounds, role in requests:
-            prepared.append(_row(data, ids, key, bounds, role, tokenizer))
-    prepared.sort(key=lambda row: digest(encode([r["seed"], row["id"]])))
-    selected, owners, omitted = [], Counter(), Counter()
-    seen_prompts = set()
+            if wanted is None or tuple(bounds or ()) in wanted[key]:
+                yield _row(data, ids, key, bounds, role, tokenizer)
+
+
+def _priority(seed, row_id):
+    return digest(encode([seed, row_id]))
+
+
+def _select(prepared, catalog, r, omitted):
+    selected, owners = [], Counter()
     total = 0
     for row in prepared:
         owner, cost = catalog[row["parent"]]["owner"], row["targets"]
-        if row["length"] > r["context"]:
+        source = catalog[row["parent"]]
+        if (("languages" in r and source["language"] not in r["languages"]) or
+                ("kinds" in r and source["kind"] not in r["kinds"])):
+            omitted["subset"] += 1
+        elif row["length"] > r["context"]:
             omitted["context"] += 1
         elif owners[owner] + cost > r["max_owner_targets"]:
             omitted["owner_budget"] += 1
         elif total + cost > r["max_targets"]:
             omitted["total_budget"] += 1
         else:
-            if row["bounds"] is not None:
-                prompt = digest(encode([row["prefix"], row["suffix"]]))
-                require(prompt not in seen_prompts, "repeated infill prompt in draw")
-                seen_prompts.add(prompt)
             selected.append(row)
             total += cost
             owners[owner] += cost
     require(selected, "no rows selected")
+    return selected, owners, total
+
+
+def _finish(catalog, permissions, r, tokenizer, selected, owners, total, omitted):
+    seen_prompts = set()
+    for row in selected:
+        if row["bounds"] is not None:
+            prompt = digest(encode([row["prefix"], row["suffix"]]))
+            require(prompt not in seen_prompts, "repeated infill prompt in draw")
+            seen_prompts.add(prompt)
+    require(len(selected) + sum(omitted.values()) == permissions["eligible_requests"],
+            "incomplete candidate accounting")
     parents = {row["parent"] for row in selected}
     whole = {row["parent"] for row in selected if row["kind"] == "ordinary"}
     targeted = {row["parent"] for row in selected if row["kind"] != "ordinary"}
@@ -151,6 +181,16 @@ def _render(root, pool, decisions, recipe, tokenizer):
                   files={name: digest(body) for name, body in files.items()})
     files["receipt.json"] = encode(report)
     return files, report, selected
+
+
+def _render(root, pool, decisions, recipe, tokenizer):
+    catalog, candidates, permissions, _ = _permissions(pool, decisions, tokenizer)
+    r = recipe_spec(recipe)
+    prepared = sorted(_prepare(root, catalog, candidates, tokenizer),
+                      key=lambda row: (_priority(r["seed"], row["id"]), row["id"]))
+    omitted = Counter()
+    selected, owners, total = _select(prepared, catalog, r, omitted)
+    return _finish(catalog, permissions, r, tokenizer, selected, owners, total, omitted)
 
 
 def build(root, pool, decisions, recipe, out, *, tokenizer=BYTE):
@@ -180,7 +220,11 @@ def training_rows(rows):
 
 def exposure(report, rows, events):
     """Count explicit consumption events separately from the planned dataset."""
+    rows = list(rows)
     by_id = {r["id"]: r for r in rows}
+    require(len(by_id) == len(rows) == report["rows"]
+            and digest(b"".join(map(encode, rows))) == report["files"]["rows.jsonl"],
+            "events require the complete verified draw")
     seen, used = {}, set()
     totals = {phase: Counter(events=0, targets=0, answer_labels=0) for phase in ("primary", "replay")}
     for event in records(events):

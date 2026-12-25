@@ -38,6 +38,8 @@ From a fresh checkout with Python 3.12 and Make, check the documentation without
 make test-docs PYTHON=python3.12
 ```
 
+To build your own datasets, [inventory reviewed files](docs/datasets/token-pool.md) and [compare draws with SQLite](docs/datasets/token-pool-sqlite.md). Both examples run offline with synthetic data.
+
 To train an adapter, [install the preparation tools](docs/getting-started/installation.md) and [verify a dataset](docs/getting-started/first-training-run.md). The runnable defaults use earlier Go and Markdown recipes. Check [what you can reproduce](docs/reference/reproducibility.md) before planning a release replication.
 
 ## Explore the results

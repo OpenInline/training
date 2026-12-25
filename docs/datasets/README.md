@@ -2,7 +2,7 @@
 
 [Source selection](provenance.md) · [Licenses and credits](licensing.md) · [Research collection](corpus-v2.md)
 
-[Build an offline token pool](token-pool.md) with synthetic files, independent permissions and an ordered dataset. Compare source counts with selected labels and recorded use.
+[Build an offline token pool](token-pool.md) with synthetic files, independent permissions and an ordered dataset. Compare source counts with selected labels and recorded use. [Load a SQLite snapshot](token-pool-sqlite.md) to inspect capacity and compare recipes.
 
 ## Published datasets
 

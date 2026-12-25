@@ -3,6 +3,7 @@ from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from typing import Callable, Iterable
 
@@ -85,6 +86,13 @@ def source_bytes(root, name):
     return path.read_bytes()
 
 
+def _validate_source(source):
+    require(isinstance(source, dict) and source.keys() == FIELDS and
+            all(isinstance(v, str) and v.strip() == v and v for v in source.values()),
+            "invalid source metadata")
+    require(source["split"] in ("train", "validation", "test"), "unknown split")
+
+
 def index(root, sources, out, *, tokenizer=BYTE, prior=None):
     """Derive stable identities and counts. Each entry represents one observation."""
     rows = []
@@ -95,10 +103,7 @@ def index(root, sources, out, *, tokenizer=BYTE, prior=None):
         _, old = load_catalog(prior, tokenizer)
         cache = {r["sha256"]: (r["tokens"], r["token_sha256"]) for r in old.values()}
     for source in records(sources):
-        require(isinstance(source, dict) and source.keys() == FIELDS and
-                all(isinstance(v, str) and v.strip() == v and v for v in source.values()),
-                "invalid source metadata")
-        require(source["split"] in ("train", "validation", "test"), "unknown split")
+        _validate_source(source)
         name = source["path"]
         require(name not in paths, "duplicate local path")
         paths.add(name)
@@ -142,9 +147,17 @@ def load_catalog(folder, tokenizer):
     require(report["version"] == 1 and report["tokenizer"] == tokenizer.spec, "tokenizer mismatch")
     payload = (folder / "catalog.jsonl").read_bytes()
     require(digest(payload) == report["catalog"], "catalog digest mismatch")
-    result = {}
+    result, paths = {}, set()
     for line in payload.splitlines():
         row = json.loads(line, object_pairs_hook=_unique)
+        require(isinstance(row, dict) and row.keys() == FIELDS | {
+            "id", "sha256", "tokenizer", "bytes", "tokens", "token_sha256"}, "invalid catalog fields")
+        _validate_source({name: row[name] for name in FIELDS})
+        require(row["path"] not in paths, "duplicate local path")
+        paths.add(row["path"])
+        require(all(type(row[name]) is int and row[name] >= 0 for name in ("bytes", "tokens"))
+                and all(isinstance(row[name], str) and re.fullmatch("[0-9a-f]{64}", row[name])
+                        for name in ("sha256", "token_sha256")), "invalid catalog measurements")
         key = row.pop("id")
         require(key == digest(encode(row)) and key not in result and row["tokenizer"] == tokenizer.spec,
                 "invalid catalog identity")

@@ -2,7 +2,7 @@
 
 [Installation](../getting-started/installation.md) · [Configuration](../training/configuration.md) · [Public coverage](reproducibility.md)
 
-Run from the repository root. The Makefile uses `.venv/bin/python` unless you override `PYTHON`. The commands below do not start an optimizer.
+Run from the repository root. The Makefile uses `.venv/bin/python` unless you override `PYTHON`. The token pool examples run offline. Check the training guide before running any optimizer example.
 
 | Task | Command |
 |---|---|
@@ -12,6 +12,7 @@ Run from the repository root. The Makefile uses `.venv/bin/python` unless you ov
 | Fetch or verify the 1.5B base | `make download-model` or `make verify-model` |
 | Fetch or verify the 7B base | `make download-7b` or `make verify-7b` |
 | [Exercise the CPU scratch trainer](../training/go-scratch.md) | `.venv/bin/python -m scripts.go_scratch.demo` |
+| [Benchmark indexed dataset creation](../datasets/token-pool-sqlite.md) | `python3.12 -S -m scripts.token_pool.benchmark` |
 | [Build and check a synthetic token pool](../datasets/token-pool.md) | `python3.12 -S -m scripts.token_pool demo outputs/pool-example` |
 | Prepare Go G06 | `make download-data download-validation` then `make prepare-go verify-go` |
 | Prepare early Markdown | `make download-markdown` then `make prepare-markdown verify-markdown` |
