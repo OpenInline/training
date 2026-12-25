@@ -4,6 +4,7 @@ This walkthrough trains **Go G06** or **early Markdown** from scratch at either 
 
 | Other goals | Guide |
 |---|---|
+| Train a tiny Go decoder on CPU | [Pack ordinary and infill rows, run two updates and verify replay](go-scratch.md) |
 | Build the Go release mixture | [G07 fit and resume](recipes/go-g07.md) · [G08 architecture and public limits](recipes/go-g08.md) · [G09-C warm-up order](recipes/go-g09.md) |
 | Study evidence and abstention | [R4-public](recipes/markdown-r4.md) · [R8 ordered inputs](recipes/markdown-r8.md) |
 | Use another language or new examples | [Rust from OpenInline FIM](../datasets/openinline-fim.md#prepare-a-rust-experiment) · [Custom Markdown](custom-datasets.md) |
