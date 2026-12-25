@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from common import model_files, sha, sources, verify_model
+from common import ROOT, data_dir, model_files, sha, sources, verify_manifests, verify_model
 from download import download_data, download_model, fetch
 
 
@@ -24,6 +24,21 @@ class DownloadTests(unittest.TestCase):
                                 "model_files": {"model.safetensors": sha(b"weights")}}}
         self.enterContext(patch("download.hf_cli", return_value="hf"))
         self.run_hf = self.enterContext(patch("download.subprocess.run"))
+
+    def test_source_manifests_without_downloads(self):
+        verify_manifests()
+
+    def test_data_root_requires_a_nonempty_override(self):
+        with patch.dict(os.environ):
+            os.environ.pop("OPENINLINE_DATA", None)
+            self.assertEqual(data_dir(), (ROOT / "data").resolve())
+            target = self.root / "custom data"
+            os.environ["OPENINLINE_DATA"] = str(target)
+            self.assertEqual(data_dir(), target.resolve())
+            for blank in ("", "  "):
+                os.environ["OPENINLINE_DATA"] = blank
+                with self.assertRaisesRegex(ValueError, "OPENINLINE_DATA is empty"):
+                    data_dir()
 
     def test_cli_arguments_and_cached_data(self):
         dest = self.root / "data directory"
